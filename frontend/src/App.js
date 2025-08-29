@@ -1,53 +1,127 @@
-import { useEffect } from "react";
+import React, { useState } from "react";
 import "./App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { LanguageProvider } from './contexts/LanguageContext';
+import { Toaster } from './components/ui/toaster';
+import LandingPage from './components/LandingPage';
+import AuthModal from './components/AuthModal';
+import Navigation from './components/Navigation';
+import Dashboard from './components/Dashboard';
+import WishlistDetail from './components/WishlistDetail';
+import Analytics from './components/Analytics';
+import Chat from './components/Chat';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const AppContent = () => {
+  const { user, isAuthenticated } = useAuth();
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [currentView, setCurrentView] = useState('dashboard');
+  const [selectedWishlist, setSelectedWishlist] = useState(null);
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
+  const handleGetStarted = () => {
+    if (isAuthenticated) {
+      setCurrentView('dashboard');
+    } else {
+      setShowAuthModal(true);
     }
   };
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+  const handleViewChange = (view) => {
+    setCurrentView(view);
+    setSelectedWishlist(null);
+  };
+
+  const handleCreateWishlist = () => {
+    // This would open a create wishlist modal/form
+    console.log('Creating new wishlist...');
+  };
+
+  const handleViewWishlist = (wishlist) => {
+    setSelectedWishlist(wishlist);
+    setCurrentView('wishlist-detail');
+  };
+
+  const handleBackToDashboard = () => {
+    setSelectedWishlist(null);
+    setCurrentView('dashboard');
+  };
+
+  const handleEditWishlist = () => {
+    // This would open an edit wishlist modal/form
+    console.log('Editing wishlist...');
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <>
+        <LandingPage onGetStarted={handleGetStarted} />
+        {showAuthModal && (
+          <AuthModal onClose={() => setShowAuthModal(false)} />
+        )}
+      </>
+    );
+  }
+
+  const renderCurrentView = () => {
+    switch (currentView) {
+      case 'dashboard':
+        return (
+          <Dashboard 
+            onCreateWishlist={handleCreateWishlist}
+            onViewWishlist={handleViewWishlist}
+          />
+        );
+      case 'wishlist-detail':
+        return (
+          <WishlistDetail 
+            wishlist={selectedWishlist}
+            onBack={handleBackToDashboard}
+            onEdit={handleEditWishlist}
+          />
+        );
+      case 'analytics':
+        return <Analytics />;
+      case 'chat':
+        return <Chat />;
+      case 'profile':
+        return (
+          <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-8">
+            <div className="max-w-4xl mx-auto text-center">
+              <h1 className="text-3xl font-bold text-gray-900 mb-4">Profile Settings</h1>
+              <p className="text-gray-600">Profile management coming soon...</p>
+            </div>
+          </div>
+        );
+      default:
+        return (
+          <Dashboard 
+            onCreateWishlist={handleCreateWishlist}
+            onViewWishlist={handleViewWishlist}
+          />
+        );
+    }
+  };
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="min-h-screen">
+      <Navigation 
+        activeView={currentView} 
+        onViewChange={handleViewChange} 
+      />
+      {renderCurrentView()}
     </div>
   );
 };
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <LanguageProvider>
+      <AuthProvider>
+        <div className="App">
+          <AppContent />
+          <Toaster />
+        </div>
+      </AuthProvider>
+    </LanguageProvider>
   );
 }
 
