@@ -73,35 +73,45 @@ const AuthModal = ({ onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-      <Card className="w-full max-w-md bg-white/95 backdrop-blur-md border-0 shadow-2xl">
-        <CardHeader className="text-center">
-          <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
-            <Heart className="h-6 w-6 text-white" />
+    <div className="fixed inset-0 bg-black/20 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <Card className="w-full max-w-md bg-white/40 backdrop-blur-xl border border-white/30 shadow-2xl rounded-3xl">
+        <CardHeader className="text-center pb-2">
+          <div className="w-16 h-16 bg-white/30 backdrop-blur-xl rounded-3xl flex items-center justify-center mx-auto mb-6 border border-white/40">
+            <Heart className="h-8 w-8 text-gray-600" />
           </div>
-          <CardTitle className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          <CardTitle className="text-3xl font-extralight text-gray-800">
             WishShare
           </CardTitle>
         </CardHeader>
         
-        <CardContent className="space-y-6">
-          <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="login">{t('login')}</TabsTrigger>
-              <TabsTrigger value="register">{t('register')}</TabsTrigger>
+        <CardContent className="space-y-8 p-8">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <TabsList className="grid w-full grid-cols-2 bg-white/20 backdrop-blur-xl border border-white/30 rounded-2xl p-1">
+              <TabsTrigger 
+                value="login"
+                className="data-[state=active]:bg-white/30 data-[state=active]:text-gray-800 text-gray-600 font-light rounded-xl"
+              >
+                {t('login')}
+              </TabsTrigger>
+              <TabsTrigger 
+                value="register"
+                className="data-[state=active]:bg-white/30 data-[state=active]:text-gray-800 text-gray-600 font-light rounded-xl"
+              >
+                {t('register')}
+              </TabsTrigger>
             </TabsList>
             
-            <TabsContent value="login">
-              <form onSubmit={handleLogin} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="login-email">{t('email')}</Label>
+            <TabsContent value="login" className="space-y-6">
+              <form onSubmit={handleLogin} className="space-y-6">
+                <div className="space-y-3">
+                  <Label htmlFor="login-email" className="text-gray-700 font-light">{t('email')}</Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                    <Mail className="absolute left-4 top-4 h-4 w-4 text-gray-500" />
                     <Input
                       id="login-email"
                       type="email"
                       placeholder="john@example.com"
-                      className="pl-10"
+                      className="pl-12 bg-white/20 backdrop-blur-xl border border-white/30 rounded-2xl h-12 text-gray-700 placeholder-gray-500 focus:bg-white/30"
                       value={loginData.email}
                       onChange={(e) => setLoginData({...loginData, email: e.target.value})}
                       disabled={isLoading}
@@ -109,15 +119,15 @@ const AuthModal = ({ onClose }) => {
                   </div>
                 </div>
                 
-                <div className="space-y-2">
-                  <Label htmlFor="login-password">{t('password')}</Label>
+                <div className="space-y-3">
+                  <Label htmlFor="login-password" className="text-gray-700 font-light">{t('password')}</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                    <Lock className="absolute left-4 top-4 h-4 w-4 text-gray-500" />
                     <Input
                       id="login-password"
                       type="password"
                       placeholder="••••••••"
-                      className="pl-10"
+                      className="pl-12 bg-white/20 backdrop-blur-xl border border-white/30 rounded-2xl h-12 text-gray-700 placeholder-gray-500 focus:bg-white/30"
                       value={loginData.password}
                       onChange={(e) => setLoginData({...loginData, password: e.target.value})}
                       disabled={isLoading}
@@ -127,7 +137,7 @@ const AuthModal = ({ onClose }) => {
                 
                 <Button 
                   type="submit" 
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  className="w-full bg-white/30 backdrop-blur-xl border border-white/40 text-gray-700 hover:bg-white/40 h-12 rounded-2xl font-light transition-all duration-300"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -142,17 +152,17 @@ const AuthModal = ({ onClose }) => {
               </form>
             </TabsContent>
             
-            <TabsContent value="register">
-              <form onSubmit={handleRegister} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="register-name">{t('fullName')}</Label>
+            <TabsContent value="register" className="space-y-6">
+              <form onSubmit={handleRegister} className="space-y-6">
+                <div className="space-y-3">
+                  <Label htmlFor="register-name" className="text-gray-700 font-light">{t('fullName')}</Label>
                   <div className="relative">
-                    <User className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                    <User className="absolute left-4 top-4 h-4 w-4 text-gray-500" />
                     <Input
                       id="register-name"
                       type="text"
                       placeholder="John Doe"
-                      className="pl-10"
+                      className="pl-12 bg-white/20 backdrop-blur-xl border border-white/30 rounded-2xl h-12 text-gray-700 placeholder-gray-500 focus:bg-white/30"
                       value={registerData.name}
                       onChange={(e) => setRegisterData({...registerData, name: e.target.value})}
                       disabled={isLoading}
@@ -160,15 +170,15 @@ const AuthModal = ({ onClose }) => {
                   </div>
                 </div>
                 
-                <div className="space-y-2">
-                  <Label htmlFor="register-email">{t('email')}</Label>
+                <div className="space-y-3">
+                  <Label htmlFor="register-email" className="text-gray-700 font-light">{t('email')}</Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                    <Mail className="absolute left-4 top-4 h-4 w-4 text-gray-500" />
                     <Input
                       id="register-email"
                       type="email"
                       placeholder="john@example.com"
-                      className="pl-10"
+                      className="pl-12 bg-white/20 backdrop-blur-xl border border-white/30 rounded-2xl h-12 text-gray-700 placeholder-gray-500 focus:bg-white/30"
                       value={registerData.email}
                       onChange={(e) => setRegisterData({...registerData, email: e.target.value})}
                       disabled={isLoading}
@@ -176,15 +186,15 @@ const AuthModal = ({ onClose }) => {
                   </div>
                 </div>
                 
-                <div className="space-y-2">
-                  <Label htmlFor="register-password">{t('password')}</Label>
+                <div className="space-y-3">
+                  <Label htmlFor="register-password" className="text-gray-700 font-light">{t('password')}</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                    <Lock className="absolute left-4 top-4 h-4 w-4 text-gray-500" />
                     <Input
                       id="register-password"
                       type="password"
                       placeholder="••••••••"
-                      className="pl-10"
+                      className="pl-12 bg-white/20 backdrop-blur-xl border border-white/30 rounded-2xl h-12 text-gray-700 placeholder-gray-500 focus:bg-white/30"
                       value={registerData.password}
                       onChange={(e) => setRegisterData({...registerData, password: e.target.value})}
                       disabled={isLoading}
@@ -192,15 +202,15 @@ const AuthModal = ({ onClose }) => {
                   </div>
                 </div>
                 
-                <div className="space-y-2">
-                  <Label htmlFor="register-confirm-password">{t('confirmPassword')}</Label>
+                <div className="space-y-3">
+                  <Label htmlFor="register-confirm-password" className="text-gray-700 font-light">{t('confirmPassword')}</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
+                    <Lock className="absolute left-4 top-4 h-4 w-4 text-gray-500" />
                     <Input
                       id="register-confirm-password"
                       type="password"
                       placeholder="••••••••"
-                      className="pl-10"
+                      className="pl-12 bg-white/20 backdrop-blur-xl border border-white/30 rounded-2xl h-12 text-gray-700 placeholder-gray-500 focus:bg-white/30"
                       value={registerData.confirmPassword}
                       onChange={(e) => setRegisterData({...registerData, confirmPassword: e.target.value})}
                       disabled={isLoading}
@@ -210,7 +220,7 @@ const AuthModal = ({ onClose }) => {
                 
                 <Button 
                   type="submit" 
-                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  className="w-full bg-white/30 backdrop-blur-xl border border-white/40 text-gray-700 hover:bg-white/40 h-12 rounded-2xl font-light transition-all duration-300"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -230,7 +240,7 @@ const AuthModal = ({ onClose }) => {
             <Button 
               variant="ghost" 
               onClick={onClose}
-              className="text-gray-500 hover:text-gray-700"
+              className="text-gray-500 hover:text-gray-700 font-light hover:bg-white/20 rounded-xl"
             >
               {t('cancel')}
             </Button>

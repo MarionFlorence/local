@@ -18,18 +18,27 @@ const LanguageSwitcher = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
+        <Button 
+          variant="outline" 
+          size="sm" 
+          className="gap-2 bg-white/20 backdrop-blur-xl border border-white/30 text-gray-700 hover:bg-white/30 rounded-2xl font-light"
+        >
           <Globe className="h-4 w-4" />
           <span className="hidden sm:inline">{currentLanguage?.flag}</span>
           <span className="hidden md:inline">{currentLanguage?.name}</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent 
+        align="end"
+        className="bg-white/40 backdrop-blur-xl border border-white/30 rounded-2xl"
+      >
         {languages.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
             onClick={() => switchLanguage(lang.code)}
-            className={`gap-2 ${language === lang.code ? 'bg-accent' : ''}`}
+            className={`gap-2 rounded-xl font-light ${
+              language === lang.code ? 'bg-white/30' : 'hover:bg-white/20'
+            }`}
           >
             <span>{lang.flag}</span>
             <span>{lang.name}</span>
