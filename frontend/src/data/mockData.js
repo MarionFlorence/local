@@ -183,6 +183,7 @@ export const mockWishlists = [
 ];
 
 export const mockCategories = [
+  { id: 'dreams', name: 'Dreams', icon: '✨', color: '#ffd93d', featured: true, popular: true },
   { id: 'birthday', name: 'Birthday', icon: '🎂', color: '#ff6b6b' },
   { id: 'holiday', name: 'Holiday', icon: '🎄', color: '#4ecdc4' },
   { id: 'travel', name: 'Travel', icon: '✈️', color: '#45b7d1' },
