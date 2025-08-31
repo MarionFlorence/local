@@ -86,13 +86,13 @@ const LandingPage = ({ onGetStarted }) => {
             <div className="absolute top-10 left-1/4 w-32 h-32 bg-gradient-to-br from-yellow-400/20 to-orange-500/30 rounded-full blur-2xl animate-pulse delay-3000"></div>
           </>
         ) : (
-          // Light mode background with iridescent bubbles
+          // Light mode background with subtle iridescent bubbles
           <>
-            <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-yellow-200/40 to-amber-300/40 rounded-full blur-3xl animate-pulse"></div>
-            <div className="absolute top-1/2 -left-40 w-96 h-96 bg-gradient-to-br from-pink-200/30 to-purple-300/30 rounded-full blur-3xl animate-pulse delay-1000"></div>
-            <div className="absolute -bottom-40 right-1/3 w-64 h-64 bg-gradient-to-br from-emerald-200/40 to-cyan-300/40 rounded-full blur-3xl animate-pulse delay-2000"></div>
-            <div className="absolute top-10 left-1/4 w-32 h-32 bg-gradient-to-br from-orange-200/30 to-rose-300/30 rounded-full blur-2xl animate-pulse delay-3000"></div>
-            <div className="absolute top-1/3 right-1/4 w-48 h-48 bg-gradient-to-br from-indigo-200/20 to-purple-300/30 rounded-full blur-2xl animate-pulse delay-4000"></div>
+            <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-yellow-200/20 to-amber-300/20 rounded-full blur-3xl animate-pulse"></div>
+            <div className="absolute top-1/2 -left-40 w-96 h-96 bg-gradient-to-br from-pink-200/15 to-purple-300/15 rounded-full blur-3xl animate-pulse delay-1000"></div>
+            <div className="absolute -bottom-40 right-1/3 w-64 h-64 bg-gradient-to-br from-emerald-200/20 to-cyan-300/20 rounded-full blur-3xl animate-pulse delay-2000"></div>
+            <div className="absolute top-10 left-1/4 w-32 h-32 bg-gradient-to-br from-orange-200/15 to-rose-300/15 rounded-full blur-2xl animate-pulse delay-3000"></div>
+            <div className="absolute top-1/3 right-1/4 w-48 h-48 bg-gradient-to-br from-indigo-200/10 to-purple-300/15 rounded-full blur-2xl animate-pulse delay-4000"></div>
           </>
         )}
       </div>
