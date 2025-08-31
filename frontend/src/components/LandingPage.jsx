@@ -115,7 +115,7 @@ const LandingPage = ({ onGetStarted }) => {
             <span className={`text-2xl font-bold transition-all duration-500 ${
               isDarkMode 
                 ? 'text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-violet-400' 
-                : 'text-transparent bg-clip-text bg-gradient-to-r from-yellow-600 to-orange-600'
+                : 'text-transparent bg-clip-text bg-gradient-to-r from-yellow-600 to-amber-600'
             }`}>
               WishShare
             </span>
