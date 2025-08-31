@@ -48,6 +48,8 @@ const Navigation = ({ activeView, onViewChange }) => {
         return isDarkMode ? 'bg-gray-500/20 text-gray-400' : 'bg-gray-100 text-gray-600';
     }
   };
+
+  const navItems = [
     { id: 'dashboard', icon: Home, labelKey: 'dashboard' },
     { id: 'analytics', icon: BarChart3, labelKey: 'analytics' },
     { id: 'chat', icon: MessageCircle, labelKey: 'chat' },
