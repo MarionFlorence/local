@@ -96,10 +96,10 @@ const LandingPage = ({ onGetStarted }) => {
       </div>
 
       {/* Navigation */}
-      <nav className={`relative z-50 backdrop-blur-md sticky top-0 transition-all duration-500 ${
+      <nav className={`relative z-50 backdrop-blur-xl sticky top-0 transition-all duration-500 ${
         isDarkMode 
           ? 'bg-black/10 border-b border-white/5' 
-          : 'bg-white/60 border-b border-gray-200/30 shadow-sm'
+          : 'bg-white/40 border-b border-white/20'
       }`}>
         <div className="container mx-auto px-4 py-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
