@@ -647,6 +647,13 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
         isOpen={showNotifications}
         onClose={() => setShowNotifications(false)}
       />
+
+      {/* Category Manager */}
+      <CategoryManager
+        isOpen={showCategoryManager}
+        onClose={() => setShowCategoryManager(false)}
+        onCategoriesUpdate={setCategories}
+      />
     </div>
   );
 };
