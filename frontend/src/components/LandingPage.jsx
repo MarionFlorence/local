@@ -154,7 +154,7 @@ const LandingPage = ({ onGetStarted }) => {
           <h1 className={`text-5xl md:text-7xl font-bold mb-8 leading-tight tracking-wide drop-shadow-lg transition-all duration-500 ${
             isDarkMode 
               ? 'text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-violet-400 to-cyan-400' 
-              : 'text-transparent bg-clip-text bg-gradient-to-r from-yellow-600 via-orange-500 to-pink-500'
+              : 'text-transparent bg-clip-text bg-gradient-to-r from-gray-800 via-gray-700 to-gray-900'
           }`}>
             {t('heroTitle')}
           </h1>
