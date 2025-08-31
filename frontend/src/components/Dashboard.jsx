@@ -65,6 +65,28 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
     }));
   };
 
+  const handleDonationSuccess = (itemId, amount, donationData) => {
+    // Update the wishlists data to reflect the donation
+    setWishlistsData(prev => prev.map(wishlist => {
+      if (wishlist.id === selectedWishlist.id) {
+        return {
+          ...wishlist,
+          contributedValue: wishlist.contributedValue + amount,
+          items: wishlist.items.map(item => 
+            item.id === itemId 
+              ? { 
+                  ...item, 
+                  contributedAmount: item.contributedAmount + amount,
+                  purchased: (item.contributedAmount + amount) >= item.price
+                }
+              : item
+          )
+        };
+      }
+      return wishlist;
+    }));
+  };
+
   return (
     <div className={`min-h-screen relative overflow-hidden transition-all duration-1000 ${
       isDarkMode 
