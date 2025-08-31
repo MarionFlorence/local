@@ -138,11 +138,11 @@ const PaymentModal = ({
       </Card>
 
       {/* Payment Method */}
-      <Card className={`${
+      <Card className={`backdrop-blur-lg border ${
         isDarkMode 
-          ? 'bg-white/5 border-white/10' 
-          : 'bg-slate-50/50 border-slate-200/30'
-      } backdrop-blur-sm`}>
+          ? 'bg-white/10 border-white/20' 
+          : 'bg-white/60 border-blue-200/50'
+      }`}>
         <CardHeader className="pb-3">
           <CardTitle className={`text-lg font-light flex items-center gap-2 ${
             isDarkMode ? 'text-white' : 'text-slate-900'
