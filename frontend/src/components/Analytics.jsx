@@ -21,6 +21,7 @@ import { mockAnalytics, mockWishlists, mockCategories } from '../data/mockData';
 const Analytics = () => {
   const { language } = useLanguage();
   const { t } = useTranslation(language);
+  const { isDarkMode } = useTheme();
 
   const stats = [
     {
