@@ -70,17 +70,44 @@ const Analytics = () => {
   }).filter(c => c.wishlists > 0);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-4 md:p-8">
-      <div className="max-w-7xl mx-auto space-y-8">
-        {/* Header */}
-        <div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
-            {t('analytics')}
-          </h1>
-          <p className="text-gray-600 mt-2">
-            Track your wishlist performance and insights
-          </p>
-        </div>
+    <div className={`min-h-screen relative overflow-hidden transition-all duration-1000 ${
+      isDarkMode 
+        ? 'bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900' 
+        : 'bg-gradient-to-br from-white via-blue-50/20 to-white'
+    }`}>
+      
+      {/* Liquid Glass Light Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {isDarkMode ? (
+          <>
+            <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full border border-blue-400/20 animate-pulse"></div>
+            <div className="absolute bottom-1/3 left-1/5 w-72 h-72 rounded-full border border-violet-400/25 animate-pulse delay-2000"></div>
+            <div className="absolute top-1/2 left-1/3 w-48 h-48 rounded-full bg-gradient-to-r from-blue-500/10 to-purple-500/10 blur-3xl animate-pulse delay-3000"></div>
+          </>
+        ) : (
+          <>
+            <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full border border-blue-200/30 animate-pulse"></div>
+            <div className="absolute bottom-1/3 left-1/5 w-72 h-72 rounded-full border border-violet-200/35 animate-pulse delay-2000"></div>
+            <div className="absolute top-1/2 left-1/3 w-48 h-48 rounded-full bg-gradient-to-r from-blue-100/50 to-indigo-100/50 blur-3xl animate-pulse delay-3000"></div>
+          </>
+        )}
+      </div>
+
+      <div className="relative z-10 p-4 md:p-8">
+        <div className="max-w-7xl mx-auto space-y-8">
+          {/* Header */}
+          <div>
+            <h1 className={`text-3xl md:text-4xl font-light ${
+              isDarkMode ? 'text-white' : 'text-slate-900'
+            }`}>
+              {t('analytics')}
+            </h1>
+            <p className={`mt-2 font-light ${
+              isDarkMode ? 'text-gray-400' : 'text-slate-600'
+            }`}>
+              Track your dream performance and insights
+            </p>
+          </div>
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
