@@ -182,10 +182,10 @@ const LandingPage = ({ onGetStarted }) => {
             <Button 
               variant="ghost" 
               size="lg"
-              className={`px-12 py-4 text-lg rounded-2xl border backdrop-blur-xl transition-all duration-500 transform hover:scale-105 ${
+              className={`px-12 py-4 text-lg rounded-2xl border backdrop-blur-md transition-all duration-500 transform hover:scale-105 ${
                 isDarkMode 
-                  ? 'text-gray-300 hover:text-white hover:bg-white/10 border-white/20' 
-                  : 'text-gray-700 hover:text-gray-900 hover:bg-white/30 border-white/40 shadow-lg hover:shadow-xl'
+                  ? 'text-gray-300 hover:text-white hover:bg-white/5 border-white/10' 
+                  : 'text-gray-700 hover:text-gray-900 hover:bg-white/20 border-white/20 shadow-sm hover:shadow-md'
               }`}
             >
               {t('learnMore')}
