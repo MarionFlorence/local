@@ -129,8 +129,8 @@ const LandingPage = ({ onGetStarted }) => {
                 onClick={onGetStarted} 
                 className={`transition-all duration-500 rounded-2xl px-6 py-2 font-medium transform hover:scale-105 ${
                   isDarkMode 
-                    ? 'bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white border-0 shadow-lg shadow-pink-500/25' 
-                    : 'bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-white border-0 shadow-lg shadow-yellow-400/30'
+                    ? 'bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white border-0 shadow-md shadow-pink-500/20' 
+                    : 'bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-white border-0 shadow-md shadow-yellow-400/20'
                 }`}
               >
                 {t('getStarted')}
