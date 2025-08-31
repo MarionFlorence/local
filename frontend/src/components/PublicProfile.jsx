@@ -348,7 +348,32 @@ const PublicProfile = ({ userId, onBack }) => {
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-8 border-t border-white/20">
+            <div className={`grid gap-4 mt-8 pt-8 border-t border-white/20 ${
+              // Dynamic grid columns based on visible stats
+              [
+                profileData.stats.dreamsCreated !== undefined, // Always show dreams created
+                profileData.privacySettings?.showCompletedDreams !== false,
+                profileData.privacySettings?.showFollowerCount !== false,
+                profileData.privacySettings?.showFollowingCount !== false
+              ].filter(Boolean).length === 4 
+                ? 'grid-cols-2 md:grid-cols-4'
+                : [
+                    profileData.stats.dreamsCreated !== undefined,
+                    profileData.privacySettings?.showCompletedDreams !== false,
+                    profileData.privacySettings?.showFollowerCount !== false,
+                    profileData.privacySettings?.showFollowingCount !== false
+                  ].filter(Boolean).length === 3
+                  ? 'grid-cols-1 md:grid-cols-3'
+                  : [
+                      profileData.stats.dreamsCreated !== undefined,
+                      profileData.privacySettings?.showCompletedDreams !== false,
+                      profileData.privacySettings?.showFollowerCount !== false,
+                      profileData.privacySettings?.showFollowingCount !== false
+                    ].filter(Boolean).length === 2
+                    ? 'grid-cols-1 md:grid-cols-2'
+                    : 'grid-cols-1'
+            }`}>
+              {/* Dreams Created - Always visible */}
               <div className="text-center">
                 <div className={`text-2xl font-light ${
                   isDarkMode ? 'text-white' : 'text-slate-900'
@@ -361,42 +386,54 @@ const PublicProfile = ({ userId, onBack }) => {
                   Dreams Created
                 </div>
               </div>
-              <div className="text-center">
-                <div className={`text-2xl font-light ${
-                  isDarkMode ? 'text-white' : 'text-slate-900'
-                }`}>
-                  {profileData.stats.dreamsCompleted}
+
+              {/* Completed Dreams - Conditional */}
+              {profileData.privacySettings?.showCompletedDreams !== false && (
+                <div className="text-center">
+                  <div className={`text-2xl font-light ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'  
+                  }`}>
+                    {profileData.stats.dreamsCompleted}
+                  </div>
+                  <div className={`text-sm ${
+                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                  }`}>
+                    Completed
+                  </div>
                 </div>
-                <div className={`text-sm ${
-                  isDarkMode ? 'text-gray-400' : 'text-slate-600'
-                }`}>
-                  Completed
+              )}
+
+              {/* Followers - Conditional */}
+              {profileData.privacySettings?.showFollowerCount !== false && (
+                <div className="text-center">
+                  <div className={`text-2xl font-light ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    {profileData.stats.followers}
+                  </div>
+                  <div className={`text-sm ${
+                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                  }`}>
+                    Followers
+                  </div>
                 </div>
-              </div>
-              <div className="text-center">
-                <div className={`text-2xl font-light ${
-                  isDarkMode ? 'text-white' : 'text-slate-900'
-                }`}>
-                  {profileData.stats.followers}
+              )}
+
+              {/* Following - Conditional */}
+              {profileData.privacySettings?.showFollowingCount !== false && (
+                <div className="text-center">
+                  <div className={`text-2xl font-light ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    {profileData.stats.following}
+                  </div>
+                  <div className={`text-sm ${
+                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                  }`}>
+                    Following
+                  </div>
                 </div>
-                <div className={`text-sm ${
-                  isDarkMode ? 'text-gray-400' : 'text-slate-600'
-                }`}>
-                  Followers
-                </div>
-              </div>
-              <div className="text-center">
-                <div className={`text-2xl font-light ${
-                  isDarkMode ? 'text-white' : 'text-slate-900'
-                }`}>
-                  {profileData.stats.following}
-                </div>
-                <div className={`text-sm ${
-                  isDarkMode ? 'text-gray-400' : 'text-slate-600'
-                }`}>
-                  Following
-                </div>
-              </div>
+              )}
             </div>
           </CardContent>
         </Card>
