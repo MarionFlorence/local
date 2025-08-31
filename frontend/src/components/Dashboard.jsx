@@ -493,23 +493,46 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                                       <CheckCircle className="h-3 w-3" />
                                       Fulfilled ✨
                                     </div>
-                                  ) : remainingAmount > 0 ? (
-                                    <Button
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        handleMakeWishComeTrue(item, wishlist);
-                                      }}
-                                      size="sm"
-                                      className={`w-full mt-3 gap-1 text-xs rounded-full font-light border-0 shadow-lg transition-all duration-500 transform hover:scale-105 ${
-                                        isDarkMode 
-                                          ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
-                                          : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
-                                      }`}
-                                    >
-                                      <Sparkles className="h-3 w-3" />
-                                      Make Come True (${remainingAmount})
-                                    </Button>
-                                  ) : null}
+                                  ) : (
+                                    <div className="mt-3 space-y-2">
+                                      {/* Join & Donate Button */}
+                                      <Button
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          handleJoinAndDonate(item, wishlist);
+                                        }}
+                                        size="sm"
+                                        variant="outline"
+                                        className={`w-full gap-1 text-xs rounded-full font-light backdrop-blur-lg border transition-all duration-500 transform hover:scale-105 ${
+                                          isDarkMode 
+                                            ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20 hover:text-white' 
+                                            : 'bg-white/60 border-blue-200/50 text-slate-600 hover:bg-white/80 hover:text-slate-900'
+                                        }`}
+                                      >
+                                        <Heart className="h-3 w-3" />
+                                        Join & Donate
+                                      </Button>
+                                      
+                                      {/* Make Wish Come True Button - only if remaining amount > 0 */}
+                                      {remainingAmount > 0 && (
+                                        <Button
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleMakeWishComeTrue(item, wishlist);
+                                          }}
+                                          size="sm"
+                                          className={`w-full gap-1 text-xs rounded-full font-light border-0 shadow-lg transition-all duration-500 transform hover:scale-105 ${
+                                            isDarkMode 
+                                              ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
+                                              : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
+                                          }`}
+                                        >
+                                          <Sparkles className="h-3 w-3" />
+                                          Make Come True (${remainingAmount})
+                                        </Button>
+                                      )}
+                                    </div>
+                                  )}
                                 </CardContent>
                               </Card>
                             );
