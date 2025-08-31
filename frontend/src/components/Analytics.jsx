@@ -16,58 +16,97 @@ import {
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../utils/i18n';
 import { useTheme } from '../contexts/ThemeContext';
-import { mockAnalytics, mockWishlists, mockCategories } from '../data/mockData';
 
 const Analytics = () => {
   const { language } = useLanguage();
   const { t } = useTranslation(language);
   const { isDarkMode } = useTheme();
 
+  // Mock analytics data
   const stats = [
     {
-      title: 'Total Wishlists',
-      value: mockAnalytics.totalWishlists,
+      title: 'Total Dreams',
+      value: '12',
+      change: '+2.5%',
       icon: Heart,
-      color: 'from-red-500 to-pink-600',
-      change: '+2 this month'
+      color: 'from-pink-500 to-rose-600'
     },
     {
       title: 'Total Contributions',
-      value: mockAnalytics.totalContributions,
-      icon: Gift,
-      color: 'from-green-500 to-emerald-600',
-      change: '+5 this week'
-    },
-    {
-      title: 'Amount Received',
-      value: `$${mockAnalytics.totalAmountReceived}`,
+      value: '$2,847',
+      change: '+18.2%',
       icon: DollarSign,
-      color: 'from-blue-500 to-cyan-600',
-      change: '+$320 this month'
+      color: 'from-green-500 to-emerald-600'
     },
     {
-      title: 'Profile Views',
-      value: '2.4K',
-      icon: Eye,
-      color: 'from-purple-500 to-indigo-600',
-      change: '+12% this week'
+      title: 'Contributors',
+      value: '147',
+      change: '+12.1%',
+      icon: Users,
+      color: 'from-blue-500 to-cyan-600'
+    },
+    {
+      title: 'Dreams Fulfilled',
+      value: '8',
+      change: '+25.0%',
+      icon: Gift,
+      color: 'from-purple-500 to-violet-600'
     }
   ];
 
-  const categoryPerformance = mockCategories.map(category => {
-    const categoryWishlists = mockWishlists.filter(w => w.category === category.id);
-    const totalValue = categoryWishlists.reduce((sum, w) => sum + w.totalValue, 0);
-    const contributedValue = categoryWishlists.reduce((sum, w) => sum + w.contributedValue, 0);
-    const progress = totalValue > 0 ? (contributedValue / totalValue) * 100 : 0;
-    
-    return {
-      ...category,
-      wishlists: categoryWishlists.length,
-      totalValue,
-      contributedValue,
-      progress
-    };
-  }).filter(c => c.wishlists > 0);
+  const topDreams = [
+    {
+      id: 1,
+      title: 'MacBook Pro for Creative Work',
+      category: 'Tech',
+      progress: 85,
+      contributed: 2125,
+      goal: 2499,
+      contributors: 23
+    },
+    {
+      id: 2,
+      title: 'Art Supplies for Digital Painting',
+      category: 'Art',
+      progress: 92,
+      contributed: 460,
+      goal: 500,
+      contributors: 12
+    },
+    {
+      id: 3,
+      title: 'Camera for Photography Course',
+      category: 'Education',
+      progress: 67,
+      contributed: 670,
+      goal: 999,
+      contributors: 18
+    }
+  ];
+
+  const recentActivity = [
+    {
+      id: 1,
+      action: 'Sarah Johnson contributed $25',
+      dream: 'MacBook Pro for Creative Work',
+      time: '2 hours ago',
+      type: 'contribution'
+    },
+    {
+      id: 2,
+      action: 'Dream "Art Supplies" was 90% funded!',
+      dream: 'Art Supplies for Digital Painting',
+      time: '5 hours ago',
+      type: 'milestone'
+    },
+    {
+      id: 3,
+      action: 'Alex Chen became a contributor',
+      dream: 'Camera for Photography Course',
+      time: '1 day ago',
+      type: 'new_contributor'
+    }
+  ];
 
   return (
     <div className={`min-h-screen relative overflow-hidden transition-all duration-1000 ${
@@ -100,7 +139,7 @@ const Analytics = () => {
             <h1 className={`text-3xl md:text-4xl font-light ${
               isDarkMode ? 'text-white' : 'text-slate-900'
             }`}>
-              {t('analytics')}
+              Analytics Dashboard
             </h1>
             <p className={`mt-2 font-light ${
               isDarkMode ? 'text-gray-400' : 'text-slate-600'
@@ -109,193 +148,228 @@ const Analytics = () => {
             </p>
           </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stats.map((stat, index) => (
-            <Card key={index} className="bg-white/70 backdrop-blur-sm border-0 hover:shadow-lg transition-all duration-300">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-gray-600">{stat.title}</p>
-                    <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
-                    <p className="text-xs text-green-600 font-medium mt-1">
-                      {stat.change}
-                    </p>
-                  </div>
-                  <div className={`w-12 h-12 bg-gradient-to-br ${stat.color} rounded-xl flex items-center justify-center`}>
-                    <stat.icon className="h-6 w-6 text-white" />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Category Performance */}
-          <Card className="bg-white/70 backdrop-blur-sm border-0">
-            <CardHeader>
-              <CardTitle>Category Performance</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {categoryPerformance.map((category) => (
-                <div key={category.id} className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div 
-                        className="w-8 h-8 rounded-lg flex items-center justify-center text-sm"
-                        style={{ backgroundColor: category.color + '20', color: category.color }}
-                      >
-                        {category.icon}
-                      </div>
+          {/* Stats Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {stats.map((stat, index) => {
+              const IconComponent = stat.icon;
+              return (
+                <Card 
+                  key={index}
+                  className={`backdrop-blur-lg border transition-all duration-500 hover:scale-105 hover:shadow-xl ${
+                    isDarkMode 
+                      ? 'bg-white/10 border-white/20 hover:bg-white/15' 
+                      : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
+                  }`}
+                >
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
                       <div>
-                        <p className="font-medium text-gray-900">{category.name}</p>
-                        <p className="text-sm text-gray-600">
-                          {category.wishlists} {category.wishlists === 1 ? 'wishlist' : 'wishlists'}
+                        <p className={`text-sm font-light ${
+                          isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                        }`}>
+                          {stat.title}
+                        </p>
+                        <p className={`text-3xl font-light mt-1 ${
+                          isDarkMode ? 'text-white' : 'text-slate-900'
+                        }`}>
+                          {stat.value}
+                        </p>
+                        <p className="text-sm text-green-500 mt-1">
+                          {stat.change}
                         </p>
                       </div>
+                      <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg bg-gradient-to-br ${stat.color}`}>
+                        <IconComponent className="h-7 w-7 text-white" />
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <p className="font-medium text-gray-900">
-                        ${category.contributedValue} / ${category.totalValue}
-                      </p>
-                      <p className="text-sm text-gray-600">
-                        {Math.round(category.progress)}% funded
-                      </p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Top Performing Dreams */}
+            <Card className={`backdrop-blur-lg border shadow-xl ${
+              isDarkMode 
+                ? 'bg-white/10 border-white/20' 
+                : 'bg-white/40 border-blue-200/40'
+            }`}>
+              <CardHeader>
+                <CardTitle className={`font-light ${
+                  isDarkMode ? 'text-white' : 'text-slate-900'
+                }`}>
+                  Top Performing Dreams
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {topDreams.map((dream) => (
+                  <div key={dream.id} className={`p-4 rounded-lg backdrop-blur-lg ${
+                    isDarkMode ? 'bg-white/10' : 'bg-white/60'
+                  }`}>
+                    <div className="flex justify-between items-start mb-3">
+                      <div>
+                        <h3 className={`font-medium ${
+                          isDarkMode ? 'text-white' : 'text-slate-900'
+                        }`}>
+                          {dream.title}
+                        </h3>
+                        <p className={`text-sm ${
+                          isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                        }`}>
+                          {dream.category}
+                        </p>
+                      </div>
+                      <Badge className={`${
+                        isDarkMode 
+                          ? 'bg-green-500/20 text-green-300 border-green-500/30' 
+                          : 'bg-green-100 text-green-700 border-green-200'
+                      }`}>
+                        {dream.progress}%
+                      </Badge>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Progress value={dream.progress} className="h-2" />
+                      <div className="flex justify-between text-sm">
+                        <span className={`${
+                          isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                        }`}>
+                          ${dream.contributed} raised
+                        </span>
+                        <span className={`${
+                          isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                        }`}>
+                          {dream.contributors} contributors
+                        </span>
+                      </div>
                     </div>
                   </div>
-                  <Progress value={category.progress} className="h-2" />
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+                ))}
+              </CardContent>
+            </Card>
 
-          {/* Recent Activity */}
-          <Card className="bg-white/70 backdrop-blur-sm border-0">
-            <CardHeader>
-              <CardTitle>Recent Activity</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {mockAnalytics.recentActivity.map((activity, index) => (
-                  <div key={index} className="flex items-start gap-4 p-4 bg-white/50 rounded-lg">
-                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
-                      <span className="text-white text-sm font-medium">
-                        {activity.user.charAt(0)}
-                      </span>
+            {/* Recent Activity */}
+            <Card className={`backdrop-blur-lg border shadow-xl ${
+              isDarkMode 
+                ? 'bg-white/10 border-white/20' 
+                : 'bg-white/40 border-blue-200/40'
+            }`}>
+              <CardHeader>
+                <CardTitle className={`font-light ${
+                  isDarkMode ? 'text-white' : 'text-slate-900'
+                }`}>
+                  Recent Activity
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {recentActivity.map((activity) => (
+                  <div key={activity.id} className={`flex items-start gap-3 p-3 rounded-lg backdrop-blur-lg ${
+                    isDarkMode ? 'bg-white/10' : 'bg-white/60'
+                  }`}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
+                      activity.type === 'contribution' 
+                        ? 'bg-gradient-to-br from-green-500 to-emerald-600'
+                        : activity.type === 'milestone'
+                          ? 'bg-gradient-to-br from-purple-500 to-violet-600'
+                          : 'bg-gradient-to-br from-blue-500 to-cyan-600'
+                    }`}>
+                      {activity.type === 'contribution' && <DollarSign className="h-4 w-4 text-white" />}
+                      {activity.type === 'milestone' && <TrendingUp className="h-4 w-4 text-white" />}
+                      {activity.type === 'new_contributor' && <Users className="h-4 w-4 text-white" />}
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm text-gray-900">
-                        <span className="font-medium">{activity.user}</span>{' '}
+                    <div className="flex-1">
+                      <p className={`text-sm font-medium ${
+                        isDarkMode ? 'text-white' : 'text-slate-900'
+                      }`}>
                         {activity.action}
                       </p>
-                      <p className="text-xs text-gray-500 flex items-center gap-1 mt-1">
+                      <p className={`text-xs ${
+                        isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                      }`}>
+                        {activity.dream}
+                      </p>
+                      <p className={`text-xs flex items-center gap-1 mt-1 ${
+                        isDarkMode ? 'text-gray-500' : 'text-slate-500'
+                      }`}>
                         <Clock className="h-3 w-3" />
                         {activity.time}
                       </p>
                     </div>
                   </div>
                 ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              </CardContent>
+            </Card>
+          </div>
 
-        {/* Top Wishlists */}
-        <Card className="bg-white/70 backdrop-blur-sm border-0">
-          <CardHeader>
-            <CardTitle>Top Performing Wishlists</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {mockWishlists
-                .sort((a, b) => (b.contributedValue / b.totalValue) - (a.contributedValue / a.totalValue))
-                .slice(0, 3)
-                .map((wishlist) => {
-                  const progress = (wishlist.contributedValue / wishlist.totalValue) * 100;
-                  const category = mockCategories.find(c => c.id === wishlist.category);
-                  
-                  return (
-                    <div key={wishlist.id} className="p-4 bg-white/50 rounded-lg">
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-3">
-                          <h3 className="font-medium text-gray-900">{wishlist.title}</h3>
-                          {category && (
-                            <Badge 
-                              style={{ backgroundColor: category.color + '20', color: category.color }}
-                            >
-                              {category.icon} {category.name}
-                            </Badge>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-4 text-sm text-gray-600">
-                          <div className="flex items-center gap-1">
-                            <Users className="h-4 w-4" />
-                            {wishlist.contributors.length}
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <DollarSign className="h-4 w-4" />
-                            {wishlist.contributedValue}
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <div className="flex justify-between text-sm">
-                          <span className="text-gray-600">Progress</span>
-                          <span className="font-medium">
-                            ${wishlist.contributedValue} / ${wishlist.totalValue}
-                          </span>
-                        </div>
-                        <Progress value={progress} className="h-2" />
-                        <p className="text-xs text-gray-500">
-                          {Math.round(progress)}% funded
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Monthly Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Card className="bg-gradient-to-br from-blue-600 to-purple-600 text-white border-0">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-blue-100">This Month</p>
-                  <p className="text-2xl font-bold">$1,250</p>
-                  <p className="text-sm text-blue-100">+23% from last month</p>
+          {/* Monthly Performance */}
+          <Card className={`backdrop-blur-lg border shadow-xl ${
+            isDarkMode 
+              ? 'bg-white/10 border-white/20' 
+              : 'bg-white/40 border-blue-200/40'
+          }`}>
+            <CardHeader>
+              <CardTitle className={`font-light ${
+                isDarkMode ? 'text-white' : 'text-slate-900'
+              }`}>
+                Monthly Performance
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className={`text-center p-4 rounded-lg backdrop-blur-lg ${
+                  isDarkMode ? 'bg-white/10' : 'bg-white/60'
+                }`}>
+                  <Calendar className={`h-8 w-8 mx-auto mb-2 ${
+                    isDarkMode ? 'text-blue-400' : 'text-blue-600'
+                  }`} />
+                  <p className={`text-2xl font-light ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    28
+                  </p>
+                  <p className={`text-sm ${
+                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                  }`}>
+                    Days Active
+                  </p>
                 </div>
-                <TrendingUp className="h-8 w-8 text-blue-200" />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gradient-to-br from-green-600 to-emerald-600 text-white border-0">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-green-100">New Contributors</p>
-                  <p className="text-2xl font-bold">47</p>
-                  <p className="text-sm text-green-100">+8 this week</p>
+                
+                <div className={`text-center p-4 rounded-lg backdrop-blur-lg ${
+                  isDarkMode ? 'bg-white/10' : 'bg-white/60'
+                }`}>
+                  <Eye className={`h-8 w-8 mx-auto mb-2 ${
+                    isDarkMode ? 'text-purple-400' : 'text-purple-600'
+                  }`} />
+                  <p className={`text-2xl font-light ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    1,247
+                  </p>
+                  <p className={`text-sm ${
+                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                  }`}>
+                    Dream Views
+                  </p>
                 </div>
-                <Users className="h-8 w-8 text-green-200" />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gradient-to-br from-purple-600 to-pink-600 text-white border-0">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-purple-100">Shares</p>
-                  <p className="text-2xl font-bold">156</p>
-                  <p className="text-sm text-purple-100">+12 today</p>
+                
+                <div className={`text-center p-4 rounded-lg backdrop-blur-lg ${
+                  isDarkMode ? 'bg-white/10' : 'bg-white/60'
+                }`}>
+                  <Share2 className={`h-8 w-8 mx-auto mb-2 ${
+                    isDarkMode ? 'text-green-400' : 'text-green-600'
+                  }`} />
+                  <p className={`text-2xl font-light ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    89
+                  </p>
+                  <p className={`text-sm ${
+                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                  }`}>
+                    Shares
+                  </p>
                 </div>
-                <Share2 className="h-8 w-8 text-purple-200" />
               </div>
             </CardContent>
           </Card>
