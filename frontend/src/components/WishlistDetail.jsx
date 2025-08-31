@@ -34,6 +34,7 @@ const WishlistDetail = ({ wishlist, onBack, onEdit }) => {
   
   const [showAddItem, setShowAddItem] = useState(false);
   const [showContribute, setShowContribute] = useState(null);
+  const [isProcessingPayment, setIsProcessingPayment] = useState(null);
   const [newItem, setNewItem] = useState({
     name: '',
     description: '',
