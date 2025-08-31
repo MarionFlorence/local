@@ -273,7 +273,7 @@ const LandingPage = ({ onGetStarted }) => {
                   <img 
                     src={testimonial.avatar}
                     alt={testimonial.name}
-                    className="w-12 h-12 rounded-2xl border-2 border-white/30 shadow-lg"
+                    className="w-12 h-12 rounded-2xl border-2 border-white/20 shadow-md"
                   />
                   <span className={`font-medium transition-all duration-500 ${
                     isDarkMode ? 'text-white' : 'text-gray-800'
