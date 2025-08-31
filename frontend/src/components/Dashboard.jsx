@@ -124,12 +124,12 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
               <h1 className={`text-4xl md:text-5xl font-light mb-3 transition-all duration-500 ${
                 isDarkMode ? 'text-white' : 'text-slate-900'
               }`}>
-                {t('myWishlists')}
+                My Dreams
               </h1>
               <p className={`text-lg font-light ${
                 isDarkMode ? 'text-gray-400' : 'text-slate-600'
               }`}>
-                Manage your wishlists and track contributions
+                Manage your dream lists and track contributions
               </p>
             </div>
             
