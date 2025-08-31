@@ -100,11 +100,11 @@ const PaymentModal = ({
       </div>
 
       {/* Item Details */}
-      <Card className={`${
+      <Card className={`backdrop-blur-lg border ${
         isDarkMode 
-          ? 'bg-white/5 border-white/10' 
-          : 'bg-slate-50/50 border-slate-200/30'
-      } backdrop-blur-sm`}>
+          ? 'bg-white/10 border-white/20' 
+          : 'bg-white/60 border-blue-200/50'
+      }`}>
         <CardContent className="p-4">
           <div className="flex items-center gap-4">
             <img 
