@@ -20,6 +20,7 @@ const AppContent = () => {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [currentView, setCurrentView] = useState('dashboard');
   const [selectedWishlist, setSelectedWishlist] = useState(null);
+  const [viewingUserId, setViewingUserId] = useState(null);
 
   const handleGetStarted = () => {
     if (isAuthenticated) {
@@ -32,6 +33,7 @@ const AppContent = () => {
   const handleViewChange = (view) => {
     setCurrentView(view);
     setSelectedWishlist(null);
+    setViewingUserId(null);
   };
 
   const handleCreateWishlist = () => {
@@ -46,7 +48,13 @@ const AppContent = () => {
 
   const handleBackToDashboard = () => {
     setSelectedWishlist(null);
+    setViewingUserId(null);
     setCurrentView('dashboard');
+  };
+
+  const handleViewPublicProfile = (userId) => {
+    setViewingUserId(userId);
+    setCurrentView('public-profile');
   };
 
   const handleEditWishlist = () => {
