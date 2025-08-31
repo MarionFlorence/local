@@ -520,6 +520,61 @@ const Profile = () => {
                   })}
                 </CardContent>
               </Card>
+
+              {/* Privacy Settings */}
+              <Card className={`backdrop-blur-lg border shadow-xl ${
+                isDarkMode 
+                  ? 'bg-white/10 border-white/20' 
+                  : 'bg-white/40 border-blue-200/40'
+              }`}>
+                <CardHeader>
+                  <CardTitle className={`text-xl font-light flex items-center gap-2 ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    <Shield className="h-5 w-5" />
+                    Public Profile Privacy
+                  </CardTitle>
+                  <p className={`text-sm font-light ${
+                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                  }`}>
+                    Control what others can see on your public profile
+                  </p>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {[
+                    { key: 'showFollowerCount', label: 'Follower Count', desc: 'Show how many people follow you' },
+                    { key: 'showFollowingCount', label: 'Following Count', desc: 'Show how many people you follow' },
+                    { key: 'showCompletedDreams', label: 'Completed Dreams', desc: 'Show how many dreams you\'ve completed' },
+                    { key: 'showRecentDreams', label: 'Recent Dreams', desc: 'Show your recent dream lists and progress' }
+                  ].map((setting) => (
+                    <div key={setting.key} className="flex items-center justify-between">
+                      <div className="flex-1">
+                        <h4 className={`text-sm font-medium ${
+                          isDarkMode ? 'text-white' : 'text-slate-900'
+                        }`}>
+                          {setting.label}
+                        </h4>
+                        <p className={`text-xs ${
+                          isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                        }`}>
+                          {setting.desc}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          checked={profileData.privacySettings[setting.key]}
+                          onCheckedChange={() => handlePrivacyToggle(setting.key)}
+                        />
+                        {profileData.privacySettings[setting.key] ? (
+                          <Eye className="h-4 w-4 text-green-500" />
+                        ) : (
+                          <EyeOff className="h-4 w-4 text-gray-400" />
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
             </div>
 
             {/* Sidebar */}
