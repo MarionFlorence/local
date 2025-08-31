@@ -27,7 +27,27 @@ const Navigation = ({ activeView, onViewChange }) => {
   const { isDarkMode } = useTheme();
   const [showSubscriptionManager, setShowSubscriptionManager] = useState(false);
 
-  const navItems = [
+  const getSubscriptionIcon = () => {
+    switch (subscription.plan) {
+      case 'pro':
+        return <Crown className="h-3 w-3" />;
+      case 'magician':
+        return <Sparkles className="h-3 w-3" />;
+      default:
+        return null;
+    }
+  };
+
+  const getSubscriptionColor = () => {
+    switch (subscription.plan) {
+      case 'pro':
+        return 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black';
+      case 'magician':
+        return 'bg-gradient-to-r from-purple-500 to-pink-600 text-white';
+      default:
+        return isDarkMode ? 'bg-gray-500/20 text-gray-400' : 'bg-gray-100 text-gray-600';
+    }
+  };
     { id: 'dashboard', icon: Home, labelKey: 'dashboard' },
     { id: 'analytics', icon: BarChart3, labelKey: 'analytics' },
     { id: 'chat', icon: MessageCircle, labelKey: 'chat' },
