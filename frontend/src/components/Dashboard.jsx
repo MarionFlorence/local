@@ -333,6 +333,146 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
             </Button>
           </div>
 
+          {/* Demo Mode & User Discovery */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Demo Mode Card */}
+            <Card className={`backdrop-blur-lg border shadow-xl transition-all duration-500 hover:scale-105 ${
+              isDarkMode 
+                ? 'bg-white/10 border-white/20 hover:bg-white/15' 
+                : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
+            }`}>
+              <CardHeader>
+                <CardTitle className={`text-lg font-light flex items-center gap-2 ${
+                  isDarkMode ? 'text-white' : 'text-slate-900'
+                }`}>
+                  <Sparkles className="h-5 w-5 text-yellow-500" />
+                  Demo Mode
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className={`text-sm ${
+                  isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                }`}>
+                  New to DreamShare? Try our demo features to see how everything works!
+                </p>
+                <div className="space-y-2">
+                  <Button
+                    onClick={() => onViewProfile('demo-user')}
+                    variant="outline"
+                    size="sm"
+                    className={`w-full justify-start gap-2 rounded-lg ${
+                      isDarkMode 
+                        ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20' 
+                        : 'bg-white/60 border-blue-200/50 text-slate-600 hover:bg-white/80'
+                    }`}
+                  >
+                    <Users className="h-4 w-4" />
+                    View Demo Profile
+                  </Button>
+                  <Button
+                    onClick={() => setShowDemoMode(true)}
+                    variant="outline"
+                    size="sm"
+                    className={`w-full justify-start gap-2 rounded-lg ${
+                      isDarkMode 
+                        ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20' 
+                        : 'bg-white/60 border-blue-200/50 text-slate-600 hover:bg-white/80'
+                    }`}
+                  >
+                    <Star className="h-4 w-4" />
+                    Demo Features
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* User Discovery */}
+            <Card className={`backdrop-blur-lg border shadow-xl transition-all duration-500 hover:scale-105 lg:col-span-2 ${
+              isDarkMode 
+                ? 'bg-white/10 border-white/20 hover:bg-white/15' 
+                : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
+            }`}>
+              <CardHeader>
+                <CardTitle className={`text-lg font-light flex items-center gap-2 ${
+                  isDarkMode ? 'text-white' : 'text-slate-900'
+                }`}>
+                  <Users className="h-5 w-5 text-blue-500" />
+                  Discover Dreamers
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {[
+                    { 
+                      id: 'demo-user', 
+                      name: 'Alex Dream Maker', 
+                      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=alex&backgroundColor=c0aede',
+                      dreams: 12,
+                      completed: 8,
+                      badge: 'Magician'
+                    },
+                    { 
+                      id: 'user-2', 
+                      name: 'Sarah Explorer', 
+                      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=sarah&backgroundColor=b6e3f4',
+                      dreams: 6,
+                      completed: 3,
+                      badge: 'Dreamer'
+                    },
+                    { 
+                      id: 'user-3', 
+                      name: 'Mike Adventurer', 
+                      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=mike&backgroundColor=fde68a',
+                      dreams: 15,
+                      completed: 12,
+                      badge: 'Magician'
+                    }
+                  ].map((user) => (
+                    <div 
+                      key={user.id}
+                      onClick={() => onViewProfile(user.id)}
+                      className={`p-4 rounded-xl cursor-pointer transition-all duration-300 hover:scale-105 ${
+                        isDarkMode ? 'bg-white/10 hover:bg-white/20' : 'bg-white/50 hover:bg-white/70'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 mb-3">
+                        <img 
+                          src={user.avatar} 
+                          alt={user.name}
+                          className="w-10 h-10 rounded-full"
+                        />
+                        <div className="flex-1">
+                          <h4 className={`font-medium text-sm ${
+                            isDarkMode ? 'text-white' : 'text-slate-900'
+                          }`}>
+                            {user.name}
+                          </h4>
+                          <Badge 
+                            className={`text-xs ${
+                              user.badge === 'Magician' 
+                                ? 'bg-gradient-to-r from-purple-500 to-pink-600 text-white'
+                                : 'bg-gray-500/20 text-gray-400'
+                            }`}
+                          >
+                            {user.badge}
+                          </Badge>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 text-xs">
+                        <div className={isDarkMode ? 'text-gray-400' : 'text-slate-600'}>
+                          {user.dreams} dreams
+                        </div>
+                        <div className={isDarkMode ? 'text-gray-400' : 'text-slate-600'}>
+                          {user.completed} completed
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
           {/* Wishlists Grid */}
           {filteredWishlists.length === 0 ? (
             <Card className={`backdrop-blur-lg border shadow-xl ${
