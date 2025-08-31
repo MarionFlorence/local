@@ -243,6 +243,35 @@ const Profile = () => {
     }
   };
 
+  const handlePrivacyToggle = (setting) => {
+    const newProfileData = {
+      ...profileData,
+      privacySettings: {
+        ...profileData.privacySettings,
+        [setting]: !profileData.privacySettings[setting]
+      }
+    };
+    setProfileData(newProfileData);
+    
+    // Auto-save privacy changes
+    try {
+      localStorage.setItem('dreamshare-profile', JSON.stringify(newProfileData));
+      const settingNames = {
+        showFollowerCount: 'Follower Count',
+        showFollowingCount: 'Following Count', 
+        showCompletedDreams: 'Completed Dreams',
+        showRecentDreams: 'Recent Dreams'
+      };
+      toast({
+        title: `Privacy Updated`,
+        description: `${settingNames[setting]} is now ${newProfileData.privacySettings[setting] ? 'visible' : 'hidden'} on your public profile.`,
+        duration: 2000,
+      });
+    } catch (error) {
+      console.error('Failed to auto-save privacy setting:', error);
+    }
+  };
+
   const handleRequestResponse = (requestId, action) => {
     toast({
       title: action === 'accept' ? "Request Accepted!" : "Request Declined",
