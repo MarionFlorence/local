@@ -211,7 +211,7 @@ const LandingPage = ({ onGetStarted }) => {
             <Card key={index} className={`group backdrop-blur-md border transition-all duration-500 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transform hover:scale-105 ${
               isDarkMode 
                 ? 'bg-white/5 border-white/10 hover:bg-white/10' 
-                : 'bg-white/15 border-white/20 hover:bg-white/25 shadow-white/10 hover:shadow-white/15'
+                : 'bg-white/40 border-gray-200/30 hover:bg-white/60'
             }`}>
               <CardContent className="p-8 text-center">
                 <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${
