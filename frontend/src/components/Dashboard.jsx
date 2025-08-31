@@ -21,9 +21,11 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showDonationModal, setShowDonationModal] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showCategoryManager, setShowCategoryManager] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [selectedWishlist, setSelectedWishlist] = useState(null);
   const [wishlistsData, setWishlistsData] = useState(mockWishlists);
+  const [categories, setCategories] = useState(mockCategories);
 
   const filteredWishlists = selectedCategory === 'all' 
     ? wishlistsData 
