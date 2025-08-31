@@ -75,8 +75,8 @@ export const SubscriptionProvider = ({ children }) => {
   };
 
   const canCreateDream = () => {
-    if (subscription.plan === 'pro') return true;
-    // For free and magician users, check if they already have a dream list
+    if (subscription.plan === 'magician') return true;
+    // For free users, check if they already have a dream list
     return subscription.features.maxDreamLists > 0; // This would be checked against actual user data
   };
 
