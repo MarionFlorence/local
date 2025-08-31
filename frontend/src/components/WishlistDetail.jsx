@@ -18,7 +18,9 @@ import {
   ExternalLink,
   Heart,
   Gift,
-  CreditCard
+  CreditCard,
+  Sparkles,
+  CheckCircle
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../utils/i18n';
