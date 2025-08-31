@@ -52,7 +52,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
             
             <Button 
               onClick={onCreateWishlist}
-              className="bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white gap-3 px-6 py-3 rounded-2xl font-medium shadow-xl shadow-pink-500/25 border-0 transition-all duration-300 transform hover:scale-105"
+              className="bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-white gap-3 px-6 py-3 rounded-2xl font-medium shadow-lg shadow-yellow-400/20 border-0 transition-all duration-300 transform hover:scale-105"
             >
               <Plus className="h-5 w-5" />
               {t('createWishlist')}
