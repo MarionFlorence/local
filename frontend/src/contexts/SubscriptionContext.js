@@ -44,20 +44,6 @@ export const SubscriptionProvider = ({ children }) => {
         customization: false
       },
       magician: {
-        canCreateMultipleDreams: false,
-        canUseAdvancedFeatures: true,
-        canAccessAnalytics: false,
-        maxDreamLists: 1,
-        prioritySupport: false,
-        customization: false,
-        magicianBadge: true,
-        unlimitedContributions: true,
-        personalMessages: true,
-        socialIntegration: true,
-        cosmicSounds: true,
-        priorityContributions: true
-      },
-      pro: {
         canCreateMultipleDreams: true,
         canUseAdvancedFeatures: true,
         canAccessAnalytics: true,
