@@ -42,17 +42,17 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
           {/* Header */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
-              <h1 className="text-4xl md:text-5xl font-extralight text-gray-800">
+              <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-violet-400">
                 {t('myWishlists')}
               </h1>
-              <p className="text-gray-600 mt-3 font-light text-lg">
+              <p className="text-gray-300 mt-3 text-lg">
                 Manage your wishlists and track contributions
               </p>
             </div>
             
             <Button 
               onClick={onCreateWishlist}
-              className="bg-white/30 backdrop-blur-xl border border-white/40 text-gray-700 hover:bg-white/40 gap-3 px-6 py-3 rounded-2xl font-light transition-all duration-300"
+              className="bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white gap-3 px-6 py-3 rounded-2xl font-medium shadow-xl shadow-pink-500/25 border-0 transition-all duration-300 transform hover:scale-105"
             >
               <Plus className="h-5 w-5" />
               {t('createWishlist')}
@@ -61,65 +61,65 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
 
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="bg-white/20 backdrop-blur-xl border border-white/30 hover:bg-white/30 transition-all duration-500 rounded-3xl">
+            <Card className="bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 transition-all duration-500 rounded-3xl shadow-xl hover:shadow-2xl transform hover:scale-105">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-light text-gray-600">Total Value</p>
-                    <p className="text-3xl font-extralight text-gray-800 mt-1">
+                    <p className="text-sm text-gray-300">Total Value</p>
+                    <p className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 mt-1">
                       ${totalStats.totalValue.toLocaleString()}
                     </p>
                   </div>
-                  <div className="w-14 h-14 bg-white/30 backdrop-blur-xl rounded-2xl flex items-center justify-center border border-white/40">
-                    <DollarSign className="h-7 w-7 text-gray-600" />
+                  <div className="w-14 h-14 bg-gradient-to-br from-emerald-400 to-cyan-600 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/25">
+                    <DollarSign className="h-7 w-7 text-white" />
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-white/20 backdrop-blur-xl border border-white/30 hover:bg-white/30 transition-all duration-500 rounded-3xl">
+            <Card className="bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 transition-all duration-500 rounded-3xl shadow-xl hover:shadow-2xl transform hover:scale-105">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-light text-gray-600">Contributed</p>
-                    <p className="text-3xl font-extralight text-gray-800 mt-1">
+                    <p className="text-sm text-gray-300">Contributed</p>
+                    <p className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 mt-1">
                       ${totalStats.totalContributed.toLocaleString()}
                     </p>
                   </div>
-                  <div className="w-14 h-14 bg-white/30 backdrop-blur-xl rounded-2xl flex items-center justify-center border border-white/40">
-                    <TrendingUp className="h-7 w-7 text-gray-600" />
+                  <div className="w-14 h-14 bg-gradient-to-br from-blue-400 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/25">
+                    <TrendingUp className="h-7 w-7 text-white" />
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-white/20 backdrop-blur-xl border border-white/30 hover:bg-white/30 transition-all duration-500 rounded-3xl">
+            <Card className="bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 transition-all duration-500 rounded-3xl shadow-xl hover:shadow-2xl transform hover:scale-105">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-light text-gray-600">Contributors</p>
-                    <p className="text-3xl font-extralight text-gray-800 mt-1">
+                    <p className="text-sm text-gray-300">Contributors</p>
+                    <p className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-pink-400 mt-1">
                       {totalStats.totalContributors}
                     </p>
                   </div>
-                  <div className="w-14 h-14 bg-white/30 backdrop-blur-xl rounded-2xl flex items-center justify-center border border-white/40">
-                    <Users className="h-7 w-7 text-gray-600" />
+                  <div className="w-14 h-14 bg-gradient-to-br from-violet-400 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg shadow-violet-500/25">
+                    <Users className="h-7 w-7 text-white" />
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-white/20 backdrop-blur-xl border border-white/30 hover:bg-white/30 transition-all duration-500 rounded-3xl">
+            <Card className="bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 transition-all duration-500 rounded-3xl shadow-xl hover:shadow-2xl transform hover:scale-105">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-light text-gray-600">Active Lists</p>
-                    <p className="text-3xl font-extralight text-gray-800 mt-1">
+                    <p className="text-sm text-gray-300">Active Lists</p>
+                    <p className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-400 mt-1">
                       {totalStats.activeWishlists}
                     </p>
                   </div>
-                  <div className="w-14 h-14 bg-white/30 backdrop-blur-xl rounded-2xl flex items-center justify-center border border-white/40">
-                    <Calendar className="h-7 w-7 text-gray-600" />
+                  <div className="w-14 h-14 bg-gradient-to-br from-orange-400 to-red-600 rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/25">
+                    <Calendar className="h-7 w-7 text-white" />
                   </div>
                 </div>
               </CardContent>
