@@ -336,7 +336,7 @@ const PublicProfile = ({ userId, onBack }) => {
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-8 pt-8 border-t border-white/20">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-8 border-t border-white/20">
               <div className="text-center">
                 <div className={`text-2xl font-light ${
                   isDarkMode ? 'text-white' : 'text-slate-900'
@@ -359,18 +359,6 @@ const PublicProfile = ({ userId, onBack }) => {
                   isDarkMode ? 'text-gray-400' : 'text-slate-600'
                 }`}>
                   Completed
-                </div>
-              </div>
-              <div className="text-center">
-                <div className={`text-2xl font-light ${
-                  isDarkMode ? 'text-white' : 'text-slate-900'
-                }`}>
-                  ${profileData.stats.totalContributed.toLocaleString()}
-                </div>
-                <div className={`text-sm ${
-                  isDarkMode ? 'text-gray-400' : 'text-slate-600'
-                }`}>
-                  Contributed
                 </div>
               </div>
               <div className="text-center">
