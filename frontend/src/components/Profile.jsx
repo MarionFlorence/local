@@ -183,10 +183,37 @@ const Profile = () => {
   };
 
   const saveProfile = () => {
-    toast({
-      title: "Profile Saved!",
-      description: "Your profile has been updated successfully.",
-    });
+    try {
+      // Save profile data to localStorage
+      localStorage.setItem('dreamshare-profile', JSON.stringify(profileData));
+      
+      // Also update the user context if available (for avatar)
+      if (user && profileData.profilePhoto !== user.avatar) {
+        // In a real app, this would make an API call to update the user
+        // For now, we'll update localStorage user data
+        const savedUser = localStorage.getItem('wishlist-user');
+        if (savedUser) {
+          const userData = JSON.parse(savedUser);
+          userData.avatar = profileData.profilePhoto;
+          userData.name = profileData.name;
+          localStorage.setItem('wishlist-user', JSON.stringify(userData));
+        }
+      }
+      
+      toast({
+        title: "✅ Profile Saved!",
+        description: "Your profile has been updated successfully and saved.",
+        duration: 3000,
+      });
+    } catch (error) {
+      console.error('Failed to save profile:', error);
+      toast({
+        title: "❌ Save Failed",
+        description: "There was an error saving your profile. Please try again.",
+        variant: "destructive",
+        duration: 3000,
+      });
+    }
   };
 
   return (
