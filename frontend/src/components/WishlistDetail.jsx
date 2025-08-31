@@ -120,8 +120,30 @@ const WishlistDetail = ({ wishlist, onBack, onEdit }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-4 md:p-8">
-      <div className="max-w-6xl mx-auto space-y-8">
+    <div className={`min-h-screen relative overflow-hidden transition-all duration-700 ${
+      isDarkMode 
+        ? 'bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900' 
+        : 'bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20'
+    }`}>
+      
+      {/* Ultra-subtle background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        {isDarkMode ? (
+          <>
+            <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl"></div>
+            <div className="absolute top-1/2 -left-40 w-96 h-96 bg-gradient-to-br from-emerald-400/15 to-cyan-600/20 rounded-full blur-3xl"></div>
+          </>
+        ) : (
+          <>
+            <div className="absolute -top-40 -right-40 w-80 h-80 bg-slate-100/20 rounded-full blur-3xl"></div>
+            <div className="absolute top-1/2 -left-40 w-96 h-96 bg-blue-100/15 rounded-full blur-3xl"></div>
+            <div className="absolute -bottom-40 right-1/3 w-64 h-64 bg-indigo-100/10 rounded-full blur-3xl"></div>
+          </>
+        )}
+      </div>
+
+      <div className="relative z-10 p-4 md:p-8">
+        <div className="max-w-6xl mx-auto space-y-8">
         {/* Header */}
         <div className="flex items-center gap-4">
           <Button 
