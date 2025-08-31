@@ -330,10 +330,10 @@ const LandingPage = ({ onGetStarted }) => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <div className={`w-10 h-10 rounded-2xl flex items-center justify-center border shadow-lg transition-all duration-500 ${
+                <div className={`w-10 h-10 rounded-2xl flex items-center justify-center border shadow-md transition-all duration-500 ${
                   isDarkMode 
-                    ? 'bg-gradient-to-br from-pink-500 to-violet-600 border-white/20 shadow-pink-500/25' 
-                    : 'bg-gradient-to-br from-yellow-400 to-orange-500 border-white/40 shadow-yellow-400/30'
+                    ? 'bg-gradient-to-br from-pink-500 to-violet-600 border-white/10 shadow-pink-500/20' 
+                    : 'bg-gradient-to-br from-yellow-400 to-orange-500 border-white/20 shadow-yellow-400/20'
                 }`}>
                   <Heart className="h-5 w-5 text-white" />
                 </div>
