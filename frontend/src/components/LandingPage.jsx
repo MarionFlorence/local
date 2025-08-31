@@ -160,13 +160,13 @@ const LandingPage = ({ onGetStarted }) => {
               ? 'text-white' 
               : 'text-slate-900'
           }`}>
-            {t('heroTitle')}
+            {t('heroTitle')} - Share Your Dreams
           </h1>
           
           <p className={`text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed font-light transition-all duration-500 ${
             isDarkMode ? 'text-gray-300' : 'text-slate-600'
           }`}>
-            {t('heroSubtitle')}
+            Create and share your dream lists, let friends and family help make them come true
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
