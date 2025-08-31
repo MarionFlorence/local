@@ -216,7 +216,7 @@ const LandingPage = ({ onGetStarted }) => {
               <CardContent className="p-8 text-center">
                 <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${
                   isDarkMode ? feature.darkGradient : feature.lightGradient
-                } flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-500 shadow-lg`}>
+                } flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-500 shadow-md`}>
                   <feature.icon className="h-7 w-7 text-white" />
                 </div>
                 
