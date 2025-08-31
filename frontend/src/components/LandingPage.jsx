@@ -389,7 +389,7 @@ const LandingPage = ({ onGetStarted }) => {
           </div>
           
           <div className={`border-t mt-12 pt-8 text-center transition-all duration-500 ${
-            isDarkMode ? 'border-white/10 text-gray-400' : 'border-white/30 text-gray-600'
+            isDarkMode ? 'border-white/5 text-gray-400' : 'border-white/15 text-gray-600'
           }`}>
             <p>&copy; 2024 WishShare. All rights reserved.</p>
           </div>
