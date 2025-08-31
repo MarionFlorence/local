@@ -72,6 +72,12 @@ const PublicProfile = ({ userId, onBack }) => {
             x: true,
             youtube: false
           },
+          privacySettings: {
+            showFollowerCount: true,
+            showFollowingCount: true,
+            showCompletedDreams: true,
+            showRecentDreams: true
+          },
           recentDreams: [
             {
               title: 'Photography Equipment',
