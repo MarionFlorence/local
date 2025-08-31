@@ -13,8 +13,8 @@ const ThemeToggle = () => {
       onClick={toggleTheme}
       className={`relative overflow-hidden transition-all duration-500 rounded-2xl ${
         isDarkMode 
-          ? 'bg-white/10 backdrop-blur-xl border border-white/20 text-gray-300 hover:bg-white/20 hover:text-white' 
-          : 'bg-white/30 backdrop-blur-xl border border-white/30 text-gray-700 hover:bg-white/50 shadow-lg hover:shadow-xl'
+          ? 'bg-white/5 backdrop-blur-md border border-white/10 text-gray-300 hover:bg-white/10 hover:text-white' 
+          : 'bg-white/15 backdrop-blur-md border border-white/20 text-gray-700 hover:bg-white/30 shadow-sm hover:shadow-md'
       }`}
     >
       <div className={`flex items-center gap-2 transition-transform duration-500 ${isDarkMode ? 'translate-x-0' : 'translate-x-0'}`}>
