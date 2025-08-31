@@ -123,6 +123,30 @@ const Navigation = ({ activeView, onViewChange }) => {
             {/* Theme & Language */}
             <ThemeToggle />
             <LanguageSwitcher />
+
+            {/* Subscription Badge & Upgrade */}
+            {subscription.plan === 'free' && (
+              <Button
+                onClick={() => setShowSubscriptionManager(true)}
+                className={`gap-2 px-4 py-2 rounded-full font-light border-0 shadow-lg transition-all duration-500 transform hover:scale-105 ${
+                  isDarkMode 
+                    ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
+                    : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
+                }`}
+              >
+                <Crown className="h-4 w-4" />
+                <span className="hidden sm:inline">Upgrade</span>
+              </Button>
+            )}
+
+            {subscription.plan !== 'free' && (
+              <Badge className={`gap-1 px-3 py-1 font-light ${getSubscriptionColor()}`}>
+                {getSubscriptionIcon()}
+                <span className="hidden sm:inline">
+                  {subscription.plan === 'pro' ? 'Pro' : 'Magician'}
+                </span>
+              </Badge>
+            )}
             
             {/* User Profile Dropdown */}
             <DropdownMenu>
