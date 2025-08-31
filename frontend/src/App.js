@@ -80,6 +80,7 @@ const AppContent = () => {
           <Dashboard 
             onCreateWishlist={handleCreateWishlist}
             onViewWishlist={handleViewWishlist}
+            onViewProfile={handleViewPublicProfile}
           />
         );
       case 'wishlist-detail':
@@ -96,11 +97,19 @@ const AppContent = () => {
         return <Chat />;
       case 'profile':
         return <Profile />;
+      case 'public-profile':
+        return (
+          <PublicProfile 
+            userId={viewingUserId}
+            onBack={handleBackToDashboard}
+          />
+        );
       default:
         return (
           <Dashboard 
             onCreateWishlist={handleCreateWishlist}
             onViewWishlist={handleViewWishlist}
+            onViewProfile={handleViewPublicProfile}
           />
         );
     }
