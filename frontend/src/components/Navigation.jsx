@@ -139,7 +139,7 @@ const Navigation = ({ activeView, onViewChange }) => {
               <Badge className={`gap-1 px-3 py-1 font-light ${getSubscriptionColor()}`}>
                 {getSubscriptionIcon()}
                 <span className="hidden sm:inline">
-                  {subscription.plan === 'pro' ? 'Pro' : 'Magician'}
+                  {subscription.plan === 'magician' ? 'Magician' : 'Free'}
                 </span>
               </Badge>
             )}
