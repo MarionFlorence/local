@@ -21,29 +21,21 @@ const LandingPage = ({ onGetStarted }) => {
       icon: Shield,
       titleKey: 'feature1Title',
       descKey: 'feature1Desc',
-      lightGradient: 'from-amber-300 via-yellow-400 to-orange-400',
-      darkGradient: 'from-emerald-400 via-teal-500 to-cyan-600'
     },
     {
       icon: Share2,
       titleKey: 'feature2Title',
       descKey: 'feature2Desc',
-      lightGradient: 'from-pink-300 via-purple-400 to-indigo-400',
-      darkGradient: 'from-blue-400 via-purple-500 to-pink-600'
     },
     {
       icon: MessageCircle,
       titleKey: 'feature3Title',
       descKey: 'feature3Desc',
-      lightGradient: 'from-emerald-300 via-teal-400 to-cyan-400',
-      darkGradient: 'from-violet-400 via-purple-500 to-indigo-600'
     },
     {
       icon: BarChart3,
       titleKey: 'feature4Title',
       descKey: 'feature4Desc',
-      lightGradient: 'from-rose-300 via-pink-400 to-purple-400',
-      darkGradient: 'from-orange-400 via-red-500 to-pink-600'
     }
   ];
 
@@ -51,19 +43,19 @@ const LandingPage = ({ onGetStarted }) => {
     {
       name: 'Sarah Johnson',
       text: 'Amazing platform! My friends helped me get my dream camera for my photography hobby.',
-      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah&backgroundColor=b6e3f4,c0aede,d1d4f9,c084fc,fde68a',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah&backgroundColor=b6e3f4,c0aede,d1d4f9',
       rating: 5
     },
     {
       name: 'Alex Chen',
       text: 'The payment system is so secure and easy to use. Love contributing to friends\' dreams!',
-      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex&backgroundColor=fbb6ce,c084fc,a78bfa,ec4899,f472b6',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex&backgroundColor=fbb6ce,c084fc,a78bfa',
       rating: 5
     },
     {
       name: 'Maria Garcia',
       text: 'Social sharing features are fantastic. Got so many contributions through Instagram!',
-      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Maria&backgroundColor=86efac,4ade80,22d3ee,38bdf8,fb7185',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Maria&backgroundColor=86efac,4ade80,22d3ee',
       rating: 5
     }
   ];
@@ -72,48 +64,46 @@ const LandingPage = ({ onGetStarted }) => {
     <div className={`min-h-screen relative overflow-hidden transition-all duration-700 ${
       isDarkMode 
         ? 'bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900' 
-        : 'bg-gradient-to-br from-white via-gray-50/30 to-blue-50/20'
+        : 'bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20'
     }`}>
       
-      {/* Background Elements */}
+      {/* Ultra-subtle background elements */}
       <div className="absolute inset-0 overflow-hidden">
         {isDarkMode ? (
           // Dark mode background
           <>
-            <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-blue-400/30 to-purple-600/30 rounded-full blur-3xl animate-pulse"></div>
-            <div className="absolute top-1/2 -left-40 w-96 h-96 bg-gradient-to-br from-emerald-400/20 to-cyan-600/30 rounded-full blur-3xl animate-pulse delay-1000"></div>
-            <div className="absolute -bottom-40 right-1/3 w-64 h-64 bg-gradient-to-br from-pink-400/30 to-red-600/30 rounded-full blur-3xl animate-pulse delay-2000"></div>
-            <div className="absolute top-10 left-1/4 w-32 h-32 bg-gradient-to-br from-yellow-400/20 to-orange-500/30 rounded-full blur-2xl animate-pulse delay-3000"></div>
+            <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl"></div>
+            <div className="absolute top-1/2 -left-40 w-96 h-96 bg-gradient-to-br from-emerald-400/15 to-cyan-600/20 rounded-full blur-3xl"></div>
           </>
         ) : (
-          // Light mode background - original liquid glass bubbles
+          // Ultra-minimal light background
           <>
-            <div className="absolute -top-40 -right-40 w-80 h-80 bg-white/10 rounded-full blur-3xl animate-pulse"></div>
-            <div className="absolute top-1/2 -left-40 w-96 h-96 bg-blue-50/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
-            <div className="absolute -bottom-40 right-1/3 w-64 h-64 bg-gray-100/30 rounded-full blur-3xl animate-pulse delay-2000"></div>
+            <div className="absolute -top-40 -right-40 w-80 h-80 bg-slate-100/20 rounded-full blur-3xl"></div>
+            <div className="absolute top-1/2 -left-40 w-96 h-96 bg-blue-100/15 rounded-full blur-3xl"></div>
+            <div className="absolute -bottom-40 right-1/3 w-64 h-64 bg-indigo-100/10 rounded-full blur-3xl"></div>
           </>
         )}
       </div>
 
-      {/* Navigation */}
-      <nav className={`relative z-50 backdrop-blur-xl sticky top-0 transition-all duration-500 ${
+      {/* Ultra-clean Navigation */}
+      <nav className={`relative z-50 backdrop-blur-sm sticky top-0 transition-all duration-500 ${
         isDarkMode 
-          ? 'bg-black/10 border-b border-white/5' 
-          : 'bg-white/40 border-b border-white/20'
+          ? 'bg-black/5 border-b border-white/5' 
+          : 'bg-white/30 border-b border-slate-200/20'
       }`}>
         <div className="container mx-auto px-4 py-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center border shadow-lg transition-all duration-500 ${
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${
               isDarkMode 
-                ? 'bg-gradient-to-br from-pink-500 to-violet-600 border-white/10 shadow-pink-500/20' 
-                : 'bg-gradient-to-br from-blue-600 to-purple-600 border-white/30 shadow-blue-500/25'
+                ? 'bg-gradient-to-br from-pink-500 to-violet-600' 
+                : 'bg-gradient-to-br from-slate-600 to-slate-700'
             }`}>
-              <Heart className="h-6 w-6 text-white" />
+              <Heart className="h-5 w-5 text-white" />
             </div>
-            <span className={`text-2xl font-light transition-all duration-500 ${
+            <span className={`text-xl font-light transition-all duration-500 ${
               isDarkMode 
-                ? 'text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-violet-400' 
-                : 'text-gray-800'
+                ? 'text-white' 
+                : 'text-slate-800'
             }`}>
               WishShare
             </span>
@@ -125,10 +115,10 @@ const LandingPage = ({ onGetStarted }) => {
             {!user && (
               <Button 
                 onClick={onGetStarted} 
-                className={`transition-all duration-500 rounded-2xl px-6 py-2 font-light transform hover:scale-105 ${
+                className={`transition-all duration-500 rounded-full px-6 py-2 font-light text-sm ${
                   isDarkMode 
-                    ? 'bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white border-0 shadow-md shadow-pink-500/20' 
-                    : 'bg-white/20 backdrop-blur-xl border border-white/30 text-gray-700 hover:bg-white/30'
+                    ? 'bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20' 
+                    : 'bg-slate-800 text-white hover:bg-slate-900 border-0'
                 }`}
               >
                 {t('getStarted')}
@@ -141,49 +131,47 @@ const LandingPage = ({ onGetStarted }) => {
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-24 text-center relative z-10">
         <div className="max-w-4xl mx-auto">
-          <Badge className={`mb-8 backdrop-blur-md border px-6 py-2 rounded-full shadow-sm transition-all duration-500 ${
+          <Badge className={`mb-8 backdrop-blur-sm border rounded-full px-4 py-1 text-xs font-light transition-all duration-500 ${
             isDarkMode 
-              ? 'bg-gradient-to-r from-pink-500/10 to-violet-600/10 border-white/10 text-white hover:from-pink-500/20 hover:to-violet-600/20' 
-              : 'bg-white/40 border-gray-200/40 text-gray-700 hover:bg-white/60 shadow-sm'
+              ? 'bg-white/5 border-white/10 text-gray-300' 
+              : 'bg-slate-100/50 border-slate-200/30 text-slate-600'
           }`}>
-            ✨ Social Wishlist Platform
+            Social Wishlist Platform
           </Badge>
           
-          <h1 className={`text-5xl md:text-7xl font-bold mb-8 leading-tight tracking-wide drop-shadow-lg transition-all duration-500 ${
+          <h1 className={`text-5xl md:text-6xl font-light mb-8 leading-tight tracking-wide transition-all duration-500 ${
             isDarkMode 
-              ? 'text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-violet-400 to-cyan-400' 
-              : 'text-transparent bg-clip-text bg-gradient-to-r from-gray-800 via-gray-700 to-gray-900'
+              ? 'text-white' 
+              : 'text-slate-900'
           }`}>
             {t('heroTitle')}
           </h1>
           
-          <p className={`text-xl md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed transition-all duration-500 ${
-            isDarkMode ? 'text-gray-300' : 'text-gray-600'
+          <p className={`text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed font-light transition-all duration-500 ${
+            isDarkMode ? 'text-gray-300' : 'text-slate-600'
           }`}>
             {t('heroSubtitle')}
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button 
               onClick={onGetStarted}
-              size="lg"
-              className={`px-12 py-4 text-lg rounded-2xl group font-medium shadow-lg border-0 transition-all duration-500 transform hover:scale-105 ${
+              className={`px-8 py-3 text-sm rounded-full font-light transition-all duration-500 ${
                 isDarkMode 
-                  ? 'bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white shadow-pink-500/20' 
-                  : 'bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-white shadow-yellow-400/20'
+                  ? 'bg-white text-slate-900 hover:bg-gray-100 border-0' 
+                  : 'bg-slate-900 text-white hover:bg-slate-800 border-0'
               }`}
             >
               {t('getStarted')}
-              <ArrowRight className="ml-3 h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
+              <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             
             <Button 
               variant="ghost" 
-              size="lg"
-              className={`px-12 py-4 text-lg rounded-2xl border backdrop-blur-md transition-all duration-500 transform hover:scale-105 ${
+              className={`px-8 py-3 text-sm rounded-full font-light transition-all duration-500 ${
                 isDarkMode 
-                  ? 'text-gray-300 hover:text-white hover:bg-white/5 border-white/10' 
-                  : 'text-gray-700 hover:text-gray-900 hover:bg-white/40 border-gray-200/40 shadow-sm hover:shadow-md'
+                  ? 'text-gray-300 hover:text-white hover:bg-white/5' 
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/50'
               }`}
             >
               {t('learnMore')}
@@ -193,39 +181,43 @@ const LandingPage = ({ onGetStarted }) => {
       </section>
 
       {/* Features Section */}
-      <section className="container mx-auto px-4 py-24 relative z-10">
+      <section className="container mx-auto px-4 py-20 relative z-10">
         <div className="text-center mb-16">
-          <h2 className={`text-4xl md:text-5xl font-bold mb-6 transition-all duration-500 ${
+          <h2 className={`text-3xl md:text-4xl font-light mb-4 transition-all duration-500 ${
             isDarkMode 
-              ? 'text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400' 
-              : 'text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-gray-700'
+              ? 'text-white' 
+              : 'text-slate-900'
           }`}>
             {t('featuresTitle')}
           </h2>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feature, index) => (
-            <Card key={index} className={`group backdrop-blur-md border transition-all duration-500 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transform hover:scale-105 ${
+            <Card key={index} className={`group backdrop-blur-sm border transition-all duration-500 rounded-2xl overflow-hidden ${
               isDarkMode 
                 ? 'bg-white/5 border-white/10 hover:bg-white/10' 
-                : 'bg-white/40 border-gray-200/30 hover:bg-white/60'
+                : 'bg-white/40 border-slate-200/30 hover:bg-white/60'
             }`}>
-              <CardContent className="p-8 text-center">
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${
-                  isDarkMode ? feature.darkGradient : feature.lightGradient
-                } flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-500 shadow-md`}>
-                  <feature.icon className="h-7 w-7 text-white" />
+              <CardContent className="p-6 text-center">
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 transition-transform duration-500 group-hover:scale-110 ${
+                  isDarkMode 
+                    ? 'bg-white/10' 
+                    : 'bg-slate-100/80'
+                }`}>
+                  <feature.icon className={`h-6 w-6 ${
+                    isDarkMode ? 'text-white' : 'text-slate-700'
+                  }`} />
                 </div>
                 
-                <h3 className={`text-xl font-semibold mb-4 transition-all duration-500 ${
-                  isDarkMode ? 'text-white' : 'text-gray-800'
+                <h3 className={`text-lg font-light mb-3 transition-all duration-500 ${
+                  isDarkMode ? 'text-white' : 'text-slate-900'
                 }`}>
                   {t(feature.titleKey)}
                 </h3>
                 
-                <p className={`text-sm leading-relaxed transition-all duration-500 ${
-                  isDarkMode ? 'text-gray-300' : 'text-gray-600'
+                <p className={`text-sm leading-relaxed font-light transition-all duration-500 ${
+                  isDarkMode ? 'text-gray-400' : 'text-slate-600'
                 }`}>
                   {t(feature.descKey)}
                 </p>
@@ -236,45 +228,45 @@ const LandingPage = ({ onGetStarted }) => {
       </section>
 
       {/* Testimonials */}
-      <section className="container mx-auto px-4 py-24 relative z-10">
+      <section className="container mx-auto px-4 py-20 relative z-10">
         <div className="text-center mb-16">
-          <h2 className={`text-4xl md:text-5xl font-bold mb-6 transition-all duration-500 ${
+          <h2 className={`text-3xl md:text-4xl font-light mb-4 transition-all duration-500 ${
             isDarkMode 
-              ? 'text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-pink-400' 
-              : 'text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-purple-600'
+              ? 'text-white' 
+              : 'text-slate-900'
           }`}>
             What Our Users Say
           </h2>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((testimonial, index) => (
-            <Card key={index} className={`backdrop-blur-md border transition-all duration-500 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transform hover:scale-105 ${
+            <Card key={index} className={`backdrop-blur-sm border transition-all duration-500 rounded-2xl overflow-hidden ${
               isDarkMode 
                 ? 'bg-white/5 border-white/10 hover:bg-white/8' 
-                : 'bg-white/15 border-white/20 hover:bg-white/25 shadow-white/10 hover:shadow-white/15'
+                : 'bg-white/40 border-slate-200/30 hover:bg-white/60'
             }`}>
-              <CardContent className="p-8">
-                <div className="flex items-center mb-6">
+              <CardContent className="p-6">
+                <div className="flex items-center mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
                   ))}
                 </div>
                 
-                <p className={`mb-6 italic leading-relaxed transition-all duration-500 ${
-                  isDarkMode ? 'text-gray-300' : 'text-gray-600'
+                <p className={`mb-6 italic leading-relaxed font-light transition-all duration-500 ${
+                  isDarkMode ? 'text-gray-300' : 'text-slate-600'
                 }`}>
                   "{testimonial.text}"
                 </p>
                 
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
                   <img 
                     src={testimonial.avatar}
                     alt={testimonial.name}
-                    className="w-12 h-12 rounded-2xl border-2 border-white/20 shadow-md"
+                    className="w-10 h-10 rounded-full"
                   />
-                  <span className={`font-medium transition-all duration-500 ${
-                    isDarkMode ? 'text-white' : 'text-gray-800'
+                  <span className={`font-light transition-all duration-500 ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
                   }`}>
                     {testimonial.name}
                   </span>
@@ -286,32 +278,31 @@ const LandingPage = ({ onGetStarted }) => {
       </section>
 
       {/* CTA Section */}
-      <section className="container mx-auto px-4 py-24 relative z-10">
-        <Card className={`backdrop-blur-md border text-white rounded-3xl overflow-hidden shadow-xl transition-all duration-500 ${
+      <section className="container mx-auto px-4 py-20 relative z-10">
+        <Card className={`backdrop-blur-sm border rounded-3xl overflow-hidden transition-all duration-500 ${
           isDarkMode 
-            ? 'bg-gradient-to-r from-pink-500/10 to-violet-600/10 border-white/10' 
-            : 'bg-gradient-to-r from-yellow-400/20 to-orange-500/20 border-white/20 shadow-yellow-300/10'
+            ? 'bg-white/5 border-white/10' 
+            : 'bg-white/30 border-slate-200/30'
         }`}>
-          <CardContent className="p-16 text-center">
-            <h2 className={`text-4xl md:text-5xl font-bold mb-6 transition-all duration-500 ${
+          <CardContent className="p-12 text-center">
+            <h2 className={`text-3xl md:text-4xl font-light mb-4 transition-all duration-500 ${
               isDarkMode 
-                ? 'text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-violet-400' 
-                : 'text-transparent bg-clip-text bg-gradient-to-r from-yellow-700 to-orange-700'
+                ? 'text-white' 
+                : 'text-slate-900'
             }`}>
               Ready to Start Sharing Your Dreams?
             </h2>
-            <p className={`text-xl mb-10 transition-all duration-500 ${
-              isDarkMode ? 'text-gray-300' : 'text-gray-700'
+            <p className={`text-lg mb-8 font-light transition-all duration-500 ${
+              isDarkMode ? 'text-gray-300' : 'text-slate-600'
             }`}>
               Join thousands of users who are making their wishes come true
             </p>
             <Button 
               onClick={onGetStarted}
-              size="lg"
-              className={`px-12 py-4 text-lg rounded-2xl shadow-lg border-0 transition-all duration-500 transform hover:scale-105 ${
+              className={`px-8 py-3 text-sm rounded-full font-light transition-all duration-500 ${
                 isDarkMode 
-                  ? 'bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white shadow-pink-500/20' 
-                  : 'bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-600 hover:to-orange-700 text-white shadow-yellow-500/20'
+                  ? 'bg-white text-slate-900 hover:bg-gray-100 border-0' 
+                  : 'bg-slate-900 text-white hover:bg-slate-800 border-0'
               }`}
             >
               {t('getStarted')} - It's Free!
@@ -321,30 +312,30 @@ const LandingPage = ({ onGetStarted }) => {
       </section>
 
       {/* Footer */}
-      <footer className={`backdrop-blur-md border-t py-16 mt-24 relative z-10 transition-all duration-500 ${
-        isDarkMode ? 'bg-black/10 border-white/5' : 'bg-white/10 border-white/15'
+      <footer className={`backdrop-blur-sm border-t py-12 mt-20 relative z-10 transition-all duration-500 ${
+        isDarkMode ? 'bg-black/5 border-white/5' : 'bg-white/20 border-slate-200/20'
       }`}>
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className={`w-10 h-10 rounded-2xl flex items-center justify-center border shadow-md transition-all duration-500 ${
+              <div className="flex items-center gap-3 mb-4">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${
                   isDarkMode 
-                    ? 'bg-gradient-to-br from-pink-500 to-violet-600 border-white/10 shadow-pink-500/20' 
-                    : 'bg-gradient-to-br from-yellow-400 to-orange-500 border-white/20 shadow-yellow-400/20'
+                    ? 'bg-gradient-to-br from-pink-500 to-violet-600' 
+                    : 'bg-gradient-to-br from-slate-600 to-slate-700'
                 }`}>
-                  <Heart className="h-5 w-5 text-white" />
+                  <Heart className="h-4 w-4 text-white" />
                 </div>
-                <span className={`text-xl font-bold transition-all duration-500 ${
+                <span className={`text-lg font-light transition-all duration-500 ${
                   isDarkMode 
-                    ? 'text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-violet-400' 
-                    : 'text-transparent bg-clip-text bg-gradient-to-r from-yellow-600 to-orange-600'
+                    ? 'text-white' 
+                    : 'text-slate-800'
                 }`}>
                   WishShare
                 </span>
               </div>
-              <p className={`transition-all duration-500 ${
-                isDarkMode ? 'text-gray-400' : 'text-gray-600'
+              <p className={`font-light transition-all duration-500 ${
+                isDarkMode ? 'text-gray-400' : 'text-slate-600'
               }`}>
                 Making dreams come true through the power of community
               </p>
@@ -352,31 +343,31 @@ const LandingPage = ({ onGetStarted }) => {
             
             {['Features', 'Support', 'Connect'].map((section, index) => (
               <div key={section}>
-                <h4 className={`font-semibold mb-6 transition-all duration-500 ${
-                  isDarkMode ? 'text-white' : 'text-gray-800'
+                <h4 className={`font-light mb-4 transition-all duration-500 ${
+                  isDarkMode ? 'text-white' : 'text-slate-900'
                 }`}>
                   {section}
                 </h4>
-                <ul className={`space-y-3 transition-all duration-500 ${
-                  isDarkMode ? 'text-gray-400' : 'text-gray-600'
+                <ul className={`space-y-2 font-light transition-all duration-500 ${
+                  isDarkMode ? 'text-gray-400' : 'text-slate-600'
                 }`}>
                   {section === 'Features' && ['Secure Payments', 'Social Sharing', 'Real-time Chat', 'Analytics Dashboard'].map(item => (
                     <li key={item} className={`transition-colors cursor-pointer ${
-                      isDarkMode ? 'hover:text-white' : 'hover:text-gray-800'
+                      isDarkMode ? 'hover:text-white' : 'hover:text-slate-900'
                     }`}>
                       {item}
                     </li>
                   ))}
                   {section === 'Support' && ['Help Center', 'Privacy Policy', 'Terms of Service', 'Contact Us'].map(item => (
                     <li key={item} className={`transition-colors cursor-pointer ${
-                      isDarkMode ? 'hover:text-white' : 'hover:text-gray-800'
+                      isDarkMode ? 'hover:text-white' : 'hover:text-slate-900'
                     }`}>
                       {item}
                     </li>
                   ))}
                   {section === 'Connect' && ['Instagram', 'TikTok', 'Twitter', 'Facebook'].map(item => (
                     <li key={item} className={`transition-colors cursor-pointer ${
-                      isDarkMode ? 'hover:text-white' : 'hover:text-gray-800'
+                      isDarkMode ? 'hover:text-white' : 'hover:text-slate-900'
                     }`}>
                       {item}
                     </li>
@@ -386,8 +377,8 @@ const LandingPage = ({ onGetStarted }) => {
             ))}
           </div>
           
-          <div className={`border-t mt-12 pt-8 text-center transition-all duration-500 ${
-            isDarkMode ? 'border-white/5 text-gray-400' : 'border-white/15 text-gray-600'
+          <div className={`border-t mt-8 pt-6 text-center font-light transition-all duration-500 ${
+            isDarkMode ? 'border-white/10 text-gray-400' : 'border-slate-200/30 text-slate-600'
           }`}>
             <p>&copy; 2024 WishShare. All rights reserved.</p>
           </div>
