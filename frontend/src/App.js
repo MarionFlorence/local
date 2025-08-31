@@ -113,10 +113,12 @@ function App() {
     <ThemeProvider>
       <LanguageProvider>
         <AuthProvider>
-          <div className="App">
-            <AppContent />
-            <Toaster />
-          </div>
+          <SubscriptionProvider>
+            <div className="App">
+              <AppContent />
+              <Toaster />
+            </div>
+          </SubscriptionProvider>
         </AuthProvider>
       </LanguageProvider>
     </ThemeProvider>
