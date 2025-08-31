@@ -13,7 +13,12 @@ import PaymentModal from './PaymentModal';
 const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
   const { language } = useLanguage();
   const { t } = useTranslation(language);
+  const { isDarkMode } = useTheme();
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [selectedWishlist, setSelectedWishlist] = useState(null);
+  const [wishlistsData, setWishlistsData] = useState(mockWishlists);
 
   const filteredWishlists = selectedCategory === 'all' 
     ? mockWishlists 
