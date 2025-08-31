@@ -185,7 +185,7 @@ const LandingPage = ({ onGetStarted }) => {
               className={`px-12 py-4 text-lg rounded-2xl border backdrop-blur-md transition-all duration-500 transform hover:scale-105 ${
                 isDarkMode 
                   ? 'text-gray-300 hover:text-white hover:bg-white/5 border-white/10' 
-                  : 'text-gray-700 hover:text-gray-900 hover:bg-white/20 border-white/20 shadow-sm hover:shadow-md'
+                  : 'text-gray-700 hover:text-gray-900 hover:bg-white/40 border-gray-200/40 shadow-sm hover:shadow-md'
               }`}
             >
               {t('learnMore')}
