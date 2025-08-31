@@ -159,7 +159,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                 }`}
               >
                 <Plus className="h-5 w-5" />
-                {t('createWishlist')}
+                Create Dream List
               </Button>
             </div>
           </div>
