@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from './ui/button';
 import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar';
+import { Badge } from './ui/badge';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,11 +9,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
-import { Heart, Home, BarChart3, MessageCircle, User, LogOut, Settings } from 'lucide-react';
+import { Heart, Home, BarChart3, MessageCircle, User, LogOut, Settings, Bell } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../utils/i18n';
+import { useTheme } from '../contexts/ThemeContext';
 import LanguageSwitcher from './LanguageSwitcher';
+import ThemeToggle from './ThemeToggle';
 
 const Navigation = ({ activeView, onViewChange }) => {
   const { user, logout } = useAuth();
