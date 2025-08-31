@@ -108,7 +108,7 @@ const LandingPage = ({ onGetStarted }) => {
             <div className={`w-12 h-12 rounded-2xl flex items-center justify-center border shadow-md transition-all duration-500 ${
               isDarkMode 
                 ? 'bg-gradient-to-br from-pink-500 to-violet-600 border-white/10 shadow-pink-500/20' 
-                : 'bg-gradient-to-br from-yellow-400 to-orange-500 border-white/20 shadow-yellow-400/20'
+                : 'bg-gradient-to-br from-yellow-400 to-amber-500 border-yellow-300/40 shadow-yellow-400/20'
             }`}>
               <Heart className="h-6 w-6 text-white" />
             </div>
