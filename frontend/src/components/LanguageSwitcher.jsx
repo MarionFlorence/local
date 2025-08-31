@@ -21,7 +21,7 @@ const LanguageSwitcher = () => {
         <Button 
           variant="outline" 
           size="sm" 
-          className="gap-2 bg-white/20 backdrop-blur-xl border border-white/30 text-gray-700 hover:bg-white/30 rounded-2xl font-light"
+          className="gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-gray-300 hover:bg-white/20 hover:text-white rounded-2xl font-medium transition-all duration-300 transform hover:scale-105"
         >
           <Globe className="h-4 w-4" />
           <span className="hidden sm:inline">{currentLanguage?.flag}</span>
@@ -30,14 +30,14 @@ const LanguageSwitcher = () => {
       </DropdownMenuTrigger>
       <DropdownMenuContent 
         align="end"
-        className="bg-white/40 backdrop-blur-xl border border-white/30 rounded-2xl"
+        className="bg-black/40 backdrop-blur-xl border border-white/20 rounded-2xl"
       >
         {languages.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
             onClick={() => switchLanguage(lang.code)}
-            className={`gap-2 rounded-xl font-light ${
-              language === lang.code ? 'bg-white/30' : 'hover:bg-white/20'
+            className={`gap-2 rounded-xl font-medium transition-colors ${
+              language === lang.code ? 'bg-white/10 text-white' : 'text-gray-300 hover:bg-white/10 hover:text-white'
             }`}
           >
             <span>{lang.flag}</span>
