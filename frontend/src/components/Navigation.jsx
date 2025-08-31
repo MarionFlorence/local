@@ -21,6 +21,7 @@ const Navigation = ({ activeView, onViewChange }) => {
   const { user, logout } = useAuth();
   const { language } = useLanguage();
   const { t } = useTranslation(language);
+  const { isDarkMode } = useTheme();
 
   const navItems = [
     { id: 'dashboard', icon: Home, labelKey: 'dashboard' },
