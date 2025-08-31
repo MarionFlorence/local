@@ -80,7 +80,10 @@ export const mockCategories = [
   { id: 'travel', name: 'Travel', icon: '✈️', color: '#45b7d1' },
   { id: 'gadgets', name: 'Gadgets', icon: '📱', color: '#96ceb4' },
   { id: 'books', name: 'Books', icon: '📚', color: '#feca57' },
-  { id: 'sports', name: 'Sports', icon: '⚽', color: '#ff9ff3' }
+  { id: 'sports', name: 'Sports', icon: '⚽', color: '#ff9ff3' },
+  { id: 'beauty', name: 'Beauty', icon: '💄', color: '#ff8fab' },
+  { id: 'education', name: 'Education', icon: '🎓', color: '#74c0fc' },
+  { id: 'fashion', name: 'Fashion', icon: '👗', color: '#da77f2' }
 ];
 
 export const mockAnalytics = {
