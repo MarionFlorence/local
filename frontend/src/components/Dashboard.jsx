@@ -607,6 +607,22 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
         wishlistTitle={selectedWishlist?.title}
         onPaymentSuccess={handlePaymentSuccess}
       />
+
+      {/* Donation Modal */}
+      <DonationModal
+        isOpen={showDonationModal}
+        onClose={() => setShowDonationModal(false)}
+        item={selectedItem}
+        wishlistTitle={selectedWishlist?.title}
+        onDonationSuccess={handleDonationSuccess}
+        minAmount={5}
+      />
+
+      {/* Notification Center */}
+      <NotificationCenter
+        isOpen={showNotifications}
+        onClose={() => setShowNotifications(false)}
+      />
     </div>
   );
 };
