@@ -143,10 +143,10 @@ const LandingPage = ({ onGetStarted }) => {
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-24 text-center relative z-10">
         <div className="max-w-4xl mx-auto">
-          <Badge className={`mb-8 backdrop-blur-xl border px-6 py-2 rounded-full shadow-lg transition-all duration-500 ${
+          <Badge className={`mb-8 backdrop-blur-md border px-6 py-2 rounded-full shadow-sm transition-all duration-500 ${
             isDarkMode 
-              ? 'bg-gradient-to-r from-pink-500/20 to-violet-600/20 border-white/20 text-white hover:from-pink-500/30 hover:to-violet-600/30' 
-              : 'bg-gradient-to-r from-yellow-300/30 to-orange-400/30 border-white/40 text-gray-700 hover:from-yellow-300/40 hover:to-orange-400/40 shadow-yellow-300/20'
+              ? 'bg-gradient-to-r from-pink-500/10 to-violet-600/10 border-white/10 text-white hover:from-pink-500/20 hover:to-violet-600/20' 
+              : 'bg-gradient-to-r from-yellow-300/20 to-orange-400/20 border-white/20 text-gray-700 hover:from-yellow-300/30 hover:to-orange-400/30 shadow-yellow-300/10'
           }`}>
             ✨ Social Wishlist Platform
           </Badge>
