@@ -26,6 +26,8 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../utils/i18n';
 import { mockCategories } from '../data/mockData';
 import { useToast } from '../hooks/use-toast';
+import { useTheme } from '../contexts/ThemeContext';
+import PaymentModal from './PaymentModal';
 
 const WishlistDetail = ({ wishlist, onBack, onEdit }) => {
   const { language } = useLanguage();
