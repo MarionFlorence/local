@@ -11,6 +11,7 @@ import Dashboard from './components/Dashboard';
 import WishlistDetail from './components/WishlistDetail';
 import Analytics from './components/Analytics';
 import Chat from './components/Chat';
+import Profile from './components/Profile';
 
 const AppContent = () => {
   const { user, isAuthenticated } = useAuth();
