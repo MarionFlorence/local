@@ -335,7 +335,7 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
 
         <div className="px-6 pb-6">
           {/* Plans Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 max-w-4xl mx-auto">
             {Object.entries(plans).map(([planId, plan]) => renderPlanCard(planId, plan))}
           </div>
 
