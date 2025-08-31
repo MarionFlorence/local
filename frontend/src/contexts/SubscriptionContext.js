@@ -82,13 +82,13 @@ export const SubscriptionProvider = ({ children }) => {
 
   const getUpgradeMessage = (feature) => {
     const messages = {
-      multipleDreams: 'Upgrade to Dream Creator Pro to create unlimited dream lists!',
-      analytics: 'Unlock analytics with Dream Creator Pro subscription!',
-      customization: 'Get advanced customization with Dream Creator Pro!',
-      prioritySupport: 'Get priority support with Dream Creator Pro!',
-      magicianFeatures: 'Become a Magician to unlock contribution features!'
+      multipleDreams: 'Upgrade to Magician to create unlimited dream lists!',
+      analytics: 'Unlock analytics with Magician subscription!',
+      customization: 'Get advanced customization with Magician subscription!',
+      prioritySupport: 'Get priority support with Magician subscription!',
+      magicianFeatures: 'Become a Magician to unlock all premium features!'
     };
-    return messages[feature] || 'Upgrade your subscription to unlock this feature!';
+    return messages[feature] || 'Upgrade to Magician to unlock this feature!';
   };
 
   const isPlan = (planName) => subscription.plan === planName;
