@@ -166,6 +166,69 @@ test_plan:
   test_all: false
   test_priority: "high_first"
 
+frontend:
+  - task: "Fix Profile Settings Data Persistence" 
+    implemented: false
+    working: false
+    file: "/app/frontend/src/components/Profile.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: false
+          agent: "main"
+          comment: "User reported profile settings (social links, profile photos) are not being saved. saveProfile function only shows toast but doesn't persist data to localStorage or backend."
+
+  - task: "Fix Subscription Modal Layout Issue"
+    implemented: false  
+    working: false
+    file: "/app/frontend/src/components/SubscriptionManager.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: false
+          agent: "main"
+          comment: "User reported subscription modal doesn't fit properly and looks like it's not contained well. Modal appears to overflow or have positioning issues."
+
+  - task: "Add Public Profile Pages"
+    implemented: false
+    working: false
+    file: "/app/frontend/src/components/Profile.jsx"
+    stuck_count: 0 
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: false
+          agent: "main"
+          comment: "User reported they don't see how another person will see their page. Need public profile pages where others can view user profiles."
+
+  - task: "Add User Discovery System"
+    implemented: false
+    working: false
+    file: "TBD"
+    stuck_count: 0
+    priority: "medium" 
+    needs_retesting: true
+    status_history:
+        - working: false
+          agent: "main"
+          comment: "User requested ability to follow others and discover other users. Need basic search/browse functionality."
+
+  - task: "Add Demo Mode"
+    implemented: false
+    working: false
+    file: "TBD"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: true
+    status_history:
+        - working: false
+          agent: "main"
+          comment: "User requested demo mode since they're new to this type of project and want easy way to test all features."
+
 agent_communication:
     - agent: "main"
       message: "Updated ThemeToggle component with ultra-clean design patterns matching the LandingPage - using minimal opacity (bg-white/5 for dark, bg-white/30 for light), subtle borders, font-light, and text-xs for better consistency with the overall design aesthetic"
+    - agent: "main"
+      message: "Identified 5 critical frontend issues reported by user: 1) Profile settings not saving data 2) Subscription modal layout problems 3) Need public profile pages 4) Need user discovery system 5) Need demo mode. Starting with highest priority fixes first."
