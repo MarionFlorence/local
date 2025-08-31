@@ -41,6 +41,12 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
     setShowPaymentModal(true);
   };
 
+  const handleJoinAndDonate = (item, wishlist) => {
+    setSelectedItem(item);
+    setSelectedWishlist(wishlist);
+    setShowDonationModal(true);
+  };
+
   const handlePaymentSuccess = (itemId, amount) => {
     // Update the wishlists data to reflect the payment
     setWishlistsData(prev => prev.map(wishlist => {
