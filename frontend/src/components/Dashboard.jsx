@@ -132,10 +132,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
               variant={selectedCategory === 'all' ? 'default' : 'outline'}
               size="sm"
               onClick={() => setSelectedCategory('all')}
-              className={`font-light rounded-2xl px-6 border border-white/30 transition-all duration-300 ${
+              className={`font-medium rounded-2xl px-6 border border-white/20 transition-all duration-300 transform hover:scale-105 ${
                 selectedCategory === 'all' 
-                  ? 'bg-white/30 backdrop-blur-xl text-gray-800' 
-                  : 'bg-white/20 backdrop-blur-xl text-gray-600 hover:bg-white/30'
+                  ? 'bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-xl shadow-pink-500/25' 
+                  : 'bg-white/10 backdrop-blur-xl text-gray-300 hover:bg-white/20 hover:text-white'
               }`}
             >
               All Categories
@@ -146,10 +146,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                 variant={selectedCategory === category.id ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setSelectedCategory(category.id)}
-                className={`gap-2 font-light rounded-2xl px-6 border border-white/30 transition-all duration-300 ${
+                className={`gap-2 font-medium rounded-2xl px-6 border border-white/20 transition-all duration-300 transform hover:scale-105 ${
                   selectedCategory === category.id 
-                    ? 'bg-white/30 backdrop-blur-xl text-gray-800' 
-                    : 'bg-white/20 backdrop-blur-xl text-gray-600 hover:bg-white/30'
+                    ? 'bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-xl shadow-pink-500/25' 
+                    : 'bg-white/10 backdrop-blur-xl text-gray-300 hover:bg-white/20 hover:text-white'
                 }`}
               >
                 <span>{category.icon}</span>
@@ -160,20 +160,20 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
 
           {/* Wishlists Grid */}
           {filteredWishlists.length === 0 ? (
-            <Card className="bg-white/20 backdrop-blur-xl border border-white/30 rounded-3xl">
+            <Card className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-xl">
               <CardContent className="p-16 text-center">
-                <div className="w-20 h-20 bg-white/30 backdrop-blur-xl rounded-3xl flex items-center justify-center mx-auto mb-6 border border-white/40">
-                  <Plus className="h-10 w-10 text-gray-500" />
+                <div className="w-20 h-20 bg-gradient-to-br from-pink-500 to-violet-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-pink-500/25">
+                  <Plus className="h-10 w-10 text-white" />
                 </div>
-                <h3 className="text-2xl font-light text-gray-800 mb-3">
+                <h3 className="text-2xl font-bold text-white mb-3">
                   {t('noWishlists')}
                 </h3>
-                <p className="text-gray-600 mb-8 font-light text-lg">
+                <p className="text-gray-300 mb-8 text-lg">
                   Start by creating your first wishlist and sharing it with friends
                 </p>
                 <Button 
                   onClick={onCreateWishlist}
-                  className="bg-white/30 backdrop-blur-xl border border-white/40 text-gray-700 hover:bg-white/40 rounded-2xl px-8 py-3 font-light transition-all duration-300"
+                  className="bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white rounded-2xl px-8 py-3 font-medium shadow-xl shadow-pink-500/25 border-0 transition-all duration-300 transform hover:scale-105"
                 >
                   {t('createWishlist')}
                 </Button>
@@ -188,7 +188,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                 return (
                   <Card 
                     key={wishlist.id} 
-                    className="group bg-white/20 backdrop-blur-xl border border-white/30 hover:bg-white/30 transition-all duration-500 cursor-pointer rounded-3xl overflow-hidden"
+                    className="group bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 transition-all duration-500 cursor-pointer rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transform hover:scale-105"
                     onClick={() => onViewWishlist(wishlist)}
                   >
                     <CardHeader className="pb-4">
@@ -197,23 +197,23 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                           <div className="flex items-center gap-3 mb-3">
                             {category && (
                               <Badge 
-                                className="text-xs font-light bg-white/30 backdrop-blur-xl border border-white/40 text-gray-600 px-3 py-1 rounded-full"
+                                className="text-xs font-medium bg-gradient-to-r from-cyan-500/20 to-blue-500/20 backdrop-blur-xl border border-white/30 text-cyan-300 px-3 py-1 rounded-full"
                               >
                                 {category.icon} {category.name}
                               </Badge>
                             )}
                             {wishlist.isPublic && (
-                              <Badge className="text-xs font-light bg-white/20 backdrop-blur-xl border border-white/30 text-gray-600 px-3 py-1 rounded-full">
+                              <Badge className="text-xs font-medium bg-gradient-to-r from-emerald-500/20 to-teal-500/20 backdrop-blur-xl border border-white/30 text-emerald-300 px-3 py-1 rounded-full">
                                 Public
                               </Badge>
                             )}
                           </div>
-                          <CardTitle className="text-xl font-light group-hover:text-gray-800 transition-colors text-gray-700">
+                          <CardTitle className="text-xl font-bold group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-pink-400 group-hover:to-violet-400 transition-all text-white">
                             {wishlist.title}
                           </CardTitle>
                         </div>
                       </div>
-                      <p className="text-sm text-gray-600 line-clamp-2 font-light">
+                      <p className="text-sm text-gray-300 line-clamp-2">
                         {wishlist.description}
                       </p>
                     </CardHeader>
@@ -221,13 +221,16 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                     <CardContent className="space-y-4">
                       <div>
                         <div className="flex justify-between text-sm mb-3">
-                          <span className="text-gray-600 font-light">Progress</span>
-                          <span className="font-light">
+                          <span className="text-gray-300">Progress</span>
+                          <span className="text-white font-medium">
                             ${wishlist.contributedValue} / ${wishlist.totalValue}
                           </span>
                         </div>
-                        <Progress value={progress} className="h-2 bg-white/30 backdrop-blur-xl" />
-                        <p className="text-xs text-gray-500 mt-2 font-light">
+                        <Progress 
+                          value={progress} 
+                          className="h-2 bg-white/20 backdrop-blur-xl" 
+                        />
+                        <p className="text-xs text-gray-400 mt-2">
                           {Math.round(progress)}% funded
                         </p>
                       </div>
@@ -240,11 +243,11 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                                 key={index}
                                 src={contributor.avatar}
                                 alt={contributor.name}
-                                className="w-8 h-8 rounded-2xl border-2 border-white/50"
+                                className="w-8 h-8 rounded-2xl border-2 border-white/50 shadow-lg"
                               />
                             ))}
                           </div>
-                          <span className="text-xs text-gray-600 font-light">
+                          <span className="text-xs text-gray-400">
                             {wishlist.contributors.length} {wishlist.contributors.length === 1 ? 'contributor' : 'contributors'}
                           </span>
                         </div>
@@ -257,7 +260,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                               e.stopPropagation();
                               // Handle share
                             }}
-                            className="hover:bg-white/20 rounded-xl"
+                            className="hover:bg-white/20 rounded-xl text-gray-400 hover:text-white"
                           >
                             <Share2 className="h-4 w-4" />
                           </Button>
@@ -268,7 +271,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                               e.stopPropagation();
                               onViewWishlist(wishlist);
                             }}
-                            className="hover:bg-white/20 rounded-xl"
+                            className="hover:bg-white/20 rounded-xl text-gray-400 hover:text-white"
                           >
                             <Eye className="h-4 w-4" />
                           </Button>
