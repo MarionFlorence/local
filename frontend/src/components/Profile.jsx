@@ -69,6 +69,12 @@ const Profile = () => {
             threads: parsed.socialVisibility?.threads !== undefined ? parsed.socialVisibility.threads : true,
             x: parsed.socialVisibility?.x !== undefined ? parsed.socialVisibility.x : true,
             youtube: parsed.socialVisibility?.youtube !== undefined ? parsed.socialVisibility.youtube : false
+          },
+          privacySettings: {
+            showFollowerCount: parsed.privacySettings?.showFollowerCount !== undefined ? parsed.privacySettings.showFollowerCount : true,
+            showFollowingCount: parsed.privacySettings?.showFollowingCount !== undefined ? parsed.privacySettings.showFollowingCount : true,
+            showCompletedDreams: parsed.privacySettings?.showCompletedDreams !== undefined ? parsed.privacySettings.showCompletedDreams : true,
+            showRecentDreams: parsed.privacySettings?.showRecentDreams !== undefined ? parsed.privacySettings.showRecentDreams : true
           }
         };
       } catch (error) {
