@@ -42,10 +42,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
           {/* Header */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-violet-400">
+              <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-gray-700">
                 {t('myWishlists')}
               </h1>
-              <p className="text-gray-300 mt-3 text-lg">
+              <p className="text-gray-600 mt-3 text-lg">
                 Manage your wishlists and track contributions
               </p>
             </div>
