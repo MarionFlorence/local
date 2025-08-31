@@ -56,16 +56,29 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
-      {/* Dynamic Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white via-gray-50/50 to-blue-50/30"></div>
+    <div className={`min-h-screen relative overflow-hidden transition-all duration-1000 ${
+      isDarkMode 
+        ? 'bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900' 
+        : 'bg-gradient-to-br from-white via-blue-50/20 to-white'
+    }`}>
       
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-blue-100/30 to-indigo-200/30 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute top-1/2 -left-40 w-96 h-96 bg-gradient-to-br from-purple-100/20 to-pink-200/25 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute -bottom-40 right-1/3 w-64 h-64 bg-gradient-to-br from-emerald-100/25 to-teal-200/30 rounded-full blur-3xl animate-pulse delay-2000"></div>
-        <div className="absolute top-10 left-1/4 w-32 h-32 bg-gradient-to-br from-yellow-100/20 to-amber-200/25 rounded-full blur-2xl animate-pulse delay-3000"></div>
+      {/* Liquid Glass Light Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {isDarkMode ? (
+          <>
+            <div className="absolute top-1/6 right-1/4 w-96 h-96 rounded-full border border-blue-400/20 animate-pulse"></div>
+            <div className="absolute top-1/6 right-1/4 w-80 h-80 rounded-full border border-purple-400/25 animate-pulse delay-1000"></div>
+            <div className="absolute bottom-1/5 left-1/3 w-72 h-72 rounded-full border border-violet-400/20 animate-pulse delay-2000"></div>
+            <div className="absolute top-1/2 left-1/5 w-48 h-48 rounded-full bg-gradient-to-r from-blue-500/10 to-purple-500/10 blur-3xl animate-pulse delay-3000"></div>
+          </>
+        ) : (
+          <>
+            <div className="absolute top-1/6 right-1/4 w-96 h-96 rounded-full border border-blue-200/30 animate-pulse"></div>
+            <div className="absolute top-1/6 right-1/4 w-80 h-80 rounded-full border border-indigo-200/40 animate-pulse delay-1000"></div>
+            <div className="absolute bottom-1/5 left-1/3 w-72 h-72 rounded-full border border-violet-200/35 animate-pulse delay-2000"></div>
+            <div className="absolute top-1/2 left-1/5 w-48 h-48 rounded-full bg-gradient-to-r from-blue-100/50 to-indigo-100/50 blur-3xl animate-pulse delay-3000"></div>
+          </>
+        )}
       </div>
 
       <div className="relative z-10 p-4 md:p-8">
@@ -73,17 +86,25 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
           {/* Header */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-gray-700">
+              <h1 className={`text-4xl md:text-5xl font-light mb-3 transition-all duration-500 ${
+                isDarkMode ? 'text-white' : 'text-slate-900'
+              }`}>
                 {t('myWishlists')}
               </h1>
-              <p className="text-gray-600 mt-3 text-lg">
+              <p className={`text-lg font-light ${
+                isDarkMode ? 'text-gray-400' : 'text-slate-600'
+              }`}>
                 Manage your wishlists and track contributions
               </p>
             </div>
             
             <Button 
               onClick={onCreateWishlist}
-              className="bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-white gap-3 px-6 py-3 rounded-2xl font-medium shadow-lg shadow-yellow-400/20 border-0 transition-all duration-300 transform hover:scale-105"
+              className={`gap-3 px-6 py-3 rounded-full font-light shadow-xl hover:shadow-2xl border-0 transition-all duration-500 transform hover:scale-105 ${
+                isDarkMode 
+                  ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
+                  : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
+              }`}
             >
               <Plus className="h-5 w-5" />
               {t('createWishlist')}
@@ -92,64 +113,104 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
 
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 transition-all duration-500 rounded-3xl shadow-xl hover:shadow-2xl transform hover:scale-105">
+            <Card className={`backdrop-blur-lg border transition-all duration-500 hover:scale-105 hover:shadow-xl ${
+              isDarkMode 
+                ? 'bg-white/10 border-white/20 hover:bg-white/15' 
+                : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
+            }`}>
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-300">Total Value</p>
-                    <p className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 mt-1">
+                    <p className={`text-sm font-light ${
+                      isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                    }`}>
+                      Total Value
+                    </p>
+                    <p className={`text-3xl font-light mt-1 ${
+                      isDarkMode ? 'text-white' : 'text-slate-900'
+                    }`}>
                       ${totalStats.totalValue.toLocaleString()}
                     </p>
                   </div>
-                  <div className="w-14 h-14 bg-gradient-to-br from-emerald-400 to-cyan-600 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/25">
+                  <div className="w-14 h-14 bg-gradient-to-br from-emerald-500 to-cyan-600 rounded-2xl flex items-center justify-center shadow-lg">
                     <DollarSign className="h-7 w-7 text-white" />
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 transition-all duration-500 rounded-3xl shadow-xl hover:shadow-2xl transform hover:scale-105">
+            <Card className={`backdrop-blur-lg border transition-all duration-500 hover:scale-105 hover:shadow-xl ${
+              isDarkMode 
+                ? 'bg-white/10 border-white/20 hover:bg-white/15' 
+                : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
+            }`}>
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-300">Contributed</p>
-                    <p className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 mt-1">
+                    <p className={`text-sm font-light ${
+                      isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                    }`}>
+                      Contributed
+                    </p>
+                    <p className={`text-3xl font-light mt-1 ${
+                      isDarkMode ? 'text-white' : 'text-slate-900'
+                    }`}>
                       ${totalStats.totalContributed.toLocaleString()}
                     </p>
                   </div>
-                  <div className="w-14 h-14 bg-gradient-to-br from-blue-400 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/25">
+                  <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
                     <TrendingUp className="h-7 w-7 text-white" />
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 transition-all duration-500 rounded-3xl shadow-xl hover:shadow-2xl transform hover:scale-105">
+            <Card className={`backdrop-blur-lg border transition-all duration-500 hover:scale-105 hover:shadow-xl ${
+              isDarkMode 
+                ? 'bg-white/10 border-white/20 hover:bg-white/15' 
+                : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
+            }`}>
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-300">Contributors</p>
-                    <p className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-pink-400 mt-1">
+                    <p className={`text-sm font-light ${
+                      isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                    }`}>
+                      Contributors
+                    </p>
+                    <p className={`text-3xl font-light mt-1 ${
+                      isDarkMode ? 'text-white' : 'text-slate-900'
+                    }`}>
                       {totalStats.totalContributors}
                     </p>
                   </div>
-                  <div className="w-14 h-14 bg-gradient-to-br from-violet-400 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg shadow-violet-500/25">
+                  <div className="w-14 h-14 bg-gradient-to-br from-violet-500 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg">
                     <Users className="h-7 w-7 text-white" />
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 transition-all duration-500 rounded-3xl shadow-xl hover:shadow-2xl transform hover:scale-105">
+            <Card className={`backdrop-blur-lg border transition-all duration-500 hover:scale-105 hover:shadow-xl ${
+              isDarkMode 
+                ? 'bg-white/10 border-white/20 hover:bg-white/15' 
+                : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
+            }`}>
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-300">Active Lists</p>
-                    <p className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-400 mt-1">
+                    <p className={`text-sm font-light ${
+                      isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                    }`}>
+                      Active Lists
+                    </p>
+                    <p className={`text-3xl font-light mt-1 ${
+                      isDarkMode ? 'text-white' : 'text-slate-900'
+                    }`}>
                       {totalStats.activeWishlists}
                     </p>
                   </div>
-                  <div className="w-14 h-14 bg-gradient-to-br from-orange-400 to-red-600 rounded-2xl flex items-center justify-center shadow-lg shadow-orange-500/25">
+                  <div className="w-14 h-14 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center shadow-lg">
                     <Calendar className="h-7 w-7 text-white" />
                   </div>
                 </div>
@@ -163,10 +224,14 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
               variant={selectedCategory === 'all' ? 'default' : 'outline'}
               size="sm"
               onClick={() => setSelectedCategory('all')}
-              className={`font-medium rounded-2xl px-6 border border-gray-200/30 transition-all duration-300 transform hover:scale-105 ${
+              className={`font-light rounded-full px-6 border transition-all duration-500 transform hover:scale-105 backdrop-blur-lg ${
                 selectedCategory === 'all' 
-                  ? 'bg-gradient-to-r from-yellow-400 to-amber-500 text-white shadow-lg shadow-yellow-400/20' 
-                  : 'bg-white/40 backdrop-blur-md text-gray-700 hover:bg-white/60 hover:text-gray-900'
+                  ? isDarkMode
+                    ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black border-yellow-400 shadow-xl'
+                    : 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black border-yellow-400 shadow-xl'
+                  : isDarkMode
+                    ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20 hover:text-white'
+                    : 'bg-white/40 border-blue-200/40 text-slate-600 hover:bg-white/60 hover:text-slate-900'
               }`}
             >
               All Categories
@@ -177,10 +242,14 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                 variant={selectedCategory === category.id ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setSelectedCategory(category.id)}
-                className={`gap-2 font-medium rounded-2xl px-6 border border-gray-200/30 transition-all duration-300 transform hover:scale-105 ${
+                className={`gap-2 font-light rounded-full px-6 border transition-all duration-500 transform hover:scale-105 backdrop-blur-lg ${
                   selectedCategory === category.id 
-                    ? 'bg-gradient-to-r from-yellow-400 to-amber-500 text-white shadow-lg shadow-yellow-400/20' 
-                    : 'bg-white/40 backdrop-blur-md text-gray-700 hover:bg-white/60 hover:text-gray-900'
+                    ? isDarkMode
+                      ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black border-yellow-400 shadow-xl'
+                      : 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black border-yellow-400 shadow-xl'
+                    : isDarkMode
+                      ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20 hover:text-white'
+                      : 'bg-white/40 border-blue-200/40 text-slate-600 hover:bg-white/60 hover:text-slate-900'
                 }`}
               >
                 <span>{category.icon}</span>
@@ -191,20 +260,32 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
 
           {/* Wishlists Grid */}
           {filteredWishlists.length === 0 ? (
-            <Card className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-xl">
+            <Card className={`backdrop-blur-lg border shadow-xl ${
+              isDarkMode 
+                ? 'bg-white/10 border-white/20' 
+                : 'bg-white/40 border-blue-200/40'
+            }`}>
               <CardContent className="p-16 text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-pink-500 to-violet-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-pink-500/25">
+                <div className="w-20 h-20 bg-gradient-to-br from-pink-500 to-violet-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl">
                   <Plus className="h-10 w-10 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-3">
+                <h3 className={`text-2xl font-light mb-3 ${
+                  isDarkMode ? 'text-white' : 'text-slate-900'
+                }`}>
                   {t('noWishlists')}
                 </h3>
-                <p className="text-gray-300 mb-8 text-lg">
+                <p className={`text-lg font-light mb-8 ${
+                  isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                }`}>
                   Start by creating your first wishlist and sharing it with friends
                 </p>
                 <Button 
                   onClick={onCreateWishlist}
-                  className="bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white rounded-2xl px-8 py-3 font-medium shadow-xl shadow-pink-500/25 border-0 transition-all duration-300 transform hover:scale-105"
+                  className={`rounded-full px-8 py-3 font-light shadow-xl border-0 transition-all duration-500 transform hover:scale-105 ${
+                    isDarkMode 
+                      ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
+                      : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
+                  }`}
                 >
                   {t('createWishlist')}
                 </Button>
@@ -219,11 +300,11 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                 return (
                   <Card 
                     key={wishlist.id}
-                    className={`${
+                    className={`backdrop-blur-lg border shadow-xl transition-all duration-500 hover:shadow-2xl ${
                       isDarkMode 
-                        ? 'bg-white/5 backdrop-blur-sm border-white/10' 
-                        : 'bg-white/70 backdrop-blur-sm border-slate-200/20'
-                    } rounded-3xl shadow-xl`}
+                        ? 'bg-white/10 border-white/20 hover:bg-white/15' 
+                        : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
+                    }`}
                   >
                     <CardHeader>
                       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -236,26 +317,26 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                             </CardTitle>
                             {category && (
                               <Badge 
-                                className={`text-xs ${
+                                className={`text-xs font-light backdrop-blur-lg ${
                                   isDarkMode 
-                                    ? 'bg-white/10 text-gray-300 border-white/20' 
-                                    : 'bg-slate-100 text-slate-700 border-slate-200'
+                                    ? 'bg-white/20 text-gray-300 border-white/30' 
+                                    : 'bg-white/50 text-slate-600 border-blue-200/50'
                                 }`}
                               >
                                 {category.icon} {category.name}
                               </Badge>
                             )}
                             {wishlist.isPublic && (
-                              <Badge className={`text-xs ${
+                              <Badge className={`text-xs font-light backdrop-blur-lg ${
                                 isDarkMode 
-                                  ? 'bg-green-500/20 text-green-300 border-green-500/30' 
-                                  : 'bg-green-100 text-green-700 border-green-200'
+                                  ? 'bg-green-500/20 text-green-300 border-green-500/40' 
+                                  : 'bg-green-100/80 text-green-700 border-green-200/60'
                               }`}>
                                 Public
                               </Badge>
                             )}
                           </div>
-                          <p className={`text-sm ${
+                          <p className={`text-sm font-light ${
                             isDarkMode ? 'text-gray-400' : 'text-slate-600'
                           }`}>
                             {wishlist.description}
@@ -267,10 +348,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                             variant="ghost"
                             size="sm"
                             onClick={() => onViewWishlist(wishlist)}
-                            className={`gap-2 ${
+                            className={`gap-2 backdrop-blur-lg rounded-full ${
                               isDarkMode 
-                                ? 'text-gray-400 hover:text-white hover:bg-white/10' 
-                                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'
+                                ? 'text-gray-400 hover:text-white hover:bg-white/20 border border-white/20' 
+                                : 'text-slate-500 hover:text-slate-900 hover:bg-white/50 border border-blue-200/40'
                             }`}
                           >
                             <Eye className="h-4 w-4" />
@@ -284,19 +365,19 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                       {/* Progress Overview */}
                       <div className="space-y-2">
                         <div className="flex justify-between text-sm">
-                          <span className={`${
+                          <span className={`font-light ${
                             isDarkMode ? 'text-gray-400' : 'text-slate-600'
                           }`}>
                             Overall Progress
                           </span>
-                          <span className={`font-medium ${
+                          <span className={`font-light ${
                             isDarkMode ? 'text-white' : 'text-slate-900'
                           }`}>
                             ${wishlist.contributedValue} / ${wishlist.totalValue}
                           </span>
                         </div>
                         <Progress value={progress} className="h-2" />
-                        <p className={`text-xs ${
+                        <p className={`text-xs font-light ${
                           isDarkMode ? 'text-gray-500' : 'text-slate-500'
                         }`}>
                           {Math.round(progress)}% funded
@@ -305,7 +386,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
 
                       {/* Wishlist Items */}
                       <div className="space-y-3">
-                        <h4 className={`text-sm font-medium ${
+                        <h4 className={`text-sm font-light ${
                           isDarkMode ? 'text-gray-300' : 'text-slate-700'
                         }`}>
                           Items ({wishlist.items.length})
@@ -318,11 +399,11 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                             return (
                               <Card 
                                 key={item.id}
-                                className={`${
+                                className={`backdrop-blur-lg border ${
                                   isDarkMode 
-                                    ? 'bg-white/5 border-white/10' 
-                                    : 'bg-white/50 border-slate-200/30'
-                                } backdrop-blur-sm`}
+                                    ? 'bg-white/5 border-white/20' 
+                                    : 'bg-white/60 border-blue-200/50'
+                                }`}
                               >
                                 <CardContent className="p-4">
                                   <div className="flex items-start gap-3">
@@ -332,19 +413,19 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                                       className="w-12 h-12 rounded-lg object-cover flex-shrink-0"
                                     />
                                     <div className="flex-1 min-w-0">
-                                      <h5 className={`text-sm font-medium truncate ${
+                                      <h5 className={`text-sm font-light truncate ${
                                         isDarkMode ? 'text-white' : 'text-slate-900'
                                       }`}>
                                         {item.name}
                                       </h5>
-                                      <p className={`text-xs ${
+                                      <p className={`text-xs font-light ${
                                         isDarkMode ? 'text-gray-400' : 'text-slate-600'
                                       }`}>
                                         ${item.price}
                                       </p>
                                       <div className="mt-2">
                                         <Progress value={itemProgress} className="h-1" />
-                                        <p className={`text-xs mt-1 ${
+                                        <p className={`text-xs mt-1 font-light ${
                                           isDarkMode ? 'text-gray-500' : 'text-slate-500'
                                         }`}>
                                           ${item.contributedAmount} contributed
@@ -354,10 +435,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                                   </div>
                                   
                                   {item.purchased ? (
-                                    <div className={`flex items-center justify-center gap-1 mt-3 py-2 px-3 rounded-full text-xs font-medium ${
+                                    <div className={`flex items-center justify-center gap-1 mt-3 py-2 px-3 rounded-full text-xs font-light backdrop-blur-lg ${
                                       isDarkMode 
-                                        ? 'bg-green-500/20 text-green-300 border border-green-500/30' 
-                                        : 'bg-green-100 text-green-700 border border-green-200'
+                                        ? 'bg-green-500/20 text-green-300 border border-green-500/40' 
+                                        : 'bg-green-100/80 text-green-700 border border-green-200/60'
                                     }`}>
                                       <CheckCircle className="h-3 w-3" />
                                       Fulfilled ✨
@@ -369,11 +450,11 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                                         handleMakeWishComeTrue(item, wishlist);
                                       }}
                                       size="sm"
-                                      className={`w-full mt-3 gap-1 text-xs rounded-full font-light ${
+                                      className={`w-full mt-3 gap-1 text-xs rounded-full font-light border-0 shadow-lg transition-all duration-500 transform hover:scale-105 ${
                                         isDarkMode 
-                                          ? 'bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600' 
-                                          : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700'
-                                      } text-white border-0`}
+                                          ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
+                                          : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
+                                      }`}
                                     >
                                       <Sparkles className="h-3 w-3" />
                                       Make Come True (${remainingAmount})
@@ -389,10 +470,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                             variant="ghost"
                             size="sm"
                             onClick={() => onViewWishlist(wishlist)}
-                            className={`w-full ${
+                            className={`w-full backdrop-blur-lg rounded-full ${
                               isDarkMode 
-                                ? 'text-gray-400 hover:text-white hover:bg-white/10' 
-                                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'
+                                ? 'text-gray-400 hover:text-white hover:bg-white/20 border border-white/20' 
+                                : 'text-slate-500 hover:text-slate-900 hover:bg-white/50 border border-blue-200/40'
                             }`}
                           >
                             View {wishlist.items.length - 4} more items →
@@ -413,7 +494,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                               />
                             ))}
                           </div>
-                          <span className={`text-xs ${
+                          <span className={`text-xs font-light ${
                             isDarkMode ? 'text-gray-400' : 'text-slate-600'
                           }`}>
                             {wishlist.contributors.length} {wishlist.contributors.length === 1 ? 'contributor' : 'contributors'}
@@ -427,10 +508,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                             e.stopPropagation();
                             // Handle share
                           }}
-                          className={`${
+                          className={`backdrop-blur-lg rounded-full ${
                             isDarkMode 
-                              ? 'text-gray-400 hover:text-white hover:bg-white/10' 
-                              : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'
+                              ? 'text-gray-400 hover:text-white hover:bg-white/20 border border-white/20' 
+                              : 'text-slate-500 hover:text-slate-900 hover:bg-white/50 border border-blue-200/40'
                           }`}
                         >
                           <Share2 className="h-4 w-4" />
