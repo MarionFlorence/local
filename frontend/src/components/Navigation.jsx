@@ -21,9 +21,11 @@ import SubscriptionManager from './SubscriptionManager';
 
 const Navigation = ({ activeView, onViewChange }) => {
   const { user, logout } = useAuth();
+  const { subscription, updateSubscription } = useSubscription();
   const { language } = useLanguage();
   const { t } = useTranslation(language);
   const { isDarkMode } = useTheme();
+  const [showSubscriptionManager, setShowSubscriptionManager] = useState(false);
 
   const navItems = [
     { id: 'dashboard', icon: Home, labelKey: 'dashboard' },
