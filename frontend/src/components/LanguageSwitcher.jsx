@@ -21,7 +21,7 @@ const LanguageSwitcher = () => {
         <Button 
           variant="outline" 
           size="sm" 
-          className="gap-2 bg-white/10 backdrop-blur-xl border border-white/20 text-gray-300 hover:bg-white/20 hover:text-white rounded-2xl font-medium transition-all duration-300 transform hover:scale-105"
+          className="gap-2 bg-white/5 backdrop-blur-md border border-white/10 text-gray-300 hover:bg-white/10 hover:text-white rounded-2xl font-medium transition-all duration-300 transform hover:scale-105"
         >
           <Globe className="h-4 w-4" />
           <span className="hidden sm:inline">{currentLanguage?.flag}</span>
