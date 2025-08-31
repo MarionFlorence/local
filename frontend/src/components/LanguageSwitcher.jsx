@@ -23,10 +23,10 @@ const LanguageSwitcher = () => {
         <Button 
           variant="outline" 
           size="sm" 
-          className={`gap-2 backdrop-blur-md border rounded-2xl font-medium transition-all duration-300 transform hover:scale-105 ${
+          className={`gap-2 backdrop-blur-lg border rounded-full font-light transition-all duration-500 transform hover:scale-105 shadow-lg ${
             isDarkMode 
-              ? 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10 hover:text-white'
-              : 'bg-white/15 border-white/20 text-gray-700 hover:bg-white/30 hover:text-gray-900 shadow-sm hover:shadow-md'
+              ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20 hover:text-white'
+              : 'bg-white/40 border-blue-200/50 text-slate-600 hover:bg-white/60 hover:text-slate-900'
           }`}
         >
           <Globe className="h-4 w-4" />
@@ -36,24 +36,24 @@ const LanguageSwitcher = () => {
       </DropdownMenuTrigger>
       <DropdownMenuContent 
         align="end"
-        className={`backdrop-blur-md border rounded-2xl ${
+        className={`backdrop-blur-lg border rounded-2xl shadow-xl ${
           isDarkMode 
-            ? 'bg-black/20 border-white/10'
-            : 'bg-white/20 border-white/20 shadow-lg'
+            ? 'bg-black/20 border-white/20'
+            : 'bg-white/40 border-blue-200/50'
         }`}
       >
         {languages.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
             onClick={() => switchLanguage(lang.code)}
-            className={`gap-2 rounded-xl font-medium transition-colors ${
+            className={`gap-2 rounded-xl font-light transition-colors ${
               language === lang.code 
                 ? isDarkMode 
-                  ? 'bg-white/10 text-white' 
-                  : 'bg-white/20 text-gray-900'
+                  ? 'bg-white/20 text-white' 
+                  : 'bg-white/50 text-slate-900'
                 : isDarkMode 
-                  ? 'text-gray-300 hover:bg-white/10 hover:text-white' 
-                  : 'text-gray-700 hover:bg-white/20 hover:text-gray-900'
+                  ? 'text-gray-300 hover:bg-white/20 hover:text-white' 
+                  : 'text-slate-600 hover:bg-white/50 hover:text-slate-900'
             }`}
           >
             <span>{lang.flag}</span>
