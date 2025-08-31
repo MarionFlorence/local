@@ -130,16 +130,61 @@ const Profile = () => {
   const handlePhotoUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
+      // Check file size (limit to 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        toast({
+          title: "File Too Large",
+          description: "Please choose an image smaller than 5MB.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Check file type
+      if (!file.type.startsWith('image/')) {
+        toast({
+          title: "Invalid File Type",
+          description: "Please choose an image file (PNG, JPG, GIF, etc.).",
+          variant: "destructive",
+        });
+        return; 
+      }
+
       const reader = new FileReader();
       reader.onload = (e) => {
-        setProfileData(prev => ({
-          ...prev,
+        const newProfileData = {
+          ...profileData,
           profilePhoto: e.target.result
-        }));
-        toast({
-          title: "Photo Updated!",
-          description: "Your profile photo has been updated successfully.",
-        });
+        };
+        setProfileData(newProfileData);
+        
+        // Save immediately after photo upload
+        try {
+          localStorage.setItem('dreamshare-profile', JSON.stringify(newProfileData));
+          
+          // Update user context
+          if (user) {
+            const savedUser = localStorage.getItem('wishlist-user');
+            if (savedUser) {
+              const userData = JSON.parse(savedUser);
+              userData.avatar = e.target.result;
+              localStorage.setItem('wishlist-user', JSON.stringify(userData));
+            }
+          }
+          
+          toast({
+            title: "📸 Photo Updated!",
+            description: "Your profile photo has been updated and saved successfully.",
+            duration: 3000,
+          });
+        } catch (error) {
+          console.error('Failed to save photo:', error);
+          toast({
+            title: "❌ Save Failed",
+            description: "Photo uploaded but couldn't save. Please click Save Profile.",
+            variant: "destructive",
+          });
+        }
       };
       reader.readAsDataURL(file);
     }
