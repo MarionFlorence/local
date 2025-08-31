@@ -72,7 +72,7 @@ const LandingPage = ({ onGetStarted }) => {
     <div className={`min-h-screen relative overflow-hidden transition-all duration-700 ${
       isDarkMode 
         ? 'bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900' 
-        : 'bg-gradient-to-br from-white via-gray-50/50 to-blue-50/30'
+        : 'bg-gradient-to-br from-white via-gray-50/30 to-blue-50/20'
     }`}>
       
       {/* Background Elements */}
