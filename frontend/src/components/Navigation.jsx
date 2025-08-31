@@ -268,6 +268,14 @@ const Navigation = ({ activeView, onViewChange }) => {
           ))}
         </div>
       </div>
+
+      {/* Subscription Manager Modal */}
+      <SubscriptionManager
+        isOpen={showSubscriptionManager}
+        onClose={() => setShowSubscriptionManager(false)}
+        currentPlan={subscription.plan}
+        onUpgrade={updateSubscription}
+      />
     </nav>
   );
 };
