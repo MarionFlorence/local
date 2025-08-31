@@ -243,22 +243,22 @@ const PaymentModal = ({
           <Button
             variant="outline"
             onClick={onClose}
-            className={`flex-1 ${
+            className={`flex-1 backdrop-blur-lg rounded-full font-light ${
               isDarkMode 
-                ? 'bg-white/5 border-white/10 text-gray-300 hover:bg-white/10' 
-                : 'bg-white/50 border-slate-200/50 text-slate-600 hover:bg-slate-100/50'
-            } backdrop-blur-sm rounded-full`}
+                ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20' 
+                : 'bg-white/60 border-blue-200/50 text-slate-600 hover:bg-white/80'
+            }`}
           >
             Cancel
           </Button>
           <Button
             onClick={handlePayment}
             disabled={isProcessing}
-            className={`flex-1 gap-2 rounded-full font-medium ${
+            className={`flex-1 gap-2 rounded-full font-light border-0 shadow-xl transition-all duration-500 transform hover:scale-105 ${
               isDarkMode 
-                ? 'bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600' 
-                : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700'
-            } text-white border-0`}
+                ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
+                : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
+            }`}
           >
             <Heart className="h-4 w-4" />
             Make Wish Come True
