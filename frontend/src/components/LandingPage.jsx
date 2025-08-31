@@ -289,10 +289,10 @@ const LandingPage = ({ onGetStarted }) => {
 
       {/* CTA Section */}
       <section className="container mx-auto px-4 py-24 relative z-10">
-        <Card className={`backdrop-blur-xl border text-white rounded-3xl overflow-hidden shadow-2xl transition-all duration-500 ${
+        <Card className={`backdrop-blur-md border text-white rounded-3xl overflow-hidden shadow-xl transition-all duration-500 ${
           isDarkMode 
-            ? 'bg-gradient-to-r from-pink-500/20 to-violet-600/20 border-white/20' 
-            : 'bg-gradient-to-r from-yellow-400/30 to-orange-500/30 border-white/40 shadow-yellow-300/20'
+            ? 'bg-gradient-to-r from-pink-500/10 to-violet-600/10 border-white/10' 
+            : 'bg-gradient-to-r from-yellow-400/20 to-orange-500/20 border-white/20 shadow-yellow-300/10'
         }`}>
           <CardContent className="p-16 text-center">
             <h2 className={`text-4xl md:text-5xl font-bold mb-6 transition-all duration-500 ${
