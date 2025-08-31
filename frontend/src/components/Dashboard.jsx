@@ -444,6 +444,15 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
           )}
         </div>
       </div>
+
+      {/* Payment Modal */}
+      <PaymentModal
+        isOpen={showPaymentModal}
+        onClose={() => setShowPaymentModal(false)}
+        item={selectedItem}
+        wishlistTitle={selectedWishlist?.title}
+        onPaymentSuccess={handlePaymentSuccess}
+      />
     </div>
   );
 };
