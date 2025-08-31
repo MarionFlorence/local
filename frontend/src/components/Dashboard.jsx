@@ -146,10 +146,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                 variant={selectedCategory === category.id ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setSelectedCategory(category.id)}
-                className={`gap-2 font-medium rounded-2xl px-6 border border-white/20 transition-all duration-300 transform hover:scale-105 ${
+                className={`gap-2 font-medium rounded-2xl px-6 border border-gray-200/30 transition-all duration-300 transform hover:scale-105 ${
                   selectedCategory === category.id 
-                    ? 'bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-xl shadow-pink-500/25' 
-                    : 'bg-white/10 backdrop-blur-xl text-gray-300 hover:bg-white/20 hover:text-white'
+                    ? 'bg-gradient-to-r from-yellow-400 to-amber-500 text-white shadow-lg shadow-yellow-400/20' 
+                    : 'bg-white/40 backdrop-blur-md text-gray-700 hover:bg-white/60 hover:text-gray-900'
                 }`}
               >
                 <span>{category.icon}</span>
