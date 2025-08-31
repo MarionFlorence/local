@@ -18,6 +18,8 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
   const { isDarkMode } = useTheme();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [showDonationModal, setShowDonationModal] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [selectedWishlist, setSelectedWishlist] = useState(null);
   const [wishlistsData, setWishlistsData] = useState(mockWishlists);
