@@ -369,7 +369,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
             <div className="space-y-8">
               {filteredWishlists.map((wishlist) => {
                 const progress = (wishlist.contributedValue / wishlist.totalValue) * 100;
-                const category = mockCategories.find(c => c.id === wishlist.category);
+                const category = categories.find(c => c.id === wishlist.category);
                 
                 return (
                   <Card 
