@@ -21,14 +21,38 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
   const [wishlistsData, setWishlistsData] = useState(mockWishlists);
 
   const filteredWishlists = selectedCategory === 'all' 
-    ? mockWishlists 
-    : mockWishlists.filter(w => w.category === selectedCategory);
+    ? wishlistsData 
+    : wishlistsData.filter(w => w.category === selectedCategory);
 
   const totalStats = {
-    totalValue: mockWishlists.reduce((sum, w) => sum + w.totalValue, 0),
-    totalContributed: mockWishlists.reduce((sum, w) => sum + w.contributedValue, 0),
-    totalContributors: mockWishlists.reduce((sum, w) => sum + w.contributors.length, 0),
-    activeWishlists: mockWishlists.length
+    totalValue: wishlistsData.reduce((sum, w) => sum + w.totalValue, 0),
+    totalContributed: wishlistsData.reduce((sum, w) => sum + w.contributedValue, 0),
+    totalContributors: wishlistsData.reduce((sum, w) => sum + w.contributors.length, 0),
+    activeWishlists: wishlistsData.length
+  };
+
+  const handleMakeWishComeTrue = (item, wishlist) => {
+    setSelectedItem(item);
+    setSelectedWishlist(wishlist);
+    setShowPaymentModal(true);
+  };
+
+  const handlePaymentSuccess = (itemId, amount) => {
+    // Update the wishlists data to reflect the payment
+    setWishlistsData(prev => prev.map(wishlist => {
+      if (wishlist.id === selectedWishlist.id) {
+        return {
+          ...wishlist,
+          contributedValue: wishlist.contributedValue + amount,
+          items: wishlist.items.map(item => 
+            item.id === itemId 
+              ? { ...item, contributedAmount: item.price, purchased: true }
+              : item
+          )
+        };
+      }
+      return wishlist;
+    }));
   };
 
   return (
