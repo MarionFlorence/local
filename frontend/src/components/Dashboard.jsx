@@ -130,17 +130,35 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
               </p>
             </div>
             
-            <Button 
-              onClick={onCreateWishlist}
-              className={`gap-3 px-6 py-3 rounded-full font-light shadow-xl hover:shadow-2xl border-0 transition-all duration-500 transform hover:scale-105 ${
-                isDarkMode 
-                  ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
-                  : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
-              }`}
-            >
-              <Plus className="h-5 w-5" />
-              {t('createWishlist')}
-            </Button>
+            <div className="flex items-center gap-4">
+              {/* Notifications */}
+              <Button
+                variant="ghost"
+                onClick={() => setShowNotifications(true)}
+                className={`relative rounded-full p-3 transition-all duration-500 transform hover:scale-105 ${
+                  isDarkMode 
+                    ? 'text-gray-400 hover:text-white hover:bg-white/20' 
+                    : 'text-slate-500 hover:text-slate-900 hover:bg-white/50'
+                }`}
+              >
+                <Bell className="h-5 w-5" />
+                <Badge className="absolute -top-1 -right-1 w-5 h-5 p-0 text-xs bg-red-500 text-white flex items-center justify-center">
+                  3
+                </Badge>
+              </Button>
+
+              <Button 
+                onClick={onCreateWishlist}
+                className={`gap-3 px-6 py-3 rounded-full font-light shadow-xl hover:shadow-2xl border-0 transition-all duration-500 transform hover:scale-105 ${
+                  isDarkMode 
+                    ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
+                    : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
+                }`}
+              >
+                <Plus className="h-5 w-5" />
+                {t('createWishlist')}
+              </Button>
+            </div>
           </div>
 
           {/* Stats Cards */}
