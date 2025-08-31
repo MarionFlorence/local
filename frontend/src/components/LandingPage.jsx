@@ -323,8 +323,8 @@ const LandingPage = ({ onGetStarted }) => {
       </section>
 
       {/* Footer */}
-      <footer className={`backdrop-blur-xl border-t py-16 mt-24 relative z-10 transition-all duration-500 ${
-        isDarkMode ? 'bg-black/20 border-white/10' : 'bg-white/20 border-white/30'
+      <footer className={`backdrop-blur-md border-t py-16 mt-24 relative z-10 transition-all duration-500 ${
+        isDarkMode ? 'bg-black/10 border-white/5' : 'bg-white/10 border-white/15'
       }`}>
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
