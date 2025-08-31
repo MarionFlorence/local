@@ -208,10 +208,10 @@ const LandingPage = ({ onGetStarted }) => {
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((feature, index) => (
-            <Card key={index} className={`group backdrop-blur-xl border transition-all duration-500 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transform hover:scale-105 ${
+            <Card key={index} className={`group backdrop-blur-md border transition-all duration-500 rounded-3xl overflow-hidden shadow-lg hover:shadow-xl transform hover:scale-105 ${
               isDarkMode 
-                ? 'bg-white/10 border-white/20 hover:bg-white/20' 
-                : 'bg-white/30 border-white/40 hover:bg-white/50 shadow-white/20 hover:shadow-white/30'
+                ? 'bg-white/5 border-white/10 hover:bg-white/10' 
+                : 'bg-white/15 border-white/20 hover:bg-white/25 shadow-white/10 hover:shadow-white/15'
             }`}>
               <CardContent className="p-8 text-center">
                 <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${
