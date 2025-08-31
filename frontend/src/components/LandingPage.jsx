@@ -207,7 +207,7 @@ const LandingPage = ({ onGetStarted }) => {
           <p className={`text-lg font-light ${
             isDarkMode ? 'text-gray-400' : 'text-slate-600'
           }`}>
-            Powerful features to make wish sharing effortless
+            Powerful features to make dream sharing effortless
           </p>
         </div>
 
