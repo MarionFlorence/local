@@ -162,8 +162,10 @@ const WishlistDetail = ({ wishlist, onBack, onEdit }) => {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-3">
-                  <CardTitle className="text-2xl md:text-3xl text-gray-900">
-                    {wishlist.title}
+                  <CardTitle className={`text-2xl md:text-3xl font-light ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    {wishlistData.title}
                   </CardTitle>
                   {category && (
                     <Badge 
