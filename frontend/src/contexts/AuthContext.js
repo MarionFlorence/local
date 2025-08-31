@@ -34,7 +34,7 @@ export const AuthProvider = ({ children }) => {
         id: '1',
         email,
         name: email.split('@')[0],
-        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`,
+        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}&backgroundColor=b6e3f4,c0aede,d1d4f9,c084fc,fde68a,fb7185,86efac`,
         createdAt: new Date().toISOString()
       };
       setUser(mockUser);
@@ -50,7 +50,7 @@ export const AuthProvider = ({ children }) => {
         id: Date.now().toString(),
         email,
         name,
-        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`,
+        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}&backgroundColor=b6e3f4,c0aede,d1d4f9,c084fc,fde68a,fb7185,86efac`,
         createdAt: new Date().toISOString()
       };
       setUser(mockUser);
