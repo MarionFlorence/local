@@ -200,7 +200,7 @@ const LandingPage = ({ onGetStarted }) => {
           <h2 className={`text-4xl md:text-5xl font-bold mb-6 transition-all duration-500 ${
             isDarkMode 
               ? 'text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400' 
-              : 'text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600'
+              : 'text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-gray-700'
           }`}>
             {t('featuresTitle')}
           </h2>
