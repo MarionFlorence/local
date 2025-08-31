@@ -26,15 +26,15 @@ const Navigation = ({ activeView, onViewChange }) => {
   ];
 
   return (
-    <nav className="backdrop-blur-xl bg-white/40 border-b border-white/20 sticky top-0 z-50">
+    <nav className="backdrop-blur-xl bg-black/20 border-b border-white/10 sticky top-0 z-50">
       <div className="container mx-auto px-4 py-6">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white/30 backdrop-blur-xl rounded-2xl flex items-center justify-center border border-white/40">
-              <Heart className="h-5 w-5 text-gray-600" />
+            <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-violet-600 rounded-2xl flex items-center justify-center border border-white/20 shadow-lg shadow-pink-500/25">
+              <Heart className="h-6 w-6 text-white" />
             </div>
-            <span className="text-2xl font-extralight text-gray-800">
+            <span className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-violet-400">
               WishShare
             </span>
           </div>
@@ -46,10 +46,10 @@ const Navigation = ({ activeView, onViewChange }) => {
                 key={item.id}
                 variant="ghost"
                 onClick={() => onViewChange(item.id)}
-                className={`gap-3 font-light rounded-2xl px-6 py-2 transition-all duration-300 ${
+                className={`gap-3 font-medium rounded-2xl px-6 py-2 transition-all duration-300 transform hover:scale-105 ${
                   activeView === item.id 
-                    ? 'bg-white/30 backdrop-blur-xl text-gray-800 border border-white/40' 
-                    : 'text-gray-600 hover:bg-white/20 hover:text-gray-800'
+                    ? 'bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-xl shadow-pink-500/25' 
+                    : 'text-gray-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <item.icon className="h-4 w-4" />
@@ -64,10 +64,10 @@ const Navigation = ({ activeView, onViewChange }) => {
             
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-12 w-12 rounded-2xl p-0 hover:bg-white/20">
-                  <Avatar className="h-10 w-10 rounded-2xl border-2 border-white/30">
-                    <AvatarImage src={user?.avatar} alt={user?.name} />
-                    <AvatarFallback className="bg-white/30 backdrop-blur-xl text-gray-700 font-light rounded-2xl border border-white/40">
+                <Button variant="ghost" className="relative h-12 w-12 rounded-2xl p-0 hover:bg-white/10">
+                  <Avatar className="h-10 w-10 rounded-2xl border-2 border-white/30 shadow-lg">
+                    <AvatarImage src={user?.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.email}&backgroundColor=b6e3f4,c0aede,d1d4f9,c084fc,fde68a,fb7185,86efac`} alt={user?.name} />
+                    <AvatarFallback className="bg-gradient-to-br from-pink-500 to-violet-600 text-white font-bold rounded-2xl">
                       {user?.name?.charAt(0)?.toUpperCase() || 'U'}
                     </AvatarFallback>
                   </Avatar>
@@ -75,13 +75,13 @@ const Navigation = ({ activeView, onViewChange }) => {
               </DropdownMenuTrigger>
               
               <DropdownMenuContent 
-                className="w-56 bg-white/40 backdrop-blur-xl border border-white/30 rounded-2xl" 
+                className="w-56 bg-black/40 backdrop-blur-xl border border-white/20 rounded-2xl" 
                 align="end" 
                 forceMount
               >
                 <div className="flex flex-col space-y-1 p-4">
-                  <p className="text-sm font-light leading-none text-gray-800">{user?.name}</p>
-                  <p className="text-xs leading-none text-gray-600 font-light">
+                  <p className="text-sm font-medium leading-none text-white">{user?.name}</p>
+                  <p className="text-xs leading-none text-gray-400">
                     {user?.email}
                   </p>
                 </div>
@@ -90,13 +90,13 @@ const Navigation = ({ activeView, onViewChange }) => {
                 
                 <DropdownMenuItem 
                   onClick={() => onViewChange('profile')}
-                  className="gap-3 font-light rounded-xl hover:bg-white/20 m-1"
+                  className="gap-3 font-medium rounded-xl hover:bg-white/10 m-1 text-gray-300 hover:text-white"
                 >
                   <User className="h-4 w-4" />
                   {t('profile')}
                 </DropdownMenuItem>
                 
-                <DropdownMenuItem className="gap-3 font-light rounded-xl hover:bg-white/20 m-1">
+                <DropdownMenuItem className="gap-3 font-medium rounded-xl hover:bg-white/10 m-1 text-gray-300 hover:text-white">
                   <Settings className="h-4 w-4" />
                   Settings
                 </DropdownMenuItem>
@@ -105,7 +105,7 @@ const Navigation = ({ activeView, onViewChange }) => {
                 
                 <DropdownMenuItem 
                   onClick={logout}
-                  className="gap-3 font-light text-red-600 focus:text-red-600 hover:bg-red-50/50 rounded-xl m-1"
+                  className="gap-3 font-medium text-red-400 focus:text-red-300 hover:bg-red-500/10 rounded-xl m-1"
                 >
                   <LogOut className="h-4 w-4" />
                   {t('logout')}
@@ -117,17 +117,17 @@ const Navigation = ({ activeView, onViewChange }) => {
 
         {/* Mobile Navigation */}
         <div className="md:hidden flex justify-center mt-6">
-          <div className="flex bg-white/20 backdrop-blur-xl rounded-2xl p-1 border border-white/30">
+          <div className="flex bg-white/10 backdrop-blur-xl rounded-2xl p-1 border border-white/20">
             {navItems.map((item) => (
               <Button
                 key={item.id}
                 variant="ghost"
                 size="sm"
                 onClick={() => onViewChange(item.id)}
-                className={`gap-2 text-xs font-light rounded-xl px-4 py-2 transition-all duration-300 ${
+                className={`gap-2 text-xs font-medium rounded-xl px-4 py-2 transition-all duration-300 ${
                   activeView === item.id 
-                    ? 'bg-white/30 backdrop-blur-xl text-gray-800 shadow-sm' 
-                    : 'text-gray-600 hover:bg-white/20'
+                    ? 'bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-sm' 
+                    : 'text-gray-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <item.icon className="h-3 w-3" />
