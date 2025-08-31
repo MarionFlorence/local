@@ -191,23 +191,44 @@ const Profile = () => {
   };
 
   const handleSocialLinkChange = (platform, value) => {
-    setProfileData(prev => ({
-      ...prev,
+    const newProfileData = {
+      ...profileData,
       socialLinks: {
-        ...prev.socialLinks,
+        ...profileData.socialLinks,
         [platform]: value
       }
-    }));
+    };
+    setProfileData(newProfileData);
+    
+    // Auto-save social links changes
+    try {
+      localStorage.setItem('dreamshare-profile', JSON.stringify(newProfileData));
+    } catch (error) {
+      console.error('Failed to auto-save social link:', error);
+    }
   };
 
   const handleVisibilityToggle = (platform) => {
-    setProfileData(prev => ({
-      ...prev,
+    const newProfileData = {
+      ...profileData,
       socialVisibility: {
-        ...prev.socialVisibility,
-        [platform]: !prev.socialVisibility[platform]
+        ...profileData.socialVisibility,
+        [platform]: !profileData.socialVisibility[platform]
       }
-    }));
+    };
+    setProfileData(newProfileData);
+    
+    // Auto-save visibility changes
+    try {
+      localStorage.setItem('dreamshare-profile', JSON.stringify(newProfileData));
+      toast({
+        title: `${platform.charAt(0).toUpperCase() + platform.slice(1)} Visibility Updated`,
+        description: `Your ${platform} link is now ${newProfileData.socialVisibility[platform] ? 'visible' : 'hidden'} on your profile.`,
+        duration: 2000,
+      });
+    } catch (error) {
+      console.error('Failed to auto-save visibility:', error);
+    }
   };
 
   const handleRequestResponse = (requestId, action) => {
