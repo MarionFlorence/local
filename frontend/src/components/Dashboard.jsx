@@ -272,7 +272,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
           </div>
 
           {/* Category Filter */}
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Button
               variant={selectedCategory === 'all' ? 'default' : 'outline'}
               size="sm"
@@ -287,15 +287,16 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                     : 'bg-white/40 border-blue-200/40 text-slate-600 hover:bg-white/60 hover:text-slate-900'
               }`}
             >
-              All Categories
+              All Dreams
             </Button>
-            {mockCategories.map((category) => (
+            
+            {categories.filter(cat => !cat.hidden).map((category) => (
               <Button
                 key={category.id}
                 variant={selectedCategory === category.id ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setSelectedCategory(category.id)}
-                className={`gap-2 font-light rounded-full px-6 border transition-all duration-500 transform hover:scale-105 backdrop-blur-lg ${
+                className={`gap-2 font-light rounded-full px-6 border transition-all duration-500 transform hover:scale-105 backdrop-blur-lg relative ${
                   selectedCategory === category.id 
                     ? isDarkMode
                       ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black border-yellow-400 shadow-xl'
@@ -307,8 +308,28 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
               >
                 <span>{category.icon}</span>
                 {category.name}
+                {category.featured && (
+                  <Star className="h-3 w-3 text-yellow-600" />
+                )}
+                {category.popular && (
+                  <Badge className="absolute -top-2 -right-2 w-2 h-2 p-0 bg-red-500 rounded-full animate-pulse" />
+                )}
               </Button>
             ))}
+            
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowCategoryManager(true)}
+              className={`gap-2 font-light rounded-full px-4 border transition-all duration-500 transform hover:scale-105 backdrop-blur-lg ${
+                isDarkMode
+                  ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20 hover:text-white'
+                  : 'bg-white/40 border-blue-200/40 text-slate-600 hover:bg-white/60 hover:text-slate-900'
+              }`}
+            >
+              <Settings className="h-4 w-4" />
+              Manage
+            </Button>
           </div>
 
           {/* Wishlists Grid */}
