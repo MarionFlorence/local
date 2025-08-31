@@ -49,8 +49,28 @@ const WishlistDetail = ({ wishlist, onBack, onEdit }) => {
   });
   const [contributionAmount, setContributionAmount] = useState('');
 
-  const category = mockCategories.find(c => c.id === wishlist.category);
-  const progress = (wishlist.contributedValue / wishlist.totalValue) * 100;
+  const category = mockCategories.find(c => c.id === wishlistData.category);
+  const progress = (wishlistData.contributedValue / wishlistData.totalValue) * 100;
+
+  const handleMakeWishComeTrue = (item) => {
+    setSelectedItem(item);
+    setShowPaymentModal(true);
+  };
+
+  const handlePaymentSuccess = (itemId, amount) => {
+    // Update the wishlist data to reflect the payment
+    setWishlistData(prev => ({
+      ...prev,
+      contributedValue: prev.contributedValue + amount,
+      items: prev.items.map(item => 
+        item.id === itemId 
+          ? { ...item, contributedAmount: item.price, purchased: true }
+          : item
+      )
+    }));
+
+    // Show success notification is handled by PaymentModal
+  };
 
   const handleAddItem = () => {
     if (!newItem.name || !newItem.price) {
