@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../utils/i18n';
+import { useTheme } from '../contexts/ThemeContext';
 import { mockAnalytics, mockWishlists, mockCategories } from '../data/mockData';
 
 const Analytics = () => {
