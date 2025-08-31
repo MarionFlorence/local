@@ -111,6 +111,12 @@ const PublicProfile = ({ userId, onBack }) => {
               followers: 12,
               following: 23
             },
+            privacySettings: {
+              showFollowerCount: parsed.privacySettings?.showFollowerCount !== undefined ? parsed.privacySettings.showFollowerCount : true,
+              showFollowingCount: parsed.privacySettings?.showFollowingCount !== undefined ? parsed.privacySettings.showFollowingCount : true,
+              showCompletedDreams: parsed.privacySettings?.showCompletedDreams !== undefined ? parsed.privacySettings.showCompletedDreams : true,
+              showRecentDreams: parsed.privacySettings?.showRecentDreams !== undefined ? parsed.privacySettings.showRecentDreams : true
+            },
             recentDreams: [
               {
                 title: 'Birthday Wishlist 2024',
