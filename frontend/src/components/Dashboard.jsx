@@ -211,61 +211,196 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
               </CardContent>
             </Card>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="space-y-8">
               {filteredWishlists.map((wishlist) => {
                 const progress = (wishlist.contributedValue / wishlist.totalValue) * 100;
                 const category = mockCategories.find(c => c.id === wishlist.category);
                 
                 return (
                   <Card 
-                    key={wishlist.id} 
-                    className="group bg-white/10 backdrop-blur-xl border border-white/20 hover:bg-white/15 transition-all duration-500 cursor-pointer rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transform hover:scale-105"
-                    onClick={() => onViewWishlist(wishlist)}
+                    key={wishlist.id}
+                    className={`${
+                      isDarkMode 
+                        ? 'bg-white/5 backdrop-blur-sm border-white/10' 
+                        : 'bg-white/70 backdrop-blur-sm border-slate-200/20'
+                    } rounded-3xl shadow-xl`}
                   >
-                    <CardHeader className="pb-4">
-                      <div className="flex items-start justify-between">
+                    <CardHeader>
+                      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-3">
+                            <CardTitle className={`text-xl font-light ${
+                              isDarkMode ? 'text-white' : 'text-slate-900'
+                            }`}>
+                              {wishlist.title}
+                            </CardTitle>
                             {category && (
                               <Badge 
-                                className="text-xs font-medium bg-gradient-to-r from-cyan-500/20 to-blue-500/20 backdrop-blur-xl border border-white/30 text-cyan-300 px-3 py-1 rounded-full"
+                                className={`text-xs ${
+                                  isDarkMode 
+                                    ? 'bg-white/10 text-gray-300 border-white/20' 
+                                    : 'bg-slate-100 text-slate-700 border-slate-200'
+                                }`}
                               >
                                 {category.icon} {category.name}
                               </Badge>
                             )}
                             {wishlist.isPublic && (
-                              <Badge className="text-xs font-medium bg-gradient-to-r from-emerald-500/20 to-teal-500/20 backdrop-blur-xl border border-white/30 text-emerald-300 px-3 py-1 rounded-full">
+                              <Badge className={`text-xs ${
+                                isDarkMode 
+                                  ? 'bg-green-500/20 text-green-300 border-green-500/30' 
+                                  : 'bg-green-100 text-green-700 border-green-200'
+                              }`}>
                                 Public
                               </Badge>
                             )}
                           </div>
-                          <CardTitle className="text-xl font-bold group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-pink-400 group-hover:to-violet-400 transition-all text-white">
-                            {wishlist.title}
-                          </CardTitle>
+                          <p className={`text-sm ${
+                            isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                          }`}>
+                            {wishlist.description}
+                          </p>
+                        </div>
+                        
+                        <div className="flex items-center gap-2">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => onViewWishlist(wishlist)}
+                            className={`gap-2 ${
+                              isDarkMode 
+                                ? 'text-gray-400 hover:text-white hover:bg-white/10' 
+                                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'
+                            }`}
+                          >
+                            <Eye className="h-4 w-4" />
+                            View Details
+                          </Button>
                         </div>
                       </div>
-                      <p className="text-sm text-gray-300 line-clamp-2">
-                        {wishlist.description}
-                      </p>
                     </CardHeader>
                     
-                    <CardContent className="space-y-4">
-                      <div>
-                        <div className="flex justify-between text-sm mb-3">
-                          <span className="text-gray-300">Progress</span>
-                          <span className="text-white font-medium">
+                    <CardContent className="space-y-6">
+                      {/* Progress Overview */}
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className={`${
+                            isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                          }`}>
+                            Overall Progress
+                          </span>
+                          <span className={`font-medium ${
+                            isDarkMode ? 'text-white' : 'text-slate-900'
+                          }`}>
                             ${wishlist.contributedValue} / ${wishlist.totalValue}
                           </span>
                         </div>
-                        <Progress 
-                          value={progress} 
-                          className="h-2 bg-white/20 backdrop-blur-xl" 
-                        />
-                        <p className="text-xs text-gray-400 mt-2">
+                        <Progress value={progress} className="h-2" />
+                        <p className={`text-xs ${
+                          isDarkMode ? 'text-gray-500' : 'text-slate-500'
+                        }`}>
                           {Math.round(progress)}% funded
                         </p>
                       </div>
-                      
+
+                      {/* Wishlist Items */}
+                      <div className="space-y-3">
+                        <h4 className={`text-sm font-medium ${
+                          isDarkMode ? 'text-gray-300' : 'text-slate-700'
+                        }`}>
+                          Items ({wishlist.items.length})
+                        </h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {wishlist.items.slice(0, 4).map((item) => {
+                            const itemProgress = (item.contributedAmount / item.price) * 100;
+                            const remainingAmount = item.price - item.contributedAmount;
+                            
+                            return (
+                              <Card 
+                                key={item.id}
+                                className={`${
+                                  isDarkMode 
+                                    ? 'bg-white/5 border-white/10' 
+                                    : 'bg-white/50 border-slate-200/30'
+                                } backdrop-blur-sm`}
+                              >
+                                <CardContent className="p-4">
+                                  <div className="flex items-start gap-3">
+                                    <img 
+                                      src={item.image} 
+                                      alt={item.name}
+                                      className="w-12 h-12 rounded-lg object-cover flex-shrink-0"
+                                    />
+                                    <div className="flex-1 min-w-0">
+                                      <h5 className={`text-sm font-medium truncate ${
+                                        isDarkMode ? 'text-white' : 'text-slate-900'
+                                      }`}>
+                                        {item.name}
+                                      </h5>
+                                      <p className={`text-xs ${
+                                        isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                                      }`}>
+                                        ${item.price}
+                                      </p>
+                                      <div className="mt-2">
+                                        <Progress value={itemProgress} className="h-1" />
+                                        <p className={`text-xs mt-1 ${
+                                          isDarkMode ? 'text-gray-500' : 'text-slate-500'
+                                        }`}>
+                                          ${item.contributedAmount} contributed
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  
+                                  {item.purchased ? (
+                                    <div className={`flex items-center justify-center gap-1 mt-3 py-2 px-3 rounded-full text-xs font-medium ${
+                                      isDarkMode 
+                                        ? 'bg-green-500/20 text-green-300 border border-green-500/30' 
+                                        : 'bg-green-100 text-green-700 border border-green-200'
+                                    }`}>
+                                      <CheckCircle className="h-3 w-3" />
+                                      Fulfilled ✨
+                                    </div>
+                                  ) : remainingAmount > 0 ? (
+                                    <Button
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleMakeWishComeTrue(item, wishlist);
+                                      }}
+                                      size="sm"
+                                      className={`w-full mt-3 gap-1 text-xs rounded-full font-light ${
+                                        isDarkMode 
+                                          ? 'bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600' 
+                                          : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700'
+                                      } text-white border-0`}
+                                    >
+                                      <Sparkles className="h-3 w-3" />
+                                      Make Come True (${remainingAmount})
+                                    </Button>
+                                  ) : null}
+                                </CardContent>
+                              </Card>
+                            );
+                          })}
+                        </div>
+                        {wishlist.items.length > 4 && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => onViewWishlist(wishlist)}
+                            className={`w-full ${
+                              isDarkMode 
+                                ? 'text-gray-400 hover:text-white hover:bg-white/10' 
+                                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'
+                            }`}
+                          >
+                            View {wishlist.items.length - 4} more items →
+                          </Button>
+                        )}
+                      </div>
+
+                      {/* Contributors */}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                           <div className="flex -space-x-2">
@@ -274,39 +409,32 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
                                 key={index}
                                 src={contributor.avatar}
                                 alt={contributor.name}
-                                className="w-8 h-8 rounded-2xl border-2 border-white/50 shadow-lg"
+                                className="w-8 h-8 rounded-full border-2 border-white/50"
                               />
                             ))}
                           </div>
-                          <span className="text-xs text-gray-400">
+                          <span className={`text-xs ${
+                            isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                          }`}>
                             {wishlist.contributors.length} {wishlist.contributors.length === 1 ? 'contributor' : 'contributors'}
                           </span>
                         </div>
                         
-                        <div className="flex items-center gap-2">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              // Handle share
-                            }}
-                            className="hover:bg-white/20 rounded-xl text-gray-400 hover:text-white"
-                          >
-                            <Share2 className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onViewWishlist(wishlist);
-                            }}
-                            className="hover:bg-white/20 rounded-xl text-gray-400 hover:text-white"
-                          >
-                            <Eye className="h-4 w-4" />
-                          </Button>
-                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            // Handle share
+                          }}
+                          className={`${
+                            isDarkMode 
+                              ? 'text-gray-400 hover:text-white hover:bg-white/10' 
+                              : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'
+                          }`}
+                        >
+                          <Share2 className="h-4 w-4" />
+                        </Button>
                       </div>
                     </CardContent>
                   </Card>
