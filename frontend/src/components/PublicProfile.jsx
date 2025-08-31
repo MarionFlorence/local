@@ -438,79 +438,81 @@ const PublicProfile = ({ userId, onBack }) => {
           </CardContent>
         </Card>
 
-        {/* Recent Dreams */}
-        <Card className={`backdrop-blur-xl border shadow-2xl rounded-3xl ${
-          isDarkMode 
-            ? 'bg-white/10 border-white/20' 
-            : 'bg-white/60 border-blue-200/40'
-        }`}>
-          <CardHeader>
-            <CardTitle className={`text-2xl font-light ${
-              isDarkMode ? 'text-white' : 'text-slate-900'
-            }`}>
-              Recent Dreams
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {profileData.recentDreams.map((dream, index) => (
-              <div key={index} className={`p-6 rounded-2xl backdrop-blur-lg ${
-                isDarkMode ? 'bg-white/10' : 'bg-white/60'
+        {/* Recent Dreams - Conditional */}
+        {profileData.privacySettings?.showRecentDreams !== false && (
+          <Card className={`backdrop-blur-xl border shadow-2xl rounded-3xl ${
+            isDarkMode 
+              ? 'bg-white/10 border-white/20' 
+              : 'bg-white/60 border-blue-200/40'
+          }`}>
+            <CardHeader>
+              <CardTitle className={`text-2xl font-light ${
+                isDarkMode ? 'text-white' : 'text-slate-900'
               }`}>
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <h3 className={`text-lg font-medium ${
-                      isDarkMode ? 'text-white' : 'text-slate-900'
+                Recent Dreams
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {profileData.recentDreams.map((dream, index) => (
+                <div key={index} className={`p-6 rounded-2xl backdrop-blur-lg ${
+                  isDarkMode ? 'bg-white/10' : 'bg-white/60'
+                }`}>
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 className={`text-lg font-medium ${
+                        isDarkMode ? 'text-white' : 'text-slate-900'
+                      }`}>
+                        {dream.title}
+                      </h3>
+                      <p className={`text-sm ${
+                        isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                      }`}>
+                        {dream.description}
+                      </p>
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className={`gap-2 rounded-full ${
+                        isDarkMode 
+                          ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black border-0'
+                          : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black border-0'
+                      }`}
+                    >
+                      <Gift className="h-4 w-4" />
+                      Contribute
+                    </Button>
+                  </div>
+                  
+                  {/* Progress Bar */}
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span className={isDarkMode ? 'text-gray-400' : 'text-slate-600'}>
+                        ${dream.raised.toLocaleString()} raised
+                      </span>
+                      <span className={isDarkMode ? 'text-gray-400' : 'text-slate-600'}>
+                        ${dream.target.toLocaleString()} goal
+                      </span>
+                    </div>
+                    <div className={`h-3 rounded-full backdrop-blur-lg ${
+                      isDarkMode ? 'bg-white/20' : 'bg-white/40'
                     }`}>
-                      {dream.title}
-                    </h3>
-                    <p className={`text-sm ${
-                      isDarkMode ? 'text-gray-400' : 'text-slate-600'
-                    }`}>
-                      {dream.description}
-                    </p>
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className={`gap-2 rounded-full ${
-                      isDarkMode 
-                        ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black border-0'
-                        : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black border-0'
-                    }`}
-                  >
-                    <Gift className="h-4 w-4" />
-                    Contribute
-                  </Button>
-                </div>
-                
-                {/* Progress Bar */}
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span className={isDarkMode ? 'text-gray-400' : 'text-slate-600'}>
-                      ${dream.raised.toLocaleString()} raised
-                    </span>
-                    <span className={isDarkMode ? 'text-gray-400' : 'text-slate-600'}>
-                      ${dream.target.toLocaleString()} goal
-                    </span>
-                  </div>
-                  <div className={`h-3 rounded-full backdrop-blur-lg ${
-                    isDarkMode ? 'bg-white/20' : 'bg-white/40'
-                  }`}>
-                    <div 
-                      className={`h-full rounded-full bg-gradient-to-r from-green-400 to-emerald-500`}
-                      style={{ width: `${dream.progress}%` }}
-                    ></div>
-                  </div>
-                  <div className="text-center">
-                    <Badge className="bg-gradient-to-r from-green-500 to-emerald-600 text-white">
-                      {dream.progress}% Complete
-                    </Badge>
+                      <div 
+                        className={`h-full rounded-full bg-gradient-to-r from-green-400 to-emerald-500`}
+                        style={{ width: `${dream.progress}%` }}
+                      ></div>
+                    </div>
+                    <div className="text-center">
+                      <Badge className="bg-gradient-to-r from-green-500 to-emerald-600 text-white">
+                        {dream.progress}% Complete
+                      </Badge>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
+              ))}
+            </CardContent>
+          </Card>
+        )}
       </div>
     </div>
   );
