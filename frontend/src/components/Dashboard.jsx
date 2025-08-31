@@ -13,7 +13,7 @@ import DonationModal from './DonationModal';
 import NotificationCenter from './NotificationCenter';
 import CategoryManager from './CategoryManager';
 
-const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
+const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
   const { language } = useLanguage();
   const { t } = useTranslation(language);
   const { isDarkMode } = useTheme();
@@ -22,6 +22,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist }) => {
   const [showDonationModal, setShowDonationModal] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showCategoryManager, setShowCategoryManager] = useState(false);
+  const [showDemoMode, setShowDemoMode] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [selectedWishlist, setSelectedWishlist] = useState(null);
   const [wishlistsData, setWishlistsData] = useState(mockWishlists);
