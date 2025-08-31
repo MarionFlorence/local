@@ -40,29 +40,68 @@ const Profile = () => {
   const { user } = useAuth();
   const { toast } = useToast();
   
-  const [profileData, setProfileData] = useState({
-    name: user?.name || 'Test User',
-    email: user?.email || 'test@example.com',
-    bio: 'Dream big, share your wishes, and help others make theirs come true! ✨',
-    location: '',
-    website: '',
-    profilePhoto: user?.avatar || 'https://api.dicebear.com/7.x/avataaars/svg?seed=test&backgroundColor=b6e3f4',
-    socialLinks: {
-      instagram: '',
-      tiktok: '',
-      facebook: '',
-      threads: '',
-      x: '',
-      youtube: ''
-    },
-    socialVisibility: {
-      instagram: true,
-      tiktok: true,
-      facebook: false,
-      threads: true,
-      x: true,
-      youtube: false
+  // Load profile data from localStorage with fallback to defaults
+  const [profileData, setProfileData] = useState(() => {
+    const savedProfile = localStorage.getItem('dreamshare-profile');
+    if (savedProfile) {
+      try {
+        const parsed = JSON.parse(savedProfile);
+        // Merge with user data and ensure all fields exist
+        return {
+          name: user?.name || parsed.name || 'Test User',
+          email: user?.email || parsed.email || 'test@example.com',
+          bio: parsed.bio || 'Dream big, share your wishes, and help others make theirs come true! ✨',
+          location: parsed.location || '',
+          website: parsed.website || '',
+          profilePhoto: parsed.profilePhoto || user?.avatar || 'https://api.dicebear.com/7.x/avataaars/svg?seed=test&backgroundColor=b6e3f4',
+          socialLinks: {
+            instagram: parsed.socialLinks?.instagram || '',
+            tiktok: parsed.socialLinks?.tiktok || '',
+            facebook: parsed.socialLinks?.facebook || '',
+            threads: parsed.socialLinks?.threads || '',
+            x: parsed.socialLinks?.x || '',
+            youtube: parsed.socialLinks?.youtube || ''
+          },
+          socialVisibility: {
+            instagram: parsed.socialVisibility?.instagram !== undefined ? parsed.socialVisibility.instagram : true,
+            tiktok: parsed.socialVisibility?.tiktok !== undefined ? parsed.socialVisibility.tiktok : true,
+            facebook: parsed.socialVisibility?.facebook !== undefined ? parsed.socialVisibility.facebook : false,
+            threads: parsed.socialVisibility?.threads !== undefined ? parsed.socialVisibility.threads : true,
+            x: parsed.socialVisibility?.x !== undefined ? parsed.socialVisibility.x : true,
+            youtube: parsed.socialVisibility?.youtube !== undefined ? parsed.socialVisibility.youtube : false
+          }
+        };
+      } catch (error) {
+        console.warn('Failed to parse saved profile data:', error);
+        // Fall back to defaults if parsing fails
+      }
     }
+    
+    // Default profile data
+    return {
+      name: user?.name || 'Test User',
+      email: user?.email || 'test@example.com',
+      bio: 'Dream big, share your wishes, and help others make theirs come true! ✨',
+      location: '',
+      website: '',
+      profilePhoto: user?.avatar || 'https://api.dicebear.com/7.x/avataaars/svg?seed=test&backgroundColor=b6e3f4',
+      socialLinks: {
+        instagram: '',
+        tiktok: '',
+        facebook: '',
+        threads: '',
+        x: '',
+        youtube: ''
+      },
+      socialVisibility: {
+        instagram: true,
+        tiktok: true,
+        facebook: false,
+        threads: true,
+        x: true,
+        youtube: false
+      }
+    };
   });
 
   const [pendingRequests] = useState([
