@@ -85,14 +85,7 @@ const AppContent = () => {
       case 'chat':
         return <Chat />;
       case 'profile':
-        return (
-          <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-8">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-3xl font-bold text-gray-900 mb-4">Profile Settings</h1>
-              <p className="text-gray-600">Profile management coming soon...</p>
-            </div>
-          </div>
-        );
+        return <Profile />;
       default:
         return (
           <Dashboard 
