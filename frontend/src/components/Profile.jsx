@@ -106,6 +106,12 @@ const Profile = () => {
         threads: true,
         x: true,
         youtube: false
+      },
+      privacySettings: {
+        showFollowerCount: true,
+        showFollowingCount: true,
+        showCompletedDreams: true,
+        showRecentDreams: true
       }
     };
   });
