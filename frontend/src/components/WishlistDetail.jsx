@@ -111,7 +111,7 @@ const WishlistDetail = ({ wishlist, onBack, onEdit }) => {
   };
 
   const shareWishlist = () => {
-    const shareUrl = `${window.location.origin}/wishlist/${wishlist.id}`;
+    const shareUrl = `${window.location.origin}/wishlist/${wishlistData.id}`;
     navigator.clipboard.writeText(shareUrl);
     toast({
       title: t('success'),
