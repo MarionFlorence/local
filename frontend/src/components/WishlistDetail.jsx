@@ -33,10 +33,14 @@ const WishlistDetail = ({ wishlist, onBack, onEdit }) => {
   const { language } = useLanguage();
   const { t } = useTranslation(language);
   const { toast } = useToast();
+  const { isDarkMode } = useTheme();
   
   const [showAddItem, setShowAddItem] = useState(false);
   const [showContribute, setShowContribute] = useState(null);
   const [isProcessingPayment, setIsProcessingPayment] = useState(null);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [wishlistData, setWishlistData] = useState(wishlist);
   const [newItem, setNewItem] = useState({
     name: '',
     description: '',
