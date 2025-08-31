@@ -50,46 +50,26 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
     magician: {
       name: 'Magician',
       icon: Sparkles,
-      price: 4.99,
-      yearlyPrice: 49.99,
+      price: 9.99,
+      yearlyPrice: 99.99,
       color: 'from-purple-500 to-pink-600',
       description: 'Make others\' dreams come true',
-      popular: false,
+      popular: true,
       features: [
         'Everything in Dreamer',
+        'Create unlimited dream lists',
         'Unlimited contributions',
         'Personal messages with donations',
         'Social profile integration',
         'Cosmic sound effects',
         'Priority contribution processing',
-        'Exclusive magician badge'
-      ],
-      restrictions: [
-        'Cannot create multiple dreams',
-        'Limited dream customization'
-      ]
-    },
-    pro: {
-      name: 'Dream Creator Pro',
-      icon: Crown,
-      price: 14.99,
-      yearlyPrice: 149.99,
-      color: 'from-yellow-400 to-yellow-600',
-      description: 'Create unlimited dreams',
-      popular: true,
-      features: [
-        'Everything in Magician',
-        'Unlimited dream lists',
+        'Exclusive magician badge',
         'Advanced customization',
         'Priority support',
         'Analytics dashboard',
         'Dream categories management',
-        'Bulk dream imports',
         'Custom dream URLs',
-        'Advanced privacy controls',
-        'Dream collaboration features',
-        'Export dream data',
-        'Premium templates'
+        'Advanced privacy controls'
       ],
       restrictions: []
     }
