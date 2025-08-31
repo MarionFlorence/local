@@ -319,18 +319,18 @@ const PaymentModal = ({
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-      <Card className={`w-full max-w-md ${
+      <Card className={`w-full max-w-md backdrop-blur-xl border shadow-2xl ${
         isDarkMode 
-          ? 'bg-slate-900/80 border-white/10' 
-          : 'bg-white/80 border-slate-200/30'
-      } backdrop-blur-xl shadow-2xl`}>
+          ? 'bg-slate-900/80 border-white/20' 
+          : 'bg-white/80 border-blue-200/40'
+      }`}>
         <CardHeader className="relative">
           <Button
             variant="ghost"
             size="sm"
             onClick={onClose}
-            className={`absolute right-2 top-2 ${
-              isDarkMode ? 'text-gray-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+            className={`absolute right-2 top-2 rounded-full ${
+              isDarkMode ? 'text-gray-400 hover:text-white hover:bg-white/20' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
             }`}
           >
             <X className="h-4 w-4" />
