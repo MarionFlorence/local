@@ -13,7 +13,18 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('wishlist-user');
-    return saved ? JSON.parse(saved) : null;
+    if (saved) {
+      return JSON.parse(saved);
+    }
+    // Auto-login for testing purposes
+    const testUser = {
+      id: '1',
+      email: 'test@example.com',
+      name: 'Test User',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=test&backgroundColor=b6e3f4,c0aede,d1d4f9',
+      createdAt: new Date().toISOString()
+    };
+    return testUser;
   });
   
   const [isLoading, setIsLoading] = useState(false);
