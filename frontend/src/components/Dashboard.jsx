@@ -795,6 +795,126 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
         onClose={() => setShowCategoryManager(false)}
         onCategoriesUpdate={setCategories}
       />
+
+      {/* Demo Mode Modal */}
+      {showDemoMode && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-[9999]">
+          <Card className={`w-full max-w-2xl backdrop-blur-xl border shadow-2xl rounded-3xl ${
+            isDarkMode 
+              ? 'bg-slate-900/90 border-white/20' 
+              : 'bg-white/90 border-blue-200/40'
+          }`}>
+            <CardHeader className="text-center relative">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowDemoMode(false)}
+                className={`absolute right-4 top-4 rounded-full w-10 h-10 p-0 ${
+                  isDarkMode ? 'text-gray-400 hover:text-white hover:bg-white/20' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                }`}
+              >
+                <Plus className="h-5 w-5 rotate-45" />
+              </Button>
+
+              <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-yellow-400 to-yellow-500 flex items-center justify-center mb-4">
+                <Sparkles className="h-8 w-8 text-black" />
+              </div>
+              
+              <CardTitle className={`text-2xl font-light mb-2 ${
+                isDarkMode ? 'text-white' : 'text-slate-900'
+              }`}>
+                Welcome to Demo Mode! 🎉
+              </CardTitle>
+              <p className={`text-lg font-light ${
+                isDarkMode ? 'text-gray-400' : 'text-slate-600'
+              }`}>
+                Here's how to explore DreamShare like a pro
+              </p>
+            </CardHeader>
+
+            <CardContent className="space-y-6 p-6">
+              <div className="grid gap-4">
+                <div className={`p-4 rounded-xl ${
+                  isDarkMode ? 'bg-white/10' : 'bg-white/60'
+                }`}>
+                  <h3 className={`font-medium mb-2 flex items-center gap-2 ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    <Users className="h-5 w-5 text-blue-500" />
+                    Explore Profiles
+                  </h3>
+                  <p className={`text-sm ${
+                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                  }`}>
+                    Click "View Demo Profile" to see how public profiles work and what others can see about you.
+                  </p>
+                </div>
+
+                <div className={`p-4 rounded-xl ${
+                  isDarkMode ? 'bg-white/10' : 'bg-white/60'
+                }`}>
+                  <h3 className={`font-medium mb-2 flex items-center gap-2 ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    <Heart className="h-5 w-5 text-red-500" />
+                    Test Contributions
+                  </h3>
+                  <p className={`text-sm ${
+                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                  }`}>
+                    Try "Make Wish Come True" or "Join & Donate" buttons to see the payment flow (no real money involved!).
+                  </p>
+                </div>
+
+                <div className={`p-4 rounded-xl ${
+                  isDarkMode ? 'bg-white/10' : 'bg-white/60'
+                }`}>
+                  <h3 className={`font-medium mb-2 flex items-center gap-2 ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    <Settings className="h-5 w-5 text-gray-500" />
+                    Customize Your Experience
+                  </h3>
+                  <p className={`text-sm ${
+                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                  }`}>
+                    Update your profile with real social links and photos - they'll be saved automatically!
+                  </p>
+                </div>
+
+                <div className={`p-4 rounded-xl ${
+                  isDarkMode ? 'bg-white/10' : 'bg-white/60'
+                }`}>
+                  <h3 className={`font-medium mb-2 flex items-center gap-2 ${
+                    isDarkMode ? 'text-white' : 'text-slate-900'
+                  }`}>
+                    <Sparkles className="h-5 w-5 text-yellow-500" />
+                    Upgrade for More
+                  </h3>
+                  <p className={`text-sm ${
+                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                  }`}>
+                    Try the subscription modal to see Magician plan benefits (test mode - no payment required).
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <Button
+                  onClick={() => setShowDemoMode(false)}
+                  className={`px-8 py-3 rounded-full font-light border-0 shadow-xl transition-all duration-500 transform hover:scale-105 ${
+                    isDarkMode 
+                      ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
+                      : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
+                  }`}
+                >
+                  Got It! Let's Start Dreaming ✨
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
     </div>
   );
 };
