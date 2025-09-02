@@ -23,6 +23,8 @@ import { useToast } from '../hooks/use-toast';
 
 const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade }) => {
   const { theme, isOrangeMode, isBlueMode } = useTheme();
+  const { language } = useLanguage();
+  const { t } = useTranslation(language);
   const { toast } = useToast();
   const [selectedPlan, setSelectedPlan] = useState(currentPlan);
   const [billingCycle, setBillingCycle] = useState('monthly'); // monthly, yearly
