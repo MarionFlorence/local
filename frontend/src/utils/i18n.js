@@ -163,7 +163,10 @@ const translations = {
     
     // Theme
     orange: 'Orange',
-    blue: 'Blue'
+    blue: 'Blue',
+    
+    // Upgrade
+    upgrade: 'Upgrade'
   },
   
   ua: {
