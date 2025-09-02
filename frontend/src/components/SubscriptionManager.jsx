@@ -144,9 +144,9 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
                 <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
                   <Sparkles className="h-5 w-5 text-white" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900">Magician</h3>
-                <p className="text-xs text-gray-600 mb-2">For serious dreamers</p>
-                <div className="text-2xl font-bold text-gray-900">$9.99<span className="text-sm text-gray-600">/month</span></div>
+                <h3 className="text-lg font-bold text-gray-900">{t('magician')}</h3>
+                <p className="text-xs text-gray-600 mb-2">{t('forSeriousDreamers')}</p>
+                <div className="text-2xl font-bold text-gray-900">$9.99<span className="text-sm text-gray-600">{t('perMonth')}</span></div>
               </div>
               
               <ul className="space-y-1 mb-3">
