@@ -333,7 +333,10 @@ const translations = {
     
     // Theme
     orange: 'Помаранчевий',
-    blue: 'Синій'
+    blue: 'Синій',
+    
+    // Upgrade
+    upgrade: 'Оновити'
   }
 };
 
