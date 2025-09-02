@@ -109,11 +109,7 @@ const Navigation = ({ activeView, onViewChange }) => {
             {subscription.plan === 'free' && (
               <Button
                 onClick={() => setShowSubscriptionManager(true)}
-                className={`gap-2 px-4 py-2 rounded-full font-light border-0 shadow-lg transition-all duration-500 transform hover:scale-105 ${
-                  isDarkMode 
-                    ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
-                    : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
-                }`}
+                className="gap-2 px-4 py-2 rounded-full font-light border-0 shadow-lg transition-all duration-500 transform hover:scale-105 bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black"
               >
                 <Crown className="h-4 w-4" />
                 <span className="hidden sm:inline">Upgrade</span>
