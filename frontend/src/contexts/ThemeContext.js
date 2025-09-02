@@ -11,28 +11,46 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const saved = localStorage.getItem('wishlist-theme');
-    return saved ? JSON.parse(saved) : false; // Default to light mode
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('dreamshare-theme');
+    return saved ? JSON.parse(saved) : 'orange'; // Default to orange theme
   });
 
+  // Legacy support for isDarkMode (for existing components)
+  const isDarkMode = theme === 'blue';
+  const isOrangeMode = theme === 'orange';
+  const isBlueMode = theme === 'blue';
+
   useEffect(() => {
-    localStorage.setItem('wishlist-theme', JSON.stringify(isDarkMode));
+    localStorage.setItem('dreamshare-theme', JSON.stringify(theme));
     
-    // Add theme class to document
-    if (isDarkMode) {
+    // Add theme classes to document
+    document.documentElement.classList.remove('dark', 'orange', 'blue');
+    document.documentElement.classList.add(theme);
+    
+    // Legacy dark class for compatibility
+    if (theme === 'blue') {
       document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
     }
-  }, [isDarkMode]);
+  }, [theme]);
 
   const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode);
+    setTheme(theme === 'orange' ? 'blue' : 'orange');
   };
 
+  const setOrangeTheme = () => setTheme('orange');
+  const setBlueTheme = () => setTheme('blue');
+
   return (
-    <ThemeContext.Provider value={{ isDarkMode, toggleTheme }}>
+    <ThemeContext.Provider value={{ 
+      theme,
+      isDarkMode, // Legacy support
+      isOrangeMode,
+      isBlueMode,
+      toggleTheme,
+      setOrangeTheme,
+      setBlueTheme
+    }}>
       {children}
     </ThemeContext.Provider>
   );
