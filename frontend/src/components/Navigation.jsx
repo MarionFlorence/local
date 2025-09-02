@@ -93,11 +93,7 @@ const Navigation = ({ activeView, onViewChange }) => {
             <Button
               variant="ghost"
               size="sm"
-              className={`relative rounded-full ${
-                isDarkMode 
-                  ? 'text-gray-400 hover:text-white hover:bg-white/20' 
-                  : 'text-slate-500 hover:text-slate-900 hover:bg-white/50'
-              }`}
+              className="relative rounded-full text-slate-500 hover:text-slate-900 hover:bg-white/50"
             >
               <Bell className="h-4 w-4" />
               <Badge className="absolute -top-1 -right-1 w-5 h-5 p-0 text-xs bg-red-500 text-white flex items-center justify-center">
