@@ -77,12 +77,8 @@ const Navigation = ({ activeView, onViewChange }) => {
                 onClick={() => onViewChange(item.id)}
                 className={`relative gap-2 rounded-full font-light transition-all duration-500 transform hover:scale-105 ${
                   activeView === item.id
-                    ? isDarkMode
-                      ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black shadow-lg'
-                      : 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black shadow-lg'
-                    : isDarkMode
-                      ? 'text-gray-300 hover:text-white hover:bg-white/20'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                    ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black shadow-lg'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                 }`}
               >
                 <item.icon className="h-4 w-4" />
