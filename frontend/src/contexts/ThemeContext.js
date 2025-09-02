@@ -24,13 +24,17 @@ export const ThemeProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem('dreamshare-theme', JSON.stringify(theme));
     
-    // Add theme classes to document
+    // Add theme classes to document and body
     document.documentElement.classList.remove('dark', 'orange', 'blue');
+    document.body.classList.remove('dark', 'orange', 'blue');
+    
     document.documentElement.classList.add(theme);
+    document.body.classList.add(theme);
     
     // Legacy dark class for compatibility
     if (theme === 'blue') {
       document.documentElement.classList.add('dark');
+      document.body.classList.add('dark');
     }
   }, [theme]);
 
