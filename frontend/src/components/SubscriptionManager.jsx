@@ -136,7 +136,7 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
                     ? 'bg-orange-500' 
                     : 'bg-blue-500'
                 }`}>
-                  Most Popular
+                  {t('mostPopular')}
                 </span>
               </div>
               
