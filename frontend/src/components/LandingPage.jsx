@@ -276,35 +276,25 @@ const LandingPage = ({ onGetStarted }) => {
 
       {/* CTA Section */}
       <section className="container mx-auto px-4 py-20 text-center relative z-10">
-        <Card className={`max-w-2xl mx-auto backdrop-blur-lg border ${
-          isDarkMode 
-            ? 'bg-white/5 border-white/20' 
-            : 'bg-white/30 border-blue-200/40'
-        }`}>
-          <CardContent className="p-12">
-            <h2 className={`text-3xl font-light mb-4 ${
-              isDarkMode ? 'text-white' : 'text-slate-900'
-            }`}>
-              Ready to Make Dreams Come True?
-            </h2>
-            <p className={`text-lg font-light mb-8 ${
-              isDarkMode ? 'text-gray-400' : 'text-slate-600'
-            }`}>
-              Join thousands of dreamers and supporters in our community
-            </p>
-            <Button 
-              onClick={onGetStarted}
-              className={`px-8 py-3 text-sm rounded-full font-light transition-all duration-500 border-0 shadow-xl hover:shadow-2xl transform hover:scale-105 ${
-                isDarkMode 
-                  ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
-                  : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
-              }`}
-            >
-              Get Started - It's Free!
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </CardContent>
-        </Card>
+        <div className="max-w-2xl mx-auto">
+          <h2 className="text-4xl font-light mb-6 text-slate-900">
+            Ready to Start Your Dream Journey?
+          </h2>
+          <p className="text-lg mb-8 text-slate-600">
+            Join thousands of dreamers who are making their wishes come true
+          </p>
+          <Button 
+            onClick={onGetStarted}
+            className={`px-8 py-4 text-lg rounded-full font-medium transition-all duration-500 border-0 shadow-xl hover:shadow-2xl transform hover:scale-105 ${
+              isOrangeMode 
+                ? 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white' 
+                : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white'
+            }`}
+          >
+            {t('getStarted')} Now
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
+        </div>
       </section>
     </div>
   );
