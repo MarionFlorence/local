@@ -27,307 +27,155 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
 
   if (!isOpen) return null;
 
-  const plans = {
-    free: {
-      name: 'Dreamer',
-      icon: Heart,
-      price: 0,
-      yearlyPrice: 0,
-      color: 'from-gray-500 to-gray-600',
-      description: 'Start your dream journey',
-      features: [
-        'View others\' dreams',
-        'Basic contributions',
-        '1 dream list only',
-        'Community support'
-      ],
-      restrictions: [
-        'Cannot create multiple dreams',
-        'No priority support',
-        'Limited customization'
-      ]
-    },
-    magician: {
-      name: 'Magician',
-      icon: Sparkles,
-      price: 9.99,
-      yearlyPrice: 99.99,
-      color: 'from-purple-500 to-pink-600',
-      description: 'Make others\' dreams come true',
-      popular: true,
-      features: [
-        'Everything in Dreamer',
-        'Create unlimited dream lists',
-        'Unlimited contributions',
-        'Personal messages with donations',
-        'Social profile integration',
-        'Cosmic sound effects',
-        'Priority contribution processing',
-        'Exclusive magician badge',
-        'Advanced customization',
-        'Priority support',
-        'Analytics dashboard',
-        'Dream categories management',
-        'Custom dream URLs',
-        'Advanced privacy controls'
-      ],
-      restrictions: []
-    }
-  };
-
   const handleSelectPlan = (planId) => {
     setSelectedPlan(planId);
   };
 
-  const handleUpgrade = async () => {
-    if (selectedPlan === currentPlan) {
-      toast({
-        title: "Already Subscribed",
-        description: `You're already on the ${plans[currentPlan].name} plan.`,
-      });
-      return;
-    }
-
-    // Simulate payment processing
-    toast({
-      title: "🌟 Upgrading Your Plan...",
-      description: `Switching to ${plans[selectedPlan].name} plan`,
-    });
-
-    // In real implementation, integrate with payment processor
-    setTimeout(() => {
+  const handleUpgrade = () => {
+    if (onUpgrade) {
       onUpgrade(selectedPlan);
-      toast({
-        title: "✨ Upgrade Successful!",
-        description: `Welcome to ${plans[selectedPlan].name}! Your new features are now active.`,
-        duration: 5000,
-      });
-      onClose();
-    }, 2000);
-  };
-
-  const renderPlanCard = (planId, plan) => {
-    const IconComponent = plan.icon;
-    const isCurrentPlan = planId === currentPlan;
-    const isSelected = planId === selectedPlan;
-    const price = billingCycle === 'yearly' ? plan.yearlyPrice : plan.price;
-    const monthlyPrice = billingCycle === 'yearly' ? (plan.yearlyPrice / 12) : plan.price;
-
-    return (
-      <Card 
-        key={planId}
-        className={`relative cursor-pointer transition-all duration-500 hover:scale-105 backdrop-blur-lg border-2 ${
-          isSelected 
-            ? 'bg-white/80 border-yellow-400 shadow-2xl shadow-yellow-400/20'
-            : 'bg-white/60 border-slate-200/40 hover:bg-white/70'
-        }`}
-        onClick={() => handleSelectPlan(planId)}
-      >
-        {plan.popular && (
-          <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-            <Badge className={`px-4 py-1 font-medium ${
-              isOrangeMode 
-                ? 'bg-gradient-to-r from-orange-400 to-orange-500 text-white'
-                : 'bg-gradient-to-r from-blue-400 to-blue-500 text-white'
-            }`}>
-              <Star className="h-3 w-3 mr-1" />
-              Most Popular
-            </Badge>
-          </div>
-        )}
-
-        {isCurrentPlan && (
-          <div className="absolute -top-3 right-4">
-            <Badge className="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-3 py-1 font-medium">
-              <Check className="h-3 w-3 mr-1" />
-              Current
-            </Badge>
-          </div>
-        )}
-
-        <CardHeader className="text-center pb-4">
-          <div className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4 bg-gradient-to-br ${plan.color}`}>
-            <IconComponent className="h-8 w-8 text-white" />
-          </div>
-          
-          <CardTitle className="text-2xl font-light text-slate-900">
-            {plan.name}
-          </CardTitle>
-          
-          <p className="text-sm text-slate-600">
-            {plan.description}
-          </p>
-
-          <div className="mt-4">
-            {price === 0 ? (
-              <div className="text-3xl font-light text-slate-900">
-                Free
-              </div>
-            ) : (
-              <div>
-                <div className="text-3xl font-light text-slate-900">
-                  ${monthlyPrice.toFixed(2)}
-                  <span className="text-sm text-slate-600">
-                    /month
-                  </span>
-                </div>
-                {billingCycle === 'yearly' && (
-                  <div className="text-sm text-green-600">
-                    Save ${((plan.price * 12) - plan.yearlyPrice).toFixed(2)}/year
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </CardHeader>
-
-        <CardContent className="space-y-4">
-          {/* Features */}
-          <div className="space-y-2">
-            {plan.features.map((feature, index) => (
-              <div key={index} className="flex items-start gap-2">
-                <Check className="h-4 w-4 mt-0.5 flex-shrink-0 text-green-600" />
-                <span className="text-sm text-slate-700">
-                  {feature}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Restrictions */}
-          {plan.restrictions && plan.restrictions.length > 0 && (
-            <div className="space-y-2 pt-2 border-t border-white/20">
-              {plan.restrictions.map((restriction, index) => (
-                <div key={index} className="flex items-start gap-2">
-                  <X className="h-4 w-4 mt-0.5 flex-shrink-0 text-red-500" />
-                  <span className="text-sm text-slate-500">
-                    {restriction}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Select Button */}
-          <Button
-            onClick={(e) => e.stopPropagation()}
-            disabled={isCurrentPlan}
-            className={`w-full mt-6 rounded-full font-light transition-all duration-500 transform hover:scale-105 ${
-              isSelected
-                ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black border-0 shadow-xl'
-                : isCurrentPlan
-                  ? 'bg-green-100 text-green-700 border border-green-200 cursor-not-allowed'
-                  : 'bg-white/60 border-blue-200/50 text-slate-600 hover:bg-white/80 hover:text-slate-900'
-            }`}
-          >
-            {isCurrentPlan ? 'Current Plan' : isSelected ? 'Selected' : 'Select Plan'}
-          </Button>
-        </CardContent>
-      </Card>
-    );
+    }
+    onClose();
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] overflow-y-auto">
-      <div className="min-h-screen py-8 px-4 flex items-center justify-center">
-        <div className="w-full max-w-5xl">
-          <Card className="backdrop-blur-xl border shadow-2xl rounded-3xl bg-white/95 border-white/40">
-            <CardHeader className="text-center relative p-8">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={onClose}
-                className="absolute right-6 top-6 rounded-full w-10 h-10 p-0 text-slate-600 hover:text-slate-900 hover:bg-white/50"
+    <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-[9999] p-4">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+        {/* Header */}
+        <div className="relative p-8 text-center border-b border-gray-200">
+          <button
+            onClick={onClose}
+            className="absolute right-6 top-6 p-2 rounded-full hover:bg-gray-100 transition-colors"
+          >
+            <X className="h-6 w-6 text-gray-600" />
+          </button>
+          
+          <div className={`w-20 h-20 mx-auto mb-6 rounded-full flex items-center justify-center ${
+            isOrangeMode 
+              ? 'bg-gradient-to-br from-orange-500 to-orange-600' 
+              : 'bg-gradient-to-br from-blue-500 to-blue-600'
+          }`}>
+            <Crown className="h-10 w-10 text-white" />
+          </div>
+          
+          <h2 className="text-3xl font-bold text-gray-900 mb-2">
+            Choose Your Dream Plan
+          </h2>
+          <p className="text-lg text-gray-600">
+            Unlock your potential with the perfect subscription
+          </p>
+        </div>
+
+        {/* Plans */}
+        <div className="p-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            
+            {/* Free Plan */}
+            <div className="border-2 border-gray-200 rounded-2xl p-6 bg-white hover:border-blue-300 transition-colors">
+              <div className="text-center mb-6">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-100 flex items-center justify-center">
+                  <Heart className="h-8 w-8 text-gray-600" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Dreamer</h3>
+                <p className="text-gray-600 mb-4">Perfect for getting started</p>
+                <div className="text-4xl font-bold text-gray-900">Free</div>
+              </div>
+              
+              <ul className="space-y-3 mb-6">
+                <li className="flex items-center gap-3">
+                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <span className="text-gray-700">1 dream list</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <span className="text-gray-700">Basic sharing</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <span className="text-gray-700">Community support</span>
+                </li>
+              </ul>
+              
+              <button 
+                onClick={() => setSelectedPlan('free')}
+                className={`w-full py-3 px-6 rounded-full font-medium transition-all ${
+                  selectedPlan === 'free'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
               >
-                <X className="h-5 w-5" />
-              </Button>
-
-              <div className="space-y-6">
-                <div className={`w-20 h-20 mx-auto rounded-full flex items-center justify-center bg-gradient-to-br shadow-lg ${
-                  isOrangeMode 
-                    ? 'from-orange-500 to-orange-600' 
-                    : 'from-blue-500 to-blue-600'
-                }`}>
-                  <Crown className="h-10 w-10 text-white" />
-                </div>
-                
-                <div>
-                  <h2 className="text-4xl font-light mb-3 text-slate-900">
-                    Choose Your Dream Plan
-                  </h2>
-                  <p className="text-xl font-light text-slate-600">
-                    Unlock your potential with the perfect subscription
-                  </p>
-                </div>
-
-                {/* Billing Toggle */}
-                <div className="flex items-center justify-center gap-4 p-3 rounded-full backdrop-blur-lg bg-white/70 shadow-lg">
-                  <Button
-                    variant={billingCycle === 'monthly' ? 'default' : 'ghost'}
-                    size="lg"
-                    onClick={() => setBillingCycle('monthly')}
-                    className={`rounded-full px-8 py-3 font-medium ${
-                      billingCycle === 'monthly'
-                        ? isOrangeMode
-                          ? 'bg-gradient-to-r from-orange-400 to-orange-500 text-white shadow-lg'
-                          : 'bg-gradient-to-r from-blue-400 to-blue-500 text-white shadow-lg'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
-                    }`}
-                  >
-                    Monthly
-                  </Button>
-                  <Button
-                    variant={billingCycle === 'yearly' ? 'default' : 'ghost'}
-                    size="lg"
-                    onClick={() => setBillingCycle('yearly')}
-                    className={`rounded-full px-8 py-3 font-medium relative ${
-                      billingCycle === 'yearly'
-                        ? isOrangeMode
-                          ? 'bg-gradient-to-r from-orange-400 to-orange-500 text-white shadow-lg'
-                          : 'bg-gradient-to-r from-blue-400 to-blue-500 text-white shadow-lg'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
-                    }`}
-                  >
-                    Yearly
-                    <Badge className="absolute -top-2 -right-2 bg-green-500 text-white text-xs px-2">
-                      Save 20%
-                    </Badge>
-                  </Button>
-                </div>
-              </div>
-            </CardHeader>
-
-            <div className="px-8 pb-8">
-              {/* Plans Grid */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-                {Object.entries(plans).map(([planId, plan]) => renderPlanCard(planId, plan))}
-              </div>
-
-              {/* Action Buttons */}
-              {selectedPlan !== currentPlan && (
-                <div className="flex justify-center gap-6">
-                  <Button
-                    variant="outline"
-                    onClick={onClose}
-                    className="px-8 py-4 rounded-full font-medium text-lg backdrop-blur-lg bg-white/70 border-slate-300 text-slate-600 hover:bg-white/90"
-                  >
-                    Cancel
-                  </Button>
-                  <Button
-                    onClick={handleUpgrade}
-                    className={`gap-3 px-8 py-4 rounded-full font-medium text-lg border-0 shadow-xl transition-all duration-500 transform hover:scale-105 ${
-                      isOrangeMode 
-                        ? 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white' 
-                        : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white'
-                    }`}
-                  >
-                    <CreditCard className="h-5 w-5" />
-                    {selectedPlan === 'free' ? 'Downgrade' : 'Upgrade'} to {plans[selectedPlan].name}
-                  </Button>
-                </div>
-              )}
+                {selectedPlan === 'free' ? 'Selected' : 'Select Plan'}
+              </button>
             </div>
-          </Card>
+
+            {/* Paid Plan */}
+            <div className="border-2 border-blue-200 rounded-2xl p-6 bg-blue-50 hover:border-blue-400 transition-colors relative">
+              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                <span className="bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-medium">
+                  Most Popular
+                </span>
+              </div>
+              
+              <div className="text-center mb-6">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                  <Sparkles className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Magician</h3>
+                <p className="text-gray-600 mb-4">For serious dreamers</p>
+                <div className="text-4xl font-bold text-gray-900">$9.99<span className="text-lg text-gray-600">/month</span></div>
+              </div>
+              
+              <ul className="space-y-3 mb-6">
+                <li className="flex items-center gap-3">
+                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <span className="text-gray-700">Unlimited dream lists</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <span className="text-gray-700">Advanced analytics</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <span className="text-gray-700">Priority support</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check className="h-5 w-5 text-green-600 flex-shrink-0" />
+                  <span className="text-gray-700">Custom categories</span>
+                </li>
+              </ul>
+              
+              <button 
+                onClick={() => setSelectedPlan('magician')}
+                className={`w-full py-3 px-6 rounded-full font-medium transition-all ${
+                  selectedPlan === 'magician'
+                    ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white'
+                    : 'bg-blue-600 text-white hover:bg-blue-700'
+                }`}
+              >
+                {selectedPlan === 'magician' ? 'Selected' : 'Select Plan'}
+              </button>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex justify-center gap-4">
+            <button
+              onClick={onClose}
+              className="px-8 py-3 rounded-full font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={handleUpgrade}
+              className={`px-8 py-3 rounded-full font-medium text-white transition-all transform hover:scale-105 ${
+                isOrangeMode 
+                  ? 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700' 
+                  : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700'
+              }`}
+            >
+              Upgrade to {selectedPlan === 'free' ? 'Dreamer' : 'Magician'}
+            </button>
+          </div>
         </div>
       </div>
     </div>
