@@ -38,12 +38,93 @@ const translations = {
     feature4Desc: 'Track your wishlist performance and contributor insights',
     
     // Dashboard
-    myWishlists: 'My Wishlists',
-    createWishlist: 'Create New Wishlist',
-    noWishlists: 'You haven\'t created any wishlists yet',
+    myWishlists: 'My Dreams',
+    createWishlist: 'Create Dream',
+    noWishlists: 'You haven\'t created any dreams yet',
+    myDreams: 'My Dreams',
+    totalValue: 'Total Value',
+    contributed: 'Contributed',
+    contributors: 'Contributors',
+    activeLists: 'Active Lists',
+    
+    // Demo Mode
+    demoMode: 'Demo Mode',
+    demoModeDesc: 'New to DreamShare? Try our demo features to see how everything works!',
+    viewDemoProfile: 'View Demo Profile',
+    demoFeatures: 'Demo Features',
+    welcomeToDemo: 'Welcome to Demo Mode! 🎉',
+    demoWelcomeDesc: 'Here\'s how to explore DreamShare like a pro',
+    exploreProfiles: 'Explore Profiles',
+    exploreProfilesDesc: 'Click "View Demo Profile" to see how public profiles work and what others can see about you.',
+    testContributions: 'Test Contributions',
+    testContributionsDesc: 'Try "Make Wish Come True" or "Join & Donate" buttons to see the payment flow (no real money involved!).',
+    customizeExperience: 'Customize Your Experience',
+    customizeExperienceDesc: 'Update your profile with real social links and photos - they\'ll be saved automatically!',
+    upgradeForMore: 'Upgrade for More',
+    upgradeForMoreDesc: 'Try the subscription modal to see Magician plan benefits (test mode - no payment required).',
+    gotItLetsStart: 'Got It! Let\'s Start Dreaming ✨',
+    
+    // User Discovery
+    discoverDreamers: 'Discover Dreamers',
+    dreams: 'dreams',
+    completed: 'completed',
+    
+    // Subscription
+    chooseYourDreamPlan: 'Choose Your Dream Plan',
+    unlockYourPotential: 'Unlock your potential with the perfect subscription',
+    dreamer: 'Dreamer',
+    magician: 'Magician',
+    perfectForGettingStarted: 'Perfect for getting started',
+    forSeriousDreamers: 'For serious dreamers',
+    free: 'Free',
+    perMonth: '/month',
+    mostPopular: 'Most Popular',
+    dreamList: 'dream list',
+    dreamLists: 'dream lists',
+    unlimitedDreamLists: 'Unlimited dream lists',
+    basicSharing: 'Basic sharing',
+    advancedAnalytics: 'Advanced analytics',
+    communitySupport: 'Community support',
+    prioritySupport: 'Priority support',
+    customCategories: 'Custom categories',
+    selectPlan: 'Select Plan',
+    selected: 'Selected',
+    upgradeTo: 'Upgrade to',
+    
+    // Profile Settings
+    profileSettings: 'Profile Settings',
+    updateProfile: 'Update Profile',
+    changePassword: 'Change Password',
+    socialMediaLinks: 'Social Media Links',
+    socialMediaLinksDesc: 'Add your social media profiles to connect with contributors',
+    profilePhoto: 'Profile Photo',
+    uploadPhoto: 'Upload Photo',
+    bio: 'Bio',
+    location: 'Location',
+    website: 'Website',
+    
+    // Privacy Settings
+    publicProfilePrivacy: 'Public Profile Privacy',
+    publicProfilePrivacyDesc: 'Control what others can see on your public profile',
+    followerCount: 'Follower Count',
+    followerCountDesc: 'Show how many people follow you',
+    followingCount: 'Following Count',
+    followingCountDesc: 'Show how many people you follow',
+    completedDreams: 'Completed Dreams',
+    completedDreamsDesc: 'Show how many dreams you\'ve completed',
+    recentDreams: 'Recent Dreams',
+    recentDreamsDesc: 'Show your recent dream lists and progress',
+    privacyUpdated: 'Privacy Updated',
+    
+    // Public Profile
+    joinedDate: 'Joined',
+    follow: 'Follow',
+    following: 'Following',
+    dreamsCreated: 'Dreams Created',
+    followers: 'Followers',
     
     // Wishlist
-    wishlistTitle: 'Wishlist Title',
+    wishlistTitle: 'Dream Title',
     wishlistDescription: 'Description',
     addItem: 'Add Item',
     itemName: 'Item Name',
@@ -51,11 +132,8 @@ const translations = {
     itemDescription: 'Item Description',
     contribute: 'Contribute',
     share: 'Share',
-    
-    // Profile
-    profileSettings: 'Profile Settings',
-    updateProfile: 'Update Profile',
-    changePassword: 'Change Password',
+    makeWishComeTrue: 'Make Wish Come True',
+    joinAndDonate: 'Join & Donate',
     
     // Common
     save: 'Save',
@@ -65,6 +143,8 @@ const translations = {
     loading: 'Loading...',
     success: 'Success!',
     error: 'Error occurred',
+    close: 'Close',
+    back: 'Back',
     
     // Payment
     paymentMethods: 'Payment Methods',
@@ -72,6 +152,18 @@ const translations = {
     creditCard: 'Credit Card',
     bankAccount: 'Bank Account',
     cryptocurrency: 'Cryptocurrency',
+    
+    // Categories
+    categories: 'Categories',
+    dreams: 'Dreams',
+    manageCategories: 'Manage Categories',
+    
+    // Notifications
+    notifications: 'Notifications',
+    
+    // Theme
+    orange: 'Orange',
+    blue: 'Blue'
   },
   
   ua: {
@@ -113,12 +205,93 @@ const translations = {
     feature4Desc: 'Відстежуйте ефективність ваших списків та інсайти донатчиків',
     
     // Dashboard
-    myWishlists: 'Мої Списки Бажань',
-    createWishlist: 'Створити Новий Список',
-    noWishlists: 'Ви ще не створили жодного списку бажань',
+    myWishlists: 'Мої Мрії',
+    createWishlist: 'Створити Мрію',
+    noWishlists: 'Ви ще не створили жодної мрії',
+    myDreams: 'Мої Мрії',
+    totalValue: 'Загальна Вартість',
+    contributed: 'Внесено',
+    contributors: 'Спонсори',
+    activeLists: 'Активні Списки',
+    
+    // Demo Mode
+    demoMode: 'Демо Режим',
+    demoModeDesc: 'Новачок у DreamShare? Спробуйте наші демо функції, щоб побачити, як все працює!',
+    viewDemoProfile: 'Переглянути Демо Профіль',
+    demoFeatures: 'Демо Функції',
+    welcomeToDemo: 'Ласкаво просимо до Демо Режиму! 🎉',
+    demoWelcomeDesc: 'Ось як досліджувати DreamShare як професіонал',
+    exploreProfiles: 'Досліджуйте Профілі',
+    exploreProfilesDesc: 'Натисніть "Переглянути Демо Профіль", щоб побачити, як працюють публічні профілі та що інші можуть бачити про вас.',
+    testContributions: 'Тестуйте Внески',
+    testContributionsDesc: 'Спробуйте кнопки "Здійснити Мрію" або "Приєднатися та Донатити", щоб побачити процес платежу (справжні гроші не задіяні!).',
+    customizeExperience: 'Налаштуйте Свій Досвід',
+    customizeExperienceDesc: 'Оновіть свій профіль справжніми соціальними посиланнями та фотографіями - вони збережуться автоматично!',
+    upgradeForMore: 'Оновіться для Більшого',
+    upgradeForMoreDesc: 'Спробуйте модальне вікно підписки, щоб побачити переваги плану Магічника (тестовий режим - оплата не потрібна).',
+    gotItLetsStart: 'Зрозуміло! Почнімо Мріяти ✨',
+    
+    // User Discovery
+    discoverDreamers: 'Відкрийте Мрійників',
+    dreams: 'мрій',
+    completed: 'завершено',
+    
+    // Subscription
+    chooseYourDreamPlan: 'Оберіть Свій План Мрій',
+    unlockYourPotential: 'Розкрийте свій потенціал з ідеальною підпискою',
+    dreamer: 'Мрійник',
+    magician: 'Магічник',
+    perfectForGettingStarted: 'Ідеально для початку',
+    forSeriousDreamers: 'Для серйозних мрійників',
+    free: 'Безкоштовно',
+    perMonth: '/місяць',
+    mostPopular: 'Найпопулярніше',
+    dreamList: 'список мрій',
+    dreamLists: 'списки мрій',
+    unlimitedDreamLists: 'Необмежені списки мрій',
+    basicSharing: 'Базовий обмін',
+    advancedAnalytics: 'Розширена аналітика',
+    communitySupport: 'Підтримка спільноти',
+    prioritySupport: 'Пріоритетна підтримка',
+    customCategories: 'Власні категорії',
+    selectPlan: 'Обрати План',
+    selected: 'Обрано',
+    upgradeTo: 'Оновити до',
+    
+    // Profile Settings
+    profileSettings: 'Налаштування Профілю',
+    updateProfile: 'Оновити Профіль',
+    changePassword: 'Змінити Пароль',
+    socialMediaLinks: 'Посилання на Соцмережі',
+    socialMediaLinksDesc: 'Додайте свої профілі в соцмережах, щоб з\'єднатися із спонсорами',
+    profilePhoto: 'Фото Профілю',
+    uploadPhoto: 'Завантажити Фото',
+    bio: 'Біографія',
+    location: 'Місцезнаходження',
+    website: 'Веб-сайт',
+    
+    // Privacy Settings
+    publicProfilePrivacy: 'Приватність Публічного Профілю',
+    publicProfilePrivacyDesc: 'Контролюйте, що інші можуть бачити у вашому публічному профілі',
+    followerCount: 'Кількість Підписників',
+    followerCountDesc: 'Показувати, скільки людей на вас підписано',
+    followingCount: 'Кількість Підписок',
+    followingCountDesc: 'Показувати, на скільки людей ви підписані',
+    completedDreams: 'Завершені Мрії',
+    completedDreamsDesc: 'Показувати, скільки мрій ви завершили',
+    recentDreams: 'Останні Мрії',
+    recentDreamsDesc: 'Показувати ваші останні списки мрій та прогрес',
+    privacyUpdated: 'Приватність Оновлено',
+    
+    // Public Profile
+    joinedDate: 'Приєднався',
+    follow: 'Підписатися',
+    following: 'Підписано',
+    dreamsCreated: 'Мрій Створено',
+    followers: 'Підписники',
     
     // Wishlist
-    wishlistTitle: 'Назва Списку',
+    wishlistTitle: 'Назва Мрії',
     wishlistDescription: 'Опис',
     addItem: 'Додати Предмет',
     itemName: 'Назва Предмета',
@@ -126,11 +299,8 @@ const translations = {
     itemDescription: 'Опис Предмета',
     contribute: 'Допомогти',
     share: 'Поділитися',
-    
-    // Profile
-    profileSettings: 'Налаштування Профілю',
-    updateProfile: 'Оновити Профіль',
-    changePassword: 'Змінити Пароль',
+    makeWishComeTrue: 'Здійснити Мрію',
+    joinAndDonate: 'Приєднатися та Донатити',
     
     // Common
     save: 'Зберегти',
@@ -140,6 +310,8 @@ const translations = {
     loading: 'Завантаження...',
     success: 'Успіх!',
     error: 'Сталася помилка',
+    close: 'Закрити',
+    back: 'Назад',
     
     // Payment
     paymentMethods: 'Способи Оплати',
@@ -147,6 +319,18 @@ const translations = {
     creditCard: 'Кредитна Картка',
     bankAccount: 'Банківський Рахунок',
     cryptocurrency: 'Криптовалюта',
+    
+    // Categories
+    categories: 'Категорії',
+    dreams: 'Мрії',
+    manageCategories: 'Керувати Категоріями',
+    
+    // Notifications
+    notifications: 'Сповіщення',
+    
+    // Theme
+    orange: 'Помаранчевий',
+    blue: 'Синій'
   }
 };
 
