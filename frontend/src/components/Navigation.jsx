@@ -201,12 +201,8 @@ const Navigation = ({ activeView, onViewChange }) => {
               onClick={() => onViewChange(item.id)}
               className={`relative flex-col gap-1 h-auto py-2 px-3 rounded-xl font-light ${
                 activeView === item.id
-                  ? isDarkMode
-                    ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black'
-                    : 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black'
-                  : isDarkMode
-                    ? 'text-gray-300 hover:text-white hover:bg-white/20'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                  ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
               }`}
             >
               <item.icon className="h-4 w-4" />
