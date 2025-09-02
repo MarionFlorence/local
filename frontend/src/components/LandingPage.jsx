@@ -61,51 +61,50 @@ const LandingPage = ({ onGetStarted }) => {
   ];
 
   return (
-    <div className={`min-h-screen relative overflow-hidden transition-all duration-1000 ${
-      isDarkMode 
-        ? 'bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900' 
-        : 'bg-gradient-to-br from-white via-blue-50/20 to-white'
-    }`}>
+    <div className="min-h-screen relative overflow-hidden transition-all duration-1000">
       
-      {/* Liquid Glass Light Effects */}
+      {/* Beautiful Ethereal Rings - Orange Theme */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {isDarkMode ? (
+        {isOrangeMode ? (
           <>
-            {/* Dark mode ethereal rings */}
-            <div className="absolute top-1/4 left-1/3 w-96 h-96 rounded-full border border-blue-400/20 animate-pulse"></div>
-            <div className="absolute top-1/4 left-1/3 w-80 h-80 rounded-full border border-purple-400/30 animate-pulse delay-1000"></div>
-            <div className="absolute top-1/4 left-1/3 w-64 h-64 rounded-full border border-cyan-400/20 animate-pulse delay-2000"></div>
+            {/* Orange theme ethereal rings */}
+            <div className="absolute top-1/4 left-1/3 w-96 h-96 rounded-full border border-orange-300/30 animate-pulse"></div>
+            <div className="absolute top-1/4 left-1/3 w-80 h-80 rounded-full border border-orange-400/40 animate-pulse delay-1000"></div>
+            <div className="absolute top-1/4 left-1/3 w-64 h-64 rounded-full border border-orange-300/35 animate-pulse delay-2000"></div>
+            <div className="absolute top-1/4 left-1/3 w-48 h-48 rounded-full border border-orange-400/30 animate-pulse delay-3000"></div>
             
-            <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full border border-violet-400/25 animate-pulse delay-500"></div>
-            <div className="absolute bottom-1/4 right-1/4 w-56 h-56 rounded-full border border-pink-400/20 animate-pulse delay-1500"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full border border-orange-400/35 animate-pulse delay-500"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-56 h-56 rounded-full border border-orange-300/30 animate-pulse delay-1500"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-40 h-40 rounded-full border border-orange-400/40 animate-pulse delay-2500"></div>
             
-            <div className="absolute top-1/2 left-1/4 w-48 h-48 rounded-full bg-gradient-to-r from-blue-500/10 to-purple-500/10 blur-3xl animate-pulse delay-3000"></div>
-            <div className="absolute bottom-1/3 right-1/3 w-64 h-64 rounded-full bg-gradient-to-r from-violet-500/10 to-pink-500/10 blur-3xl animate-pulse delay-4000"></div>
+            <div className="absolute top-1/2 left-1/4 w-48 h-48 rounded-full bg-gradient-to-r from-orange-200/60 to-orange-300/60 blur-3xl animate-pulse delay-3000"></div>
+            <div className="absolute bottom-1/3 right-1/3 w-64 h-64 rounded-full bg-gradient-to-r from-orange-300/50 to-orange-400/50 blur-3xl animate-pulse delay-4000"></div>
+            <div className="absolute top-3/4 left-1/2 w-32 h-32 rounded-full bg-gradient-to-r from-orange-200/60 to-orange-300/60 blur-2xl animate-pulse delay-5000"></div>
           </>
         ) : (
           <>
-            {/* Light mode ethereal rings */}
-            <div className="absolute top-1/4 left-1/3 w-96 h-96 rounded-full border border-blue-200/40 animate-pulse"></div>
-            <div className="absolute top-1/4 left-1/3 w-80 h-80 rounded-full border border-indigo-200/50 animate-pulse delay-1000"></div>
-            <div className="absolute top-1/4 left-1/3 w-64 h-64 rounded-full border border-cyan-200/40 animate-pulse delay-2000"></div>
-            <div className="absolute top-1/4 left-1/3 w-48 h-48 rounded-full border border-blue-300/30 animate-pulse delay-3000"></div>
+            {/* Blue theme ethereal rings */}
+            <div className="absolute top-1/4 left-1/3 w-96 h-96 rounded-full border border-blue-300/30 animate-pulse"></div>
+            <div className="absolute top-1/4 left-1/3 w-80 h-80 rounded-full border border-sky-400/40 animate-pulse delay-1000"></div>
+            <div className="absolute top-1/4 left-1/3 w-64 h-64 rounded-full border border-cyan-300/35 animate-pulse delay-2000"></div>
+            <div className="absolute top-1/4 left-1/3 w-48 h-48 rounded-full border border-blue-400/30 animate-pulse delay-3000"></div>
             
-            <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full border border-violet-200/45 animate-pulse delay-500"></div>
-            <div className="absolute bottom-1/4 right-1/4 w-56 h-56 rounded-full border border-purple-200/35 animate-pulse delay-1500"></div>
-            <div className="absolute bottom-1/4 right-1/4 w-40 h-40 rounded-full border border-pink-200/40 animate-pulse delay-2500"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full border border-sky-400/35 animate-pulse delay-500"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-56 h-56 rounded-full border border-blue-300/30 animate-pulse delay-1500"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-40 h-40 rounded-full border border-cyan-400/40 animate-pulse delay-2500"></div>
             
-            <div className="absolute top-1/2 left-1/4 w-48 h-48 rounded-full bg-gradient-to-r from-blue-100/60 to-indigo-100/60 blur-3xl animate-pulse delay-3000"></div>
-            <div className="absolute bottom-1/3 right-1/3 w-64 h-64 rounded-full bg-gradient-to-r from-violet-100/50 to-purple-100/50 blur-3xl animate-pulse delay-4000"></div>
-            <div className="absolute top-3/4 left-1/2 w-32 h-32 rounded-full bg-gradient-to-r from-cyan-100/60 to-blue-100/60 blur-2xl animate-pulse delay-5000"></div>
+            <div className="absolute top-1/2 left-1/4 w-48 h-48 rounded-full bg-gradient-to-r from-blue-200/60 to-sky-300/60 blur-3xl animate-pulse delay-3000"></div>
+            <div className="absolute bottom-1/3 right-1/3 w-64 h-64 rounded-full bg-gradient-to-r from-sky-300/50 to-blue-400/50 blur-3xl animate-pulse delay-4000"></div>
+            <div className="absolute top-3/4 left-1/2 w-32 h-32 rounded-full bg-gradient-to-r from-cyan-200/60 to-blue-300/60 blur-2xl animate-pulse delay-5000"></div>
           </>
         )}
       </div>
 
-      {/* Liquid Glass Navigation */}
+      {/* Beautiful Navigation */}
       <nav className={`relative z-50 backdrop-blur-lg sticky top-0 transition-all duration-500 ${
-        isDarkMode 
-          ? 'bg-black/10 border-b border-white/10' 
-          : 'bg-white/20 border-b border-blue-200/30'
+        isOrangeMode 
+          ? 'bg-white/40 border-b border-orange-200/30' 
+          : 'bg-white/40 border-b border-blue-200/30'
       }`}>
         <div className="container mx-auto px-4 py-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
