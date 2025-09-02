@@ -173,18 +173,12 @@ const Navigation = ({ activeView, onViewChange }) => {
                   Subscription
                 </DropdownMenuItem>
                 
-                <DropdownMenuItem className={`gap-3 font-light rounded-xl m-1 transition-colors ${
-                  isDarkMode 
-                    ? 'text-gray-300 hover:text-white hover:bg-white/20' 
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
-                }`}>
+                <DropdownMenuItem className="gap-3 font-light rounded-xl m-1 transition-colors text-slate-600 hover:text-slate-900 hover:bg-white/50">
                   <Settings className="h-4 w-4" />
                   Settings
                 </DropdownMenuItem>
                 
-                <DropdownMenuSeparator className={`${
-                  isDarkMode ? 'bg-white/20' : 'bg-blue-200/30'
-                }`} />
+                <DropdownMenuSeparator className="bg-blue-200/30" />
                 
                 <DropdownMenuItem 
                   onClick={logout}
