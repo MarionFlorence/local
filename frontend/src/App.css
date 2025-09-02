@@ -1,31 +1,31 @@
-/* Orange Theme - Beautiful warm gradient */
+/* Orange Theme - Intensive bright gradient */
 html.orange {
   background: linear-gradient(135deg, 
-    #fef7f0 0%,     /* Very light peachy white */
-    #fef3ec 25%,    /* Light peach */
-    #fed7aa 50%,    /* Soft orange */
-    #fb923c 75%,    /* Medium orange */
-    #ea580c 100%    /* Vibrant orange */
+    #ff9a56 0%,     /* Bright orange start */
+    #ff6b35 25%,    /* Vibrant orange */
+    #e55b13 50%,    /* Deep orange */
+    #cc4a00 75%,    /* Rich orange */
+    #b43f00 100%    /* Intense orange */
   );
   min-height: 100vh;
 }
 
-/* Blue Theme - Gorgeous cool gradient */  
+/* Blue Theme - Intensive bright gradient */  
 html.blue {
   background: linear-gradient(135deg,
-    #f0f9ff 0%,     /* Very light sky blue */
-    #e0f2fe 25%,    /* Light blue */
-    #7dd3fc 50%,    /* Sky blue */
-    #0ea5e9 75%,    /* Medium blue */
-    #0284c7 100%    /* Deep blue */
+    #60a5fa 0%,     /* Bright blue start */
+    #3b82f6 25%,    /* Vibrant blue */
+    #2563eb 50%,    /* Deep blue */
+    #1d4ed8 75%,    /* Rich blue */
+    #1e40af 100%    /* Intense blue */
   );
   min-height: 100vh;
 }
 
-/* Default orange theme for body */
+/* Default orange theme for body - more intensive */
 body {
   background: linear-gradient(135deg, 
-    #fef7f0 0%, #fef3ec 25%, #fed7aa 50%, #fb923c 75%, #ea580c 100%
+    #ff9a56 0%, #ff6b35 25%, #e55b13 50%, #cc4a00 75%, #b43f00 100%
   );
   min-height: 100vh;
   margin: 0;
