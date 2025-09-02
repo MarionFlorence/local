@@ -152,19 +152,19 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
               <ul className="space-y-1 mb-3">
                 <li className="flex items-center gap-2 text-xs">
                   <Check className="h-3 w-3 text-green-600 flex-shrink-0" />
-                  <span className="text-gray-700">Unlimited dream lists</span>
+                  <span className="text-gray-700">{t('unlimitedDreamLists')}</span>
                 </li>
                 <li className="flex items-center gap-2 text-xs">
                   <Check className="h-3 w-3 text-green-600 flex-shrink-0" />
-                  <span className="text-gray-700">Advanced analytics</span>
+                  <span className="text-gray-700">{t('advancedAnalytics')}</span>
                 </li>
                 <li className="flex items-center gap-2 text-xs">
                   <Check className="h-3 w-3 text-green-600 flex-shrink-0" />
-                  <span className="text-gray-700">Priority support</span>
+                  <span className="text-gray-700">{t('prioritySupport')}</span>
                 </li>
                 <li className="flex items-center gap-2 text-xs">
                   <Check className="h-3 w-3 text-green-600 flex-shrink-0" />
-                  <span className="text-gray-700">Custom categories</span>
+                  <span className="text-gray-700">{t('customCategories')}</span>
                 </li>
               </ul>
               
