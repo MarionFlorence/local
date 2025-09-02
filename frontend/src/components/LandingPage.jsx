@@ -233,55 +233,44 @@ const LandingPage = ({ onGetStarted }) => {
 
       {/* Testimonials Section */}
       <section className="container mx-auto px-4 py-20 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className={`text-3xl md:text-4xl font-light mb-4 ${
-            isDarkMode ? 'text-white' : 'text-slate-900'
-          }`}>
-            Loved by Dreamers Worldwide
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-light mb-16 text-center text-slate-900">
+            What Our Dreamers Say
           </h2>
-          <p className={`text-lg font-light ${
-            isDarkMode ? 'text-gray-400' : 'text-slate-600'
-          }`}>
-            See what our community has to say
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <Card 
-              key={index}
-              className={`backdrop-blur-lg border transition-all duration-500 hover:scale-105 hover:shadow-xl ${
-                isDarkMode 
-                  ? 'bg-white/5 border-white/20 hover:bg-white/10' 
-                  : 'bg-white/30 border-blue-200/40 hover:bg-white/40'
-              }`}
-            >
-              <CardContent className="p-6">
-                <div className="flex items-center gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-                <p className={`text-sm mb-4 font-light leading-relaxed ${
-                  isDarkMode ? 'text-gray-300' : 'text-slate-700'
-                }`}>
-                  "{testimonial.text}"
-                </p>
-                <div className="flex items-center gap-3">
-                  <img 
-                    src={testimonial.avatar} 
-                    alt={testimonial.name}
-                    className="w-10 h-10 rounded-full"
-                  />
-                  <span className={`font-medium ${
-                    isDarkMode ? 'text-white' : 'text-slate-900'
-                  }`}>
-                    {testimonial.name}
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <Card 
+                key={index}
+                className={`backdrop-blur-lg border transition-all duration-500 hover:scale-105 rounded-2xl ${
+                  isOrangeMode 
+                    ? 'bg-white/40 border-orange-200/40' 
+                    : 'bg-white/40 border-blue-200/40'
+                }`}
+              >
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-4 mb-4">
+                    <img 
+                      src={testimonial.avatar} 
+                      alt={testimonial.name}
+                      className="w-12 h-12 rounded-full"
+                    />
+                    <div>
+                      <h4 className="font-medium text-slate-900">{testimonial.name}</h4>
+                      <div className="flex gap-1">
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                          <Star key={i} className={`h-4 w-4 fill-current ${
+                            isOrangeMode ? 'text-orange-400' : 'text-blue-400'
+                          }`} />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <p className="text-slate-600 italic">"{testimonial.text}"</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
 
