@@ -107,20 +107,21 @@ const LandingPage = ({ onGetStarted }) => {
           : 'bg-white/40 border-b border-blue-200/30'
       }`}>
         <div className="container mx-auto px-4 py-6 flex items-center justify-between">
+          {/* Beautiful Orange Round Logo */}
           <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${
-              isDarkMode 
-                ? 'bg-gradient-to-br from-pink-500 to-violet-600' 
-                : 'bg-gradient-to-br from-blue-500 to-indigo-600'
+            <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg ${
+              isOrangeMode 
+                ? 'bg-gradient-to-br from-orange-400 to-orange-600' 
+                : 'bg-gradient-to-br from-blue-400 to-blue-600'
             }`}>
-              <Heart className="h-5 w-5 text-white" />
+              <Heart className="h-6 w-6 text-white" />
             </div>
-            <span className={`text-xl font-light transition-all duration-500 ${
-              isDarkMode 
-                ? 'text-white' 
+            <span className={`text-2xl font-light transition-all duration-500 ${
+              isOrangeMode 
+                ? 'text-slate-800' 
                 : 'text-slate-800'
             }`}>
-              WishShare
+              DreamShare
             </span>
           </div>
           
@@ -130,10 +131,10 @@ const LandingPage = ({ onGetStarted }) => {
             {!user && (
               <Button 
                 onClick={onGetStarted} 
-                className={`transition-all duration-500 rounded-full px-6 py-2 font-light text-sm border-0 shadow-lg hover:shadow-xl transform hover:scale-105 ${
-                  isDarkMode 
-                    ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
-                    : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
+                className={`transition-all duration-500 rounded-full px-8 py-3 font-medium border-0 shadow-lg hover:shadow-xl transform hover:scale-105 ${
+                  isOrangeMode 
+                    ? 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white' 
+                    : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white'
                 }`}
               >
                 {t('getStarted')}
@@ -146,8 +147,8 @@ const LandingPage = ({ onGetStarted }) => {
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-24 text-center relative z-10">
         <div className="max-w-4xl mx-auto">
-          <Badge className={`mb-8 backdrop-blur-lg border rounded-full px-4 py-1 text-xs font-light transition-all duration-500 ${
-            isDarkMode 
+          <Badge className={`mb-8 backdrop-blur-lg border rounded-full px-6 py-2 font-medium transition-all duration-500 ${
+            isOrangeMode 
               ? 'bg-white/10 border-white/20 text-gray-300' 
               : 'bg-white/40 border-blue-200/50 text-slate-600'
           }`}>
