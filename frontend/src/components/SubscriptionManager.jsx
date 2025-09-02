@@ -86,9 +86,9 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
                 <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-gray-100 flex items-center justify-center">
                   <Heart className="h-5 w-5 text-gray-600" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900">Dreamer</h3>
-                <p className="text-xs text-gray-600 mb-2">Perfect for getting started</p>
-                <div className="text-2xl font-bold text-gray-900">Free</div>
+                <h3 className="text-lg font-bold text-gray-900">{t('dreamer')}</h3>
+                <p className="text-xs text-gray-600 mb-2">{t('perfectForGettingStarted')}</p>
+                <div className="text-2xl font-bold text-gray-900">{t('free')}</div>
               </div>
               
               <ul className="space-y-1 mb-3">
