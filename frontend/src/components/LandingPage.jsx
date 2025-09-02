@@ -149,33 +149,27 @@ const LandingPage = ({ onGetStarted }) => {
         <div className="max-w-4xl mx-auto">
           <Badge className={`mb-8 backdrop-blur-lg border rounded-full px-6 py-2 font-medium transition-all duration-500 ${
             isOrangeMode 
-              ? 'bg-white/10 border-white/20 text-gray-300' 
+              ? 'bg-white/30 border-orange-200/40 text-slate-700' 
               : 'bg-white/40 border-blue-200/50 text-slate-600'
           }`}>
             Social Wishlist Platform
           </Badge>
           
-          <h1 className={`text-5xl md:text-6xl font-light mb-8 leading-tight tracking-wide transition-all duration-500 ${
-            isDarkMode 
-              ? 'text-white' 
-              : 'text-slate-900'
-          }`}>
+          <h1 className={`text-5xl md:text-6xl font-light mb-8 leading-tight tracking-wide transition-all duration-500 text-slate-900`}>
             {t('heroTitle')} - Share Your Dreams
           </h1>
           
-          <p className={`text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed font-light transition-all duration-500 ${
-            isDarkMode ? 'text-gray-300' : 'text-slate-600'
-          }`}>
+          <p className={`text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed font-light transition-all duration-500 text-slate-600`}>
             Create and share your dream lists, let friends and family help make them come true
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button 
               onClick={onGetStarted}
-              className={`px-8 py-3 text-sm rounded-full font-light transition-all duration-500 border-0 shadow-xl hover:shadow-2xl transform hover:scale-105 ${
-                isDarkMode 
-                  ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
-                  : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
+              className={`px-8 py-4 text-base rounded-full font-medium transition-all duration-500 border-0 shadow-xl hover:shadow-2xl transform hover:scale-105 ${
+                isOrangeMode 
+                  ? 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white' 
+                  : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white'
               }`}
             >
               {t('getStarted')}
@@ -184,10 +178,10 @@ const LandingPage = ({ onGetStarted }) => {
             
             <Button 
               variant="ghost" 
-              className={`px-8 py-3 text-sm rounded-full font-light transition-all duration-500 backdrop-blur-lg ${
-                isDarkMode 
-                  ? 'text-gray-300 hover:text-white hover:bg-white/10 border border-white/20' 
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/30 border border-blue-200/30'
+              className={`px-8 py-4 text-base rounded-full font-medium transition-all duration-500 backdrop-blur-lg ${
+                isOrangeMode 
+                  ? 'text-slate-700 hover:text-slate-900 hover:bg-white/40 border border-orange-200/40' 
+                  : 'text-slate-700 hover:text-slate-900 hover:bg-white/40 border border-blue-200/40'
               }`}
             >
               {t('learnMore')}
