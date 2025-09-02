@@ -63,10 +63,10 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
           </div>
           
           <h2 className="text-xl font-bold text-gray-900 mb-1">
-            Choose Your Dream Plan
+            {t('chooseYourDreamPlan')}
           </h2>
           <p className="text-sm text-gray-600">
-            Unlock your potential with the perfect subscription
+            {t('unlockYourPotential')}
           </p>
         </div>
 
