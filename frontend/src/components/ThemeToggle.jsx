@@ -1,32 +1,32 @@
 import React from 'react';
 import { Button } from './ui/button';
-import { Sun, Moon } from 'lucide-react';
+import { Flame, Droplets } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
 const ThemeToggle = () => {
-  const { isDarkMode, toggleTheme } = useTheme();
+  const { theme, isOrangeMode, isBlueMode, toggleTheme } = useTheme();
 
   return (
     <Button
       variant="outline"
       size="sm"
       onClick={toggleTheme}
-      className={`relative overflow-hidden transition-all duration-500 rounded-full font-light backdrop-blur-lg ${
-        isDarkMode 
-          ? 'bg-white/10 border border-white/20 text-gray-300 hover:bg-white/20 hover:text-white shadow-lg' 
-          : 'bg-white/40 border border-blue-200/50 text-slate-600 hover:bg-white/60 hover:text-slate-900 shadow-lg'
+      className={`relative overflow-hidden transition-all duration-500 rounded-full font-medium backdrop-blur-lg shadow-lg ${
+        isOrangeMode 
+          ? 'bg-white/40 border border-orange-200/50 text-slate-700 hover:bg-white/60 hover:text-slate-900' 
+          : 'bg-white/40 border border-blue-200/50 text-slate-700 hover:bg-white/60 hover:text-slate-900'
       }`}
     >
       <div className="flex items-center gap-2 transition-all duration-500">
-        {isDarkMode ? (
+        {isOrangeMode ? (
           <>
-            <Moon className="h-4 w-4" />
-            <span className="hidden sm:inline text-xs">Dark</span>
+            <Flame className="h-4 w-4 text-orange-500" />
+            <span className="hidden sm:inline text-sm">Orange</span>
           </>
         ) : (
           <>
-            <Sun className="h-4 w-4" />
-            <span className="hidden sm:inline text-xs">Light</span>
+            <Droplets className="h-4 w-4 text-blue-500" />
+            <span className="hidden sm:inline text-sm">Blue</span>
           </>
         )}
       </div>
