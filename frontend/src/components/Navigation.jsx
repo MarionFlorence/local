@@ -129,18 +129,12 @@ const Navigation = ({ activeView, onViewChange }) => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="p-0 rounded-full hover:scale-105 transition-all duration-300">
-                  <Avatar className={`h-8 w-8 rounded-full border-2 ${
-                    isDarkMode ? 'border-white/30' : 'border-blue-200/50'
-                  }`}>
+                  <Avatar className="h-8 w-8 rounded-full border-2 border-blue-200/50">
                     <AvatarImage 
                       src={user?.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.email}&backgroundColor=b6e3f4,c0aede,d1d4f9`} 
                       alt={user?.name} 
                     />
-                    <AvatarFallback className={`font-light text-white ${
-                      isDarkMode 
-                        ? 'bg-gradient-to-br from-pink-500 to-violet-600' 
-                        : 'bg-gradient-to-br from-blue-500 to-indigo-600'
-                    }`}>
+                    <AvatarFallback className="font-light text-white bg-gradient-to-br from-blue-500 to-indigo-600">
                       {user?.name?.charAt(0)?.toUpperCase() || 'U'}
                     </AvatarFallback>
                   </Avatar>
