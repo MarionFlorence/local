@@ -118,18 +118,18 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
         key={planId}
         className={`relative cursor-pointer transition-all duration-500 hover:scale-105 backdrop-blur-lg border-2 ${
           isSelected 
-            ? isDarkMode
-              ? 'bg-white/20 border-yellow-400 shadow-2xl shadow-yellow-400/20'
-              : 'bg-white/80 border-yellow-400 shadow-2xl shadow-yellow-400/20'
-            : isDarkMode 
-              ? 'bg-white/10 border-white/20 hover:bg-white/15' 
-              : 'bg-white/60 border-blue-200/40 hover:bg-white/70'
+            ? 'bg-white/80 border-yellow-400 shadow-2xl shadow-yellow-400/20'
+            : 'bg-white/60 border-slate-200/40 hover:bg-white/70'
         }`}
         onClick={() => handleSelectPlan(planId)}
       >
         {plan.popular && (
           <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-            <Badge className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-black px-4 py-1 font-medium">
+            <Badge className={`px-4 py-1 font-medium ${
+              isOrangeMode 
+                ? 'bg-gradient-to-r from-orange-400 to-orange-500 text-white'
+                : 'bg-gradient-to-r from-blue-400 to-blue-500 text-white'
+            }`}>
               <Star className="h-3 w-3 mr-1" />
               Most Popular
             </Badge>
@@ -150,41 +150,29 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
             <IconComponent className="h-8 w-8 text-white" />
           </div>
           
-          <CardTitle className={`text-2xl font-light ${
-            isDarkMode ? 'text-white' : 'text-slate-900'
-          }`}>
+          <CardTitle className="text-2xl font-light text-slate-900">
             {plan.name}
           </CardTitle>
           
-          <p className={`text-sm ${
-            isDarkMode ? 'text-gray-400' : 'text-slate-600'
-          }`}>
+          <p className="text-sm text-slate-600">
             {plan.description}
           </p>
 
           <div className="mt-4">
             {price === 0 ? (
-              <div className={`text-3xl font-light ${
-                isDarkMode ? 'text-white' : 'text-slate-900'
-              }`}>
+              <div className="text-3xl font-light text-slate-900">
                 Free
               </div>
             ) : (
               <div>
-                <div className={`text-3xl font-light ${
-                  isDarkMode ? 'text-white' : 'text-slate-900'
-                }`}>
+                <div className="text-3xl font-light text-slate-900">
                   ${monthlyPrice.toFixed(2)}
-                  <span className={`text-sm ${
-                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
-                  }`}>
+                  <span className="text-sm text-slate-600">
                     /month
                   </span>
                 </div>
                 {billingCycle === 'yearly' && (
-                  <div className={`text-sm ${
-                    isDarkMode ? 'text-green-400' : 'text-green-600'
-                  }`}>
+                  <div className="text-sm text-green-600">
                     Save ${((plan.price * 12) - plan.yearlyPrice).toFixed(2)}/year
                   </div>
                 )}
@@ -198,12 +186,8 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
           <div className="space-y-2">
             {plan.features.map((feature, index) => (
               <div key={index} className="flex items-start gap-2">
-                <Check className={`h-4 w-4 mt-0.5 flex-shrink-0 ${
-                  isDarkMode ? 'text-green-400' : 'text-green-600'
-                }`} />
-                <span className={`text-sm ${
-                  isDarkMode ? 'text-gray-300' : 'text-slate-700'
-                }`}>
+                <Check className="h-4 w-4 mt-0.5 flex-shrink-0 text-green-600" />
+                <span className="text-sm text-slate-700">
                   {feature}
                 </span>
               </div>
