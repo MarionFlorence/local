@@ -228,9 +228,9 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-[9999] overflow-y-auto">
-      <div className="w-full max-w-6xl my-8">
-        <Card className="w-full backdrop-blur-xl border shadow-2xl rounded-3xl bg-white/90 border-white/30">
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-start justify-center p-4 z-[9999] overflow-y-auto">
+      <div className="w-full max-w-4xl my-4 min-h-screen flex items-center">
+        <Card className="w-full backdrop-blur-xl border shadow-2xl rounded-3xl bg-white/90 border-white/30 max-h-[90vh] overflow-y-auto">
           <CardHeader className="text-center relative">
             <Button
               variant="ghost"
@@ -298,7 +298,7 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
 
           <div className="px-6 pb-6">
             {/* Plans Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 max-w-4xl mx-auto">
               {Object.entries(plans).map(([planId, plan]) => renderPlanCard(planId, plan))}
             </div>
 
