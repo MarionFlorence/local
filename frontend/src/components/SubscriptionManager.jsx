@@ -199,12 +199,8 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
             <div className="space-y-2 pt-2 border-t border-white/20">
               {plan.restrictions.map((restriction, index) => (
                 <div key={index} className="flex items-start gap-2">
-                  <X className={`h-4 w-4 mt-0.5 flex-shrink-0 ${
-                    isDarkMode ? 'text-red-400' : 'text-red-500'
-                  }`} />
-                  <span className={`text-sm ${
-                    isDarkMode ? 'text-gray-500' : 'text-slate-500'
-                  }`}>
+                  <X className="h-4 w-4 mt-0.5 flex-shrink-0 text-red-500" />
+                  <span className="text-sm text-slate-500">
                     {restriction}
                   </span>
                 </div>
