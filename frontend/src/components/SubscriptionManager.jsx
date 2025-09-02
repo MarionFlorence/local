@@ -228,105 +228,107 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-start justify-center p-4 z-[9999] overflow-y-auto">
-      <div className="w-full max-w-4xl my-4 min-h-screen flex items-center">
-        <Card className="w-full backdrop-blur-xl border shadow-2xl rounded-3xl bg-white/90 border-white/30 max-h-[90vh] overflow-y-auto">
-          <CardHeader className="text-center relative">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onClose}
-              className="absolute right-4 top-4 rounded-full w-10 h-10 p-0 z-10 text-slate-600 hover:text-slate-900 hover:bg-white/50"
-            >
-              <X className="h-5 w-5" />
-            </Button>
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] overflow-y-auto">
+      <div className="min-h-screen py-8 px-4 flex items-center justify-center">
+        <div className="w-full max-w-5xl">
+          <Card className="backdrop-blur-xl border shadow-2xl rounded-3xl bg-white/95 border-white/40">
+            <CardHeader className="text-center relative p-8">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onClose}
+                className="absolute right-6 top-6 rounded-full w-10 h-10 p-0 text-slate-600 hover:text-slate-900 hover:bg-white/50"
+              >
+                <X className="h-5 w-5" />
+              </Button>
 
-            <div className="space-y-4 pt-4">
-              <div className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center bg-gradient-to-br ${
-                isOrangeMode 
-                  ? 'from-orange-500 to-orange-600' 
-                  : 'from-blue-500 to-blue-600'
-              }`}>
-                <Crown className="h-8 w-8 text-white" />
+              <div className="space-y-6">
+                <div className={`w-20 h-20 mx-auto rounded-full flex items-center justify-center bg-gradient-to-br shadow-lg ${
+                  isOrangeMode 
+                    ? 'from-orange-500 to-orange-600' 
+                    : 'from-blue-500 to-blue-600'
+                }`}>
+                  <Crown className="h-10 w-10 text-white" />
+                </div>
+                
+                <div>
+                  <h2 className="text-4xl font-light mb-3 text-slate-900">
+                    Choose Your Dream Plan
+                  </h2>
+                  <p className="text-xl font-light text-slate-600">
+                    Unlock your potential with the perfect subscription
+                  </p>
+                </div>
+
+                {/* Billing Toggle */}
+                <div className="flex items-center justify-center gap-4 p-3 rounded-full backdrop-blur-lg bg-white/70 shadow-lg">
+                  <Button
+                    variant={billingCycle === 'monthly' ? 'default' : 'ghost'}
+                    size="lg"
+                    onClick={() => setBillingCycle('monthly')}
+                    className={`rounded-full px-8 py-3 font-medium ${
+                      billingCycle === 'monthly'
+                        ? isOrangeMode
+                          ? 'bg-gradient-to-r from-orange-400 to-orange-500 text-white shadow-lg'
+                          : 'bg-gradient-to-r from-blue-400 to-blue-500 text-white shadow-lg'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                    }`}
+                  >
+                    Monthly
+                  </Button>
+                  <Button
+                    variant={billingCycle === 'yearly' ? 'default' : 'ghost'}
+                    size="lg"
+                    onClick={() => setBillingCycle('yearly')}
+                    className={`rounded-full px-8 py-3 font-medium relative ${
+                      billingCycle === 'yearly'
+                        ? isOrangeMode
+                          ? 'bg-gradient-to-r from-orange-400 to-orange-500 text-white shadow-lg'
+                          : 'bg-gradient-to-r from-blue-400 to-blue-500 text-white shadow-lg'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
+                    }`}
+                  >
+                    Yearly
+                    <Badge className="absolute -top-2 -right-2 bg-green-500 text-white text-xs px-2">
+                      Save 20%
+                    </Badge>
+                  </Button>
+                </div>
               </div>
-              
-              <div>
-                <h2 className="text-3xl font-light mb-2 text-slate-900">
-                  Choose Your Dream Plan
-                </h2>
-                <p className="text-lg font-light text-slate-600">
-                  Unlock your potential with the perfect subscription
-                </p>
+            </CardHeader>
+
+            <div className="px-8 pb-8">
+              {/* Plans Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                {Object.entries(plans).map(([planId, plan]) => renderPlanCard(planId, plan))}
               </div>
 
-              {/* Billing Toggle */}
-              <div className="flex items-center justify-center gap-4 p-2 rounded-full backdrop-blur-lg bg-white/60">
-                <Button
-                  variant={billingCycle === 'monthly' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => setBillingCycle('monthly')}
-                  className={`rounded-full px-6 font-light ${
-                    billingCycle === 'monthly'
-                      ? isOrangeMode
-                        ? 'bg-gradient-to-r from-orange-400 to-orange-500 text-white'
-                        : 'bg-gradient-to-r from-blue-400 to-blue-500 text-white'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  Monthly
-                </Button>
-                <Button
-                  variant={billingCycle === 'yearly' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => setBillingCycle('yearly')}
-                  className={`rounded-full px-6 font-light relative ${
-                    billingCycle === 'yearly'
-                      ? isOrangeMode
-                        ? 'bg-gradient-to-r from-orange-400 to-orange-500 text-white'
-                        : 'bg-gradient-to-r from-blue-400 to-blue-500 text-white'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  Yearly
-                  <Badge className="absolute -top-2 -right-2 bg-green-500 text-white text-xs px-2">
-                    Save 20%
-                  </Badge>
-                </Button>
-              </div>
+              {/* Action Buttons */}
+              {selectedPlan !== currentPlan && (
+                <div className="flex justify-center gap-6">
+                  <Button
+                    variant="outline"
+                    onClick={onClose}
+                    className="px-8 py-4 rounded-full font-medium text-lg backdrop-blur-lg bg-white/70 border-slate-300 text-slate-600 hover:bg-white/90"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={handleUpgrade}
+                    className={`gap-3 px-8 py-4 rounded-full font-medium text-lg border-0 shadow-xl transition-all duration-500 transform hover:scale-105 ${
+                      isOrangeMode 
+                        ? 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white' 
+                        : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white'
+                    }`}
+                  >
+                    <CreditCard className="h-5 w-5" />
+                    {selectedPlan === 'free' ? 'Downgrade' : 'Upgrade'} to {plans[selectedPlan].name}
+                  </Button>
+                </div>
+              )}
             </div>
-          </CardHeader>
-
-          <div className="px-6 pb-6">
-            {/* Plans Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 max-w-4xl mx-auto">
-              {Object.entries(plans).map(([planId, plan]) => renderPlanCard(planId, plan))}
-            </div>
-
-            {/* Action Buttons */}
-            {selectedPlan !== currentPlan && (
-              <div className="flex justify-center gap-4">
-                <Button
-                  variant="outline"
-                  onClick={onClose}
-                  className="px-8 py-3 rounded-full font-light backdrop-blur-lg bg-white/60 border-slate-300 text-slate-600 hover:bg-white/80"
-                >
-                  Cancel
-                </Button>
-                <Button
-                  onClick={handleUpgrade}
-                  className={`gap-2 px-8 py-3 rounded-full font-light border-0 shadow-xl transition-all duration-500 transform hover:scale-105 ${
-                    isOrangeMode 
-                      ? 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white' 
-                      : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white'
-                  }`}
-                >
-                  <CreditCard className="h-4 w-4" />
-                  {selectedPlan === 'free' ? 'Downgrade' : 'Upgrade'} to {plans[selectedPlan].name}
-                </Button>
-              </div>
-            )}
-          </div>
-        </Card>
+          </Card>
+        </div>
       </div>
     </div>
   );
