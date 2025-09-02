@@ -24,7 +24,7 @@ const Navigation = ({ activeView, onViewChange }) => {
   const { subscription, updateSubscription } = useSubscription();
   const { language } = useLanguage();
   const { t } = useTranslation(language);
-  const { isDarkMode } = useTheme();
+  const { theme, isOrangeMode, isBlueMode } = useTheme();
   const [showSubscriptionManager, setShowSubscriptionManager] = useState(false);
 
   const getSubscriptionIcon = () => {
