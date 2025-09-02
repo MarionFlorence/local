@@ -187,37 +187,29 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
               </CardContent>
             </Card>
 
-            <Card className={`backdrop-blur-lg border transition-all duration-500 hover:scale-105 hover:shadow-xl ${
-              isDarkMode 
-                ? 'bg-white/10 border-white/20 hover:bg-white/15' 
-                : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
-            }`}>
+            <Card className="backdrop-blur-lg border-white/20 transition-all duration-500 hover:scale-105 hover:shadow-xl bg-white/20 hover:bg-white/30">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className={`text-sm font-light ${
-                      isDarkMode ? 'text-gray-400' : 'text-slate-600'
-                    }`}>
+                    <p className="text-sm font-light text-white/70">
                       Contributed
                     </p>
-                    <p className={`text-3xl font-light mt-1 ${
-                      isDarkMode ? 'text-white' : 'text-slate-900'
-                    }`}>
+                    <p className="text-3xl font-light mt-1 text-white">
                       ${totalStats.totalContributed.toLocaleString()}
                     </p>
                   </div>
-                  <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
+                  <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg ${
+                    isOrangeMode 
+                      ? 'bg-gradient-to-br from-orange-400 to-orange-600' 
+                      : 'bg-gradient-to-br from-blue-400 to-blue-600'
+                  }`}>
                     <TrendingUp className="h-7 w-7 text-white" />
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card className={`backdrop-blur-lg border transition-all duration-500 hover:scale-105 hover:shadow-xl ${
-              isDarkMode 
-                ? 'bg-white/10 border-white/20 hover:bg-white/15' 
-                : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
-            }`}>
+            <Card className="backdrop-blur-lg border-white/20 transition-all duration-500 hover:scale-105 hover:shadow-xl bg-white/20 hover:bg-white/30">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
