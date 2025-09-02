@@ -17,6 +17,8 @@ import {
   TrendingUp
 } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
+import { useLanguage } from '../contexts/LanguageContext';
+import { useTranslation } from '../utils/i18n';
 import { useToast } from '../hooks/use-toast';
 
 const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade }) => {
