@@ -94,15 +94,15 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
               <ul className="space-y-1 mb-3">
                 <li className="flex items-center gap-2 text-xs">
                   <Check className="h-3 w-3 text-green-600 flex-shrink-0" />
-                  <span className="text-gray-700">1 dream list</span>
+                  <span className="text-gray-700">1 {t('dreamList')}</span>
                 </li>
                 <li className="flex items-center gap-2 text-xs">
                   <Check className="h-3 w-3 text-green-600 flex-shrink-0" />
-                  <span className="text-gray-700">Basic sharing</span>
+                  <span className="text-gray-700">{t('basicSharing')}</span>
                 </li>
                 <li className="flex items-center gap-2 text-xs">
                   <Check className="h-3 w-3 text-green-600 flex-shrink-0" />
-                  <span className="text-gray-700">Community support</span>
+                  <span className="text-gray-700">{t('communitySupport')}</span>
                 </li>
               </ul>
               
