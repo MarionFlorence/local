@@ -92,27 +92,33 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
   };
 
   return (
-    <div className={`min-h-screen relative overflow-hidden transition-all duration-1000 ${
-      isDarkMode 
-        ? 'bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900' 
-        : 'bg-gradient-to-br from-white via-blue-50/20 to-white'
-    }`}>
+    <div className="min-h-screen relative overflow-hidden transition-all duration-1000">
       
-      {/* Liquid Glass Light Effects */}
+      {/* Intensive Gradient Background Effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {isDarkMode ? (
+        {isOrangeMode ? (
           <>
-            <div className="absolute top-1/6 right-1/4 w-96 h-96 rounded-full border border-blue-400/20 animate-pulse"></div>
-            <div className="absolute top-1/6 right-1/4 w-80 h-80 rounded-full border border-purple-400/25 animate-pulse delay-1000"></div>
-            <div className="absolute bottom-1/5 left-1/3 w-72 h-72 rounded-full border border-violet-400/20 animate-pulse delay-2000"></div>
-            <div className="absolute top-1/2 left-1/5 w-48 h-48 rounded-full bg-gradient-to-r from-blue-500/10 to-purple-500/10 blur-3xl animate-pulse delay-3000"></div>
+            <div className="absolute top-1/6 right-1/4 w-96 h-96 rounded-full border border-orange-300/30 animate-pulse"></div>
+            <div className="absolute top-1/6 right-1/4 w-80 h-80 rounded-full border border-orange-400/40 animate-pulse delay-1000"></div>
+            <div className="absolute top-1/6 right-1/4 w-64 h-64 rounded-full border border-orange-300/35 animate-pulse delay-2000"></div>
+            
+            <div className="absolute bottom-1/3 left-1/4 w-72 h-72 rounded-full border border-orange-400/35 animate-pulse delay-500"></div>
+            <div className="absolute bottom-1/3 left-1/4 w-56 h-56 rounded-full border border-orange-300/30 animate-pulse delay-1500"></div>
+            
+            <div className="absolute top-1/2 left-1/4 w-48 h-48 rounded-full bg-gradient-to-r from-orange-300/40 to-orange-400/40 blur-3xl animate-pulse delay-3000"></div>
+            <div className="absolute bottom-1/3 right-1/3 w-64 h-64 rounded-full bg-gradient-to-r from-orange-400/30 to-orange-500/30 blur-3xl animate-pulse delay-4000"></div>
           </>
         ) : (
           <>
-            <div className="absolute top-1/6 right-1/4 w-96 h-96 rounded-full border border-blue-200/30 animate-pulse"></div>
-            <div className="absolute top-1/6 right-1/4 w-80 h-80 rounded-full border border-indigo-200/40 animate-pulse delay-1000"></div>
-            <div className="absolute bottom-1/5 left-1/3 w-72 h-72 rounded-full border border-violet-200/35 animate-pulse delay-2000"></div>
-            <div className="absolute top-1/2 left-1/5 w-48 h-48 rounded-full bg-gradient-to-r from-blue-100/50 to-indigo-100/50 blur-3xl animate-pulse delay-3000"></div>
+            <div className="absolute top-1/6 right-1/4 w-96 h-96 rounded-full border border-blue-300/30 animate-pulse"></div>
+            <div className="absolute top-1/6 right-1/4 w-80 h-80 rounded-full border border-blue-400/40 animate-pulse delay-1000"></div>
+            <div className="absolute top-1/6 right-1/4 w-64 h-64 rounded-full border border-blue-300/35 animate-pulse delay-2000"></div>
+            
+            <div className="absolute bottom-1/3 left-1/4 w-72 h-72 rounded-full border border-blue-400/35 animate-pulse delay-500"></div>
+            <div className="absolute bottom-1/3 left-1/4 w-56 h-56 rounded-full border border-blue-300/30 animate-pulse delay-1500"></div>
+            
+            <div className="absolute top-1/2 left-1/4 w-48 h-48 rounded-full bg-gradient-to-r from-blue-300/40 to-blue-400/40 blur-3xl animate-pulse delay-3000"></div>
+            <div className="absolute bottom-1/3 right-1/3 w-64 h-64 rounded-full bg-gradient-to-r from-blue-400/30 to-blue-500/30 blur-3xl animate-pulse delay-4000"></div>
           </>
         )}
       </div>
@@ -122,14 +128,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
           {/* Header */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
-              <h1 className={`text-4xl md:text-5xl font-light mb-3 transition-all duration-500 ${
-                isDarkMode ? 'text-white' : 'text-slate-900'
-              }`}>
+              <h1 className="text-4xl md:text-5xl font-light mb-3 transition-all duration-500 text-white">
                 My Dreams
               </h1>
-              <p className={`text-lg font-light ${
-                isDarkMode ? 'text-gray-400' : 'text-slate-600'
-              }`}>
+              <p className="text-lg font-light text-white/80">
                 Manage your dream lists and track contributions
               </p>
             </div>
@@ -139,11 +141,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
               <Button
                 variant="ghost"
                 onClick={() => setShowNotifications(true)}
-                className={`relative rounded-full p-3 transition-all duration-500 transform hover:scale-105 ${
-                  isDarkMode 
-                    ? 'text-gray-400 hover:text-white hover:bg-white/20' 
-                    : 'text-slate-500 hover:text-slate-900 hover:bg-white/50'
-                }`}
+                className="relative rounded-full p-3 transition-all duration-500 transform hover:scale-105 text-white/70 hover:text-white hover:bg-white/20"
               >
                 <Bell className="h-5 w-5" />
                 <Badge className="absolute -top-1 -right-1 w-5 h-5 p-0 text-xs bg-red-500 text-white flex items-center justify-center">
@@ -153,11 +151,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
 
               <Button 
                 onClick={onCreateWishlist}
-                className={`gap-3 px-6 py-3 rounded-full font-light shadow-xl hover:shadow-2xl border-0 transition-all duration-500 transform hover:scale-105 ${
-                  isDarkMode 
-                    ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
-                    : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
-                }`}
+                className="gap-3 px-6 py-3 rounded-full font-medium shadow-xl hover:shadow-2xl border-0 transition-all duration-500 transform hover:scale-105 bg-white/20 hover:bg-white/30 text-white backdrop-blur-lg"
               >
                 <Plus className="h-5 w-5" />
                 Create Dream List
