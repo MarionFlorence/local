@@ -214,16 +214,10 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
             disabled={isCurrentPlan}
             className={`w-full mt-6 rounded-full font-light transition-all duration-500 transform hover:scale-105 ${
               isSelected
-                ? isDarkMode
-                  ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black border-0 shadow-xl'
-                  : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black border-0 shadow-xl'
+                ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black border-0 shadow-xl'
                 : isCurrentPlan
-                  ? isDarkMode
-                    ? 'bg-green-500/20 text-green-300 border border-green-500/30 cursor-not-allowed'
-                    : 'bg-green-100 text-green-700 border border-green-200 cursor-not-allowed'
-                  : isDarkMode
-                    ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20 hover:text-white'
-                    : 'bg-white/60 border-blue-200/50 text-slate-600 hover:bg-white/80 hover:text-slate-900'
+                  ? 'bg-green-100 text-green-700 border border-green-200 cursor-not-allowed'
+                  : 'bg-white/60 border-blue-200/50 text-slate-600 hover:bg-white/80 hover:text-slate-900'
             }`}
           >
             {isCurrentPlan ? 'Current Plan' : isSelected ? 'Selected' : 'Select Plan'}
