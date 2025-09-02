@@ -16,7 +16,7 @@ import CategoryManager from './CategoryManager';
 const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
   const { language } = useLanguage();
   const { t } = useTranslation(language);
-  const { isDarkMode } = useTheme();
+  const { theme, isOrangeMode, isBlueMode } = useTheme();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showDonationModal, setShowDonationModal] = useState(false);
