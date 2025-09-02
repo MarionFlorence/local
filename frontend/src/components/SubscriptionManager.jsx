@@ -116,7 +116,7 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
-                {selectedPlan === 'free' ? 'Selected' : 'Select Plan'}
+                {selectedPlan === 'free' ? t('selected') : t('selectPlan')}
               </button>
             </div>
 
