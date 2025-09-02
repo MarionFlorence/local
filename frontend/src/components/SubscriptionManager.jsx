@@ -191,7 +191,7 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
               onClick={onClose}
               className="px-4 py-2 rounded-full font-medium text-xs text-gray-600 bg-gray-100 hover:bg-gray-200 transition-colors"
             >
-              Cancel
+              {t('cancel')}
             </button>
             <button
               onClick={handleUpgrade}
@@ -201,7 +201,7 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
                   : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700'
               }`}
             >
-              Upgrade to {selectedPlan === 'free' ? 'Dreamer' : 'Magician'}
+              {t('upgradeTo')} {selectedPlan === 'free' ? t('dreamer') : t('magician')}
             </button>
           </div>
         </div>
