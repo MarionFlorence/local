@@ -256,59 +256,47 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-[9999] overflow-y-auto">
       <div className="w-full max-w-6xl my-8">
-        <Card className={`w-full backdrop-blur-xl border shadow-2xl rounded-3xl ${
-          isDarkMode 
-            ? 'bg-slate-900/90 border-white/20' 
-            : 'bg-white/90 border-blue-200/40'
-        }`}>
+        <Card className="w-full backdrop-blur-xl border shadow-2xl rounded-3xl bg-white/90 border-white/30">
           <CardHeader className="text-center relative">
             <Button
               variant="ghost"
               size="sm"
               onClick={onClose}
-              className={`absolute right-4 top-4 rounded-full w-10 h-10 p-0 z-10 ${
-                isDarkMode ? 'text-gray-400 hover:text-white hover:bg-white/20' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
-              }`}
+              className="absolute right-4 top-4 rounded-full w-10 h-10 p-0 z-10 text-slate-600 hover:text-slate-900 hover:bg-white/50"
             >
               <X className="h-5 w-5" />
             </Button>
 
             <div className="space-y-4 pt-4">
               <div className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center bg-gradient-to-br ${
-                isDarkMode 
-                  ? 'from-purple-500 to-pink-600' 
-                  : 'from-blue-500 to-indigo-600'
+                isOrangeMode 
+                  ? 'from-orange-500 to-orange-600' 
+                  : 'from-blue-500 to-blue-600'
               }`}>
                 <Crown className="h-8 w-8 text-white" />
               </div>
               
               <div>
-                <h2 className={`text-3xl font-light mb-2 ${
-                  isDarkMode ? 'text-white' : 'text-slate-900'
-                }`}>
+                <h2 className="text-3xl font-light mb-2 text-slate-900">
                   Choose Your Dream Plan
                 </h2>
-                <p className={`text-lg font-light ${
-                  isDarkMode ? 'text-gray-400' : 'text-slate-600'
-                }`}>
+                <p className="text-lg font-light text-slate-600">
                   Unlock your potential with the perfect subscription
                 </p>
               </div>
 
               {/* Billing Toggle */}
-              <div className={`flex items-center justify-center gap-4 p-2 rounded-full backdrop-blur-lg ${
-                isDarkMode ? 'bg-white/10' : 'bg-white/60'
-              }`}>
+              <div className="flex items-center justify-center gap-4 p-2 rounded-full backdrop-blur-lg bg-white/60">
                 <Button
                   variant={billingCycle === 'monthly' ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => setBillingCycle('monthly')}
                   className={`rounded-full px-6 font-light ${
                     billingCycle === 'monthly'
-                      ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black'
-                      : isDarkMode
-                        ? 'text-gray-300 hover:text-white'
-                        : 'text-slate-600 hover:text-slate-900'
+                      ? isOrangeMode
+                        ? 'bg-gradient-to-r from-orange-400 to-orange-500 text-white'
+                        : 'bg-gradient-to-r from-blue-400 to-blue-500 text-white'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   Monthly
@@ -319,10 +307,10 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
                   onClick={() => setBillingCycle('yearly')}
                   className={`rounded-full px-6 font-light relative ${
                     billingCycle === 'yearly'
-                      ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black'
-                      : isDarkMode
-                        ? 'text-gray-300 hover:text-white'
-                        : 'text-slate-600 hover:text-slate-900'
+                      ? isOrangeMode
+                        ? 'bg-gradient-to-r from-orange-400 to-orange-500 text-white'
+                        : 'bg-gradient-to-r from-blue-400 to-blue-500 text-white'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   Yearly
@@ -346,20 +334,16 @@ const SubscriptionManager = ({ isOpen, onClose, currentPlan = 'free', onUpgrade 
                 <Button
                   variant="outline"
                   onClick={onClose}
-                  className={`px-8 py-3 rounded-full font-light backdrop-blur-lg ${
-                    isDarkMode 
-                      ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20' 
-                      : 'bg-white/60 border-blue-200/50 text-slate-600 hover:bg-white/80'
-                  }`}
+                  className="px-8 py-3 rounded-full font-light backdrop-blur-lg bg-white/60 border-slate-300 text-slate-600 hover:bg-white/80"
                 >
                   Cancel
                 </Button>
                 <Button
                   onClick={handleUpgrade}
                   className={`gap-2 px-8 py-3 rounded-full font-light border-0 shadow-xl transition-all duration-500 transform hover:scale-105 ${
-                    isDarkMode 
-                      ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black' 
-                      : 'bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-black'
+                    isOrangeMode 
+                      ? 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white' 
+                      : 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white'
                   }`}
                 >
                   <CreditCard className="h-4 w-4" />
