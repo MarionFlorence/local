@@ -142,23 +142,15 @@ const Navigation = ({ activeView, onViewChange }) => {
               </DropdownMenuTrigger>
               
               <DropdownMenuContent 
-                className={`w-56 backdrop-blur-lg border rounded-2xl shadow-xl ${
-                  isDarkMode 
-                    ? 'bg-black/20 border-white/20' 
-                    : 'bg-white/40 border-blue-200/50'
-                }`}
+                className="w-56 backdrop-blur-lg border rounded-2xl shadow-xl bg-white/40 border-blue-200/50"
                 align="end" 
                 forceMount
               >
                 <div className="flex flex-col space-y-1 p-4">
-                  <p className={`text-sm font-medium leading-none ${
-                    isDarkMode ? 'text-white' : 'text-slate-900'
-                  }`}>
+                  <p className="text-sm font-medium leading-none text-slate-900">
                     {user?.name}
                   </p>
-                  <p className={`text-xs leading-none ${
-                    isDarkMode ? 'text-gray-400' : 'text-slate-600'
-                  }`}>
+                  <p className="text-xs leading-none text-slate-600">
                     {user?.email}
                   </p>
                 </div>
