@@ -41,7 +41,7 @@ const Navigation = ({ activeView, onViewChange }) => {
       case 'magician':
         return 'bg-gradient-to-r from-purple-500 to-pink-600 text-white';
       default:
-        return isDarkMode ? 'bg-gray-500/20 text-gray-400' : 'bg-gray-100 text-gray-600';
+        return 'bg-gray-100 text-gray-600';
     }
   };
 
@@ -52,26 +52,19 @@ const Navigation = ({ activeView, onViewChange }) => {
   ];
 
   return (
-    <nav className={`backdrop-blur-lg sticky top-0 z-50 transition-all duration-500 border-b ${
-      isDarkMode 
-        ? 'bg-black/10 border-white/10' 
-        : 'bg-white/30 border-blue-200/30'
-    }`}>
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
+    <nav className="backdrop-blur-lg sticky top-0 z-50 transition-all duration-500 border-b bg-white/30 border-white/30">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
             <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${
-              isDarkMode 
-                ? 'bg-gradient-to-br from-pink-500 to-violet-600' 
-                : 'bg-gradient-to-br from-blue-500 to-indigo-600'
+              isOrangeMode 
+                ? 'bg-gradient-to-br from-orange-500 to-orange-600' 
+                : 'bg-gradient-to-br from-blue-500 to-blue-600'
             }`}>
               <Heart className="h-5 w-5 text-white" />
             </div>
-            <span className={`text-xl font-light transition-all duration-500 ${
-              isDarkMode ? 'text-white' : 'text-slate-800'
-            }`}>
-              WishShare
+            <span className="text-xl font-light transition-all duration-500 text-slate-800">
+              DreamShare
             </span>
           </div>
 
