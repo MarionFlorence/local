@@ -16,11 +16,6 @@ import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import axios from 'axios';
-import { MMKV } from 'react-native-mmkv';
-import { router } from 'expo-router';
-
-// Initialize MMKV storage
-const storage = new MMKV();
 
 const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL || 'http://localhost:8001';
 
@@ -55,23 +50,29 @@ export default function Index() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState<User | null>(null);
 
-  useEffect(() => {
-    checkAuthStatus();
-  }, []);
-
-  const checkAuthStatus = async () => {
-    try {
-      const token = storage.getString('auth_token');
-      const userData = storage.getString('user_data');
-      
-      if (token && userData) {
-        setUser(JSON.parse(userData));
-        setIsAuthenticated(true);
-      }
-    } catch (error) {
-      console.log('Auth check error:', error);
+  const getThemeColors = () => {
+    if (theme === 'matcha') {
+      return {
+        primary: '#7BA05B',
+        secondary: '#9BC578',
+        background: '#F0F4EC',
+        glass: 'rgba(155, 197, 120, 0.1)',
+        text: '#2D4A22',
+        accent: '#5C8A3F'
+      };
     }
+    // Default yellow theme
+    return {
+      primary: '#FFD700',
+      secondary: '#FFEB3B',
+      background: '#FFFBEC',
+      glass: 'rgba(255, 235, 59, 0.1)',
+      text: '#333333',
+      accent: '#FFA500'
+    };
   };
+
+  const colors = getThemeColors();
 
   const handleAuth = async () => {
     if (loading) return;
@@ -87,10 +88,6 @@ export default function Index() {
       console.log('Making request to:', `${BACKEND_URL}${endpoint}`);
       
       const response = await axios.post<AuthResponse>(`${BACKEND_URL}${endpoint}`, payload);
-      
-      // Store auth data
-      storage.set('auth_token', response.data.access_token);
-      storage.set('user_data', JSON.stringify(response.data.user));
       
       setUser(response.data.user);
       setIsAuthenticated(true);
@@ -117,44 +114,14 @@ export default function Index() {
     }
   };
 
-  const handleLogout = async () => {
-    try {
-      storage.delete('auth_token');
-      storage.delete('user_data');
-      setUser(null);
-      setIsAuthenticated(false);
-      setEmail('');
-      setPassword('');
-      setUsername('');
-      setFullName('');
-    } catch (error) {
-      console.error('Logout error:', error);
-    }
+  const handleLogout = () => {
+    setUser(null);
+    setIsAuthenticated(false);
+    setEmail('');
+    setPassword('');
+    setUsername('');
+    setFullName('');
   };
-
-  const getThemeColors = () => {
-    if (user?.theme === 'matcha') {
-      return {
-        primary: '#7BA05B',
-        secondary: '#9BC578',
-        background: '#F0F4EC',
-        glass: 'rgba(155, 197, 120, 0.1)',
-        text: '#2D4A22',
-        accent: '#5C8A3F'
-      };
-    }
-    // Default yellow theme
-    return {
-      primary: '#FFD700',
-      secondary: '#FFEB3B',
-      background: '#FFFBEC',
-      glass: 'rgba(255, 235, 59, 0.1)',
-      text: '#333333',
-      accent: '#FFA500'
-    };
-  };
-
-  const colors = getThemeColors();
 
   const styles = StyleSheet.create({
     container: {
@@ -205,6 +172,7 @@ export default function Index() {
       shadowOpacity: 0.1,
       shadowRadius: 24,
       elevation: 8,
+      backgroundColor: 'rgba(255, 255, 255, 0.9)',
     },
     title: {
       fontSize: 28,
@@ -247,6 +215,7 @@ export default function Index() {
       alignItems: 'center',
       borderWidth: 2,
       borderColor: 'transparent',
+      backgroundColor: 'rgba(255, 255, 255, 0.5)',
     },
     themeOptionSelected: {
       borderColor: colors.primary,
@@ -265,6 +234,7 @@ export default function Index() {
       shadowOpacity: 0.3,
       shadowRadius: 8,
       elevation: 6,
+      backgroundColor: colors.primary,
     },
     primaryButtonText: {
       fontSize: 18,
@@ -283,12 +253,6 @@ export default function Index() {
       fontSize: 16,
       color: colors.text,
       fontWeight: '600',
-    },
-    loadingText: {
-      fontSize: 16,
-      color: colors.text,
-      textAlign: 'center',
-      marginTop: 16,
     },
     welcomeContainer: {
       alignItems: 'center',
@@ -318,6 +282,7 @@ export default function Index() {
       marginVertical: 8,
       borderWidth: 2,
       borderColor: colors.primary,
+      backgroundColor: colors.glass,
     },
     actionButtonText: {
       fontSize: 16,
@@ -343,7 +308,7 @@ export default function Index() {
             </Text>
           </View>
 
-          <BlurView intensity={80} tint="light" style={styles.glassCard}>
+          <View style={styles.glassCard}>
             <View style={styles.welcomeContainer}>
               <Text style={styles.welcomeText}>
                 {user.language === 'uk' ? `Вітаємо, ${user.full_name}!` : `Welcome, ${user.full_name}!`}
@@ -372,7 +337,7 @@ export default function Index() {
               </View>
 
               <TouchableOpacity 
-                style={[styles.actionButton, { backgroundColor: colors.glass }]}
+                style={styles.actionButton}
                 onPress={() => {/* TODO: Navigate to wishlists */}}
               >
                 <Text style={styles.actionButtonText}>
@@ -381,7 +346,7 @@ export default function Index() {
               </TouchableOpacity>
 
               <TouchableOpacity 
-                style={[styles.actionButton, { backgroundColor: colors.glass }]}
+                style={styles.actionButton}
                 onPress={() => {/* TODO: Navigate to create wishlist */}}
               >
                 <Text style={styles.actionButtonText}>
@@ -390,7 +355,7 @@ export default function Index() {
               </TouchableOpacity>
 
               <TouchableOpacity 
-                style={[styles.actionButton, { backgroundColor: colors.glass }]}
+                style={styles.actionButton}
                 onPress={() => {/* TODO: Navigate to profile */}}
               >
                 <Text style={styles.actionButtonText}>
@@ -399,7 +364,7 @@ export default function Index() {
               </TouchableOpacity>
 
               <TouchableOpacity 
-                style={[styles.secondaryButton]}
+                style={styles.secondaryButton}
                 onPress={handleLogout}
               >
                 <Text style={[styles.secondaryButtonText, { color: colors.accent }]}>
@@ -407,7 +372,7 @@ export default function Index() {
                 </Text>
               </TouchableOpacity>
             </View>
-          </BlurView>
+          </View>
         </ScrollView>
       </SafeAreaView>
     );
@@ -433,7 +398,7 @@ export default function Index() {
             </Text>
           </View>
 
-          <BlurView intensity={80} tint="light" style={styles.glassCard}>
+          <View style={styles.glassCard}>
             <Text style={styles.title}>
               {isLogin 
                 ? (language === 'uk' ? 'Увійти' : 'Sign In')
@@ -557,25 +522,20 @@ export default function Index() {
               />
             </View>
 
-            <LinearGradient
-              colors={[colors.primary, colors.accent]}
+            <TouchableOpacity
               style={styles.primaryButton}
+              onPress={handleAuth}
+              disabled={loading}
             >
-              <TouchableOpacity
-                style={{ width: '100%', alignItems: 'center' }}
-                onPress={handleAuth}
-                disabled={loading}
-              >
-                <Text style={styles.primaryButtonText}>
-                  {loading 
-                    ? (language === 'uk' ? 'Завантаження...' : 'Loading...') 
-                    : isLogin 
-                      ? (language === 'uk' ? 'Увійти' : 'Sign In')
-                      : (language === 'uk' ? 'Створити акаунт' : 'Create Account')
-                  }
-                </Text>
-              </TouchableOpacity>
-            </LinearGradient>
+              <Text style={styles.primaryButtonText}>
+                {loading 
+                  ? (language === 'uk' ? 'Завантаження...' : 'Loading...') 
+                  : isLogin 
+                    ? (language === 'uk' ? 'Увійти' : 'Sign In')
+                    : (language === 'uk' ? 'Створити акаунт' : 'Create Account')
+                }
+              </Text>
+            </TouchableOpacity>
 
             <TouchableOpacity
               style={styles.secondaryButton}
@@ -594,7 +554,7 @@ export default function Index() {
                 }
               </Text>
             </TouchableOpacity>
-          </BlurView>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
