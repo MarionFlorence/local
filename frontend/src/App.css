@@ -1,23 +1,23 @@
-/* Orange Theme - Intensive bright gradient */
-html.orange, body.orange {
+/* Yellow Theme - Very bright vibrant gradient */
+html.yellow, body.yellow {
   background: linear-gradient(135deg, 
-    #ff9a56 0%,     /* Bright orange start */
-    #ff6b35 25%,    /* Vibrant orange */
-    #e55b13 50%,    /* Deep orange */
-    #cc4a00 75%,    /* Rich orange */
-    #b43f00 100%    /* Intense orange */
+    #ffff00 0%,     /* Pure bright yellow */
+    #ffed4e 25%,    /* Bright yellow */
+    #ffd700 50%,    /* Gold yellow */
+    #ffb300 75%,    /* Deep yellow */
+    #ff8c00 100%    /* Orange-yellow */
   ) !important;
   min-height: 100vh;
 }
 
-/* Blue Theme - Intensive bright gradient */  
-html.blue, body.blue {
+/* Matcha Theme - Vibrant green gradient */  
+html.matcha, body.matcha {
   background: linear-gradient(135deg,
-    #60a5fa 0%,     /* Bright blue start */
-    #3b82f6 25%,    /* Vibrant blue */
-    #2563eb 50%,    /* Deep blue */
-    #1d4ed8 75%,    /* Rich blue */
-    #1e40af 100%    /* Intense blue */
+    #9aff9a 0%,     /* Bright light green */
+    #7fff00 25%,    /* Chartreuse green */
+    #32cd32 50%,    /* Lime green */
+    #228b22 75%,    /* Forest green */
+    #006400 100%    /* Dark green */
   ) !important;
   min-height: 100vh;
 }
@@ -32,6 +32,26 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Backup: Orange Theme - Intensive bright gradient (COMMENTED FOR EASY REVERTING) */
+/*
+html.orange, body.orange {
+  background: linear-gradient(135deg, 
+    #ff9a56 0%, #ff6b35 25%, #e55b13 50%, #cc4a00 75%, #b43f00 100%
+  ) !important;
+  min-height: 100vh;
+}
+*/
+
+/* Backup: Blue Theme - Intensive bright gradient (COMMENTED FOR EASY REVERTING) */
+/*
+html.blue, body.blue {
+  background: linear-gradient(135deg,
+    #60a5fa 0%, #3b82f6 25%, #2563eb 50%, #1d4ed8 75%, #1e40af 100%
+  ) !important;
+  min-height: 100vh;
+}
+*/
 
 /* Ensure full viewport coverage */
 #root {
