@@ -10,9 +10,9 @@ html.yellow, body.yellow {
   min-height: 100vh;
 }
 
-/* Matcha Theme - Solid soft matcha green */  
+/* Matcha Theme - Solid matcha green exactly as requested */  
 html.matcha, body.matcha {
-  background: #c8e6c8 !important;  /* Solid soft matcha green */
+  background: #74A12E !important;  /* Exact matcha color from your image */
   min-height: 100vh;
 }
 
