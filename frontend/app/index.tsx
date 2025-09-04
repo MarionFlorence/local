@@ -396,7 +396,7 @@ export default function Index() {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor={colors.background} />
       <LinearGradient
-        colors={[colors.background, colors.primary + '20', colors.background]}
+        colors={[colors.background, colors.background + 'CC', colors.background]}
         style={styles.backgroundGradient}
       />
       
