@@ -125,7 +125,7 @@ const LandingPage = ({ onGetStarted }) => {
             </div>
             <span className={`text-2xl font-light transition-all duration-500 ${
               isOrangeMode 
-                ? 'text-slate-800' 
+                ? 'text-black' 
                 : 'text-slate-800'
             }`}>
               YellowMatcha dreamlist
