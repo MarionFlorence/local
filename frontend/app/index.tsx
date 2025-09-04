@@ -22,6 +22,8 @@ import { router } from 'expo-router';
 // Initialize MMKV storage
 const storage = new MMKV();
 
+const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL || 'http://localhost:8001';
+
 interface User {
   id: string;
   email: string;
