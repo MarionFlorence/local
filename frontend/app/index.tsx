@@ -52,21 +52,21 @@ export default function Index() {
     const currentTheme = user?.theme || theme;
     if (currentTheme === 'matcha') {
       return {
-        primary: '#7BA05B',
-        secondary: '#9BC578',
-        background: '#7BA05B', // Matcha green background
-        glass: 'rgba(155, 197, 120, 0.1)',
-        text: '#FFFFFF', // White text for contrast on green
-        accent: '#5C8A3F'
+        primary: '#5C8A3F',
+        secondary: '#7BA05B',
+        background: '#4A7C2C', // Much more intensive matcha green
+        glass: 'rgba(123, 160, 91, 0.15)',
+        text: '#FFFFFF',
+        accent: '#3D6B1F'
       };
     }
-    // Default yellow theme with green background
+    // Default yellow theme with intensive matcha green background
     return {
       primary: '#FFD700',
       secondary: '#FFEB3B',
-      background: '#7BA05B', // Green background like in the photo
+      background: '#4A7C2C', // More intensive matcha green like in photo
       glass: 'rgba(255, 235, 59, 0.1)',
-      text: '#FFFFFF', // White text for contrast on green
+      text: '#FFFFFF',
       accent: '#FFA500'
     };
   };
