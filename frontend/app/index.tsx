@@ -61,8 +61,8 @@ export default function Index() {
 
   const checkAuthStatus = async () => {
     try {
-      const token = await AsyncStorage.getItem('auth_token');
-      const userData = await AsyncStorage.getItem('user_data');
+      const token = storage.getString('auth_token');
+      const userData = storage.getString('user_data');
       
       if (token && userData) {
         setUser(JSON.parse(userData));
