@@ -10,14 +10,14 @@ html.yellow, body.yellow {
   min-height: 100vh;
 }
 
-/* Matcha Theme - Vibrant green gradient (keep as is) */  
+/* Matcha Theme - Softer green gradient with better readability */  
 html.matcha, body.matcha {
   background: linear-gradient(135deg,
-    #9aff9a 0%,     /* Bright light green */
-    #7fff00 25%,    /* Chartreuse green */
-    #32cd32 50%,    /* Lime green */
-    #228b22 75%,    /* Forest green */
-    #006400 100%    /* Dark green */
+    #e8f5e8 0%,     /* Very light green */
+    #c8e6c8 25%,    /* Soft light green */
+    #8bc34a 50%,    /* Matcha green */
+    #689f38 75%,    /* Medium green */
+    #388e3c 100%    /* Forest green */
   ) !important;
   min-height: 100vh;
 }
