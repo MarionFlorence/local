@@ -1,6 +1,12 @@
-/* Yellow Theme - Bright yellow from user's color swatch */
+/* Yellow Theme - Softer bright gradient with better readability */
 html.yellow, body.yellow {
-  background: #FFFF00 !important;  /* Pure bright yellow from your swatch */
+  background: linear-gradient(135deg, 
+    #fff9c4 0%,     /* Very light yellow */
+    #ffeb3b 25%,    /* Soft bright yellow */
+    #ffd700 50%,    /* Gold yellow */
+    #ffcc02 75%,    /* Medium yellow */
+    #ff9800 100%    /* Orange-yellow */
+  ) !important;
   min-height: 100vh;
 }
 
