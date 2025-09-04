@@ -89,8 +89,8 @@ export default function Index() {
       const response = await axios.post<AuthResponse>(`${BACKEND_URL}${endpoint}`, payload);
       
       // Store auth data
-      await AsyncStorage.setItem('auth_token', response.data.access_token);
-      await AsyncStorage.setItem('user_data', JSON.stringify(response.data.user));
+      storage.set('auth_token', response.data.access_token);
+      storage.set('user_data', JSON.stringify(response.data.user));
       
       setUser(response.data.user);
       setIsAuthenticated(true);
