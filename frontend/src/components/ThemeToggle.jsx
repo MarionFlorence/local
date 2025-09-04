@@ -1,10 +1,10 @@
 import React from 'react';
 import { Button } from './ui/button';
-import { Flame, Droplets } from 'lucide-react';
+import { Flame, Droplets, Zap, Leaf } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
 const ThemeToggle = () => {
-  const { theme, isOrangeMode, isBlueMode, toggleTheme } = useTheme();
+  const { theme, isYellowMode, isMatchaMode, toggleTheme } = useTheme();
 
   return (
     <Button
@@ -12,21 +12,26 @@ const ThemeToggle = () => {
       size="sm"
       onClick={toggleTheme}
       className={`relative overflow-hidden transition-all duration-500 rounded-full font-medium backdrop-blur-lg shadow-lg ${
-        isOrangeMode 
-          ? 'bg-white/40 border border-orange-200/50 text-slate-700 hover:bg-white/60 hover:text-slate-900' 
-          : 'bg-white/40 border border-blue-200/50 text-slate-700 hover:bg-white/60 hover:text-slate-900'
+        isYellowMode 
+          ? 'bg-white/40 border border-yellow-200/50 text-slate-700 hover:bg-white/60 hover:text-slate-900' 
+          : 'bg-white/40 border border-green-200/50 text-slate-700 hover:bg-white/60 hover:text-slate-900'
       }`}
     >
       <div className="flex items-center gap-2 transition-all duration-500">
-        {isOrangeMode ? (
+        {isYellowMode ? (
           <>
-            <Flame className="h-4 w-4 text-orange-500" />
-            <span className="hidden sm:inline text-sm">Orange</span>
+            <div className="relative">
+              {/* Green lemon on bright yellow background */}
+              <div className="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-500 flex items-center justify-center">
+                <div className="w-2 h-2 rounded-full bg-green-500"></div>
+              </div>
+            </div>
+            <span className="hidden sm:inline text-sm">Yellow</span>
           </>
         ) : (
           <>
-            <Droplets className="h-4 w-4 text-blue-500" />
-            <span className="hidden sm:inline text-sm">Blue</span>
+            <Leaf className="h-4 w-4 text-green-600" />
+            <span className="hidden sm:inline text-sm">Matcha</span>
           </>
         )}
       </div>
