@@ -210,8 +210,8 @@ export default function Index() {
       fontSize: 16,
       borderWidth: 1,
       borderColor: `${colors.primary}40`,
-      backgroundColor: 'rgba(255, 255, 255, 0.8)',
-      color: colors.text,
+      backgroundColor: 'rgba(255, 255, 255, 0.95)',
+      color: '#333333',
     },
     themeSelector: {
       flexDirection: 'row',
