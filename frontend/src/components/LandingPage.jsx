@@ -162,11 +162,15 @@ const LandingPage = ({ onGetStarted }) => {
             Social Wishlist Platform
           </Badge>
           
-          <h1 className={`text-5xl md:text-6xl font-light mb-8 leading-tight tracking-wide transition-all duration-500 text-slate-900`}>
+          <h1 className={`text-5xl md:text-6xl font-light mb-8 leading-tight tracking-wide transition-all duration-500 ${
+            isOrangeMode ? 'text-black' : 'text-slate-900'
+          }`}>
             {t('heroTitle')} - Share Your Dreams
           </h1>
           
-          <p className={`text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed font-light transition-all duration-500 text-slate-600`}>
+          <p className={`text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed font-light transition-all duration-500 ${
+            isOrangeMode ? 'text-gray-800' : 'text-slate-600'
+          }`}>
             Create and share your dream lists, let friends and family help make them come true
           </p>
           
