@@ -54,19 +54,19 @@ export default function Index() {
       return {
         primary: '#7BA05B',
         secondary: '#9BC578',
-        background: '#F0F4EC',
+        background: '#7BA05B', // Matcha green background
         glass: 'rgba(155, 197, 120, 0.1)',
-        text: '#2D4A22',
+        text: '#FFFFFF', // White text for contrast on green
         accent: '#5C8A3F'
       };
     }
-    // Default yellow theme
+    // Default yellow theme with green background
     return {
       primary: '#FFD700',
       secondary: '#FFEB3B',
-      background: '#FFFBEC',
+      background: '#7BA05B', // Green background like in the photo
       glass: 'rgba(255, 235, 59, 0.1)',
-      text: '#333333',
+      text: '#FFFFFF', // White text for contrast on green
       accent: '#FFA500'
     };
   };
