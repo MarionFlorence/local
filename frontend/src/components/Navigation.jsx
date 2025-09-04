@@ -58,13 +58,20 @@ const Navigation = ({ activeView, onViewChange }) => {
           <div className="flex items-center gap-3">
             <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${
               isOrangeMode 
-                ? 'bg-gradient-to-br from-orange-500 to-orange-600' 
-                : 'bg-gradient-to-br from-blue-500 to-blue-600'
+                ? 'bg-gradient-to-br from-yellow-500 to-yellow-600' 
+                : 'bg-gradient-to-br from-green-500 to-green-600'
             }`}>
-              <Heart className="h-5 w-5 text-white" />
+              {/* Green lemon or leaf icon */}
+              {isOrangeMode ? (
+                <div className="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center">
+                  <div className="w-1.5 h-1.5 rounded-full bg-yellow-300"></div>
+                </div>
+              ) : (
+                <Heart className="h-5 w-5 text-white" />
+              )}
             </div>
             <span className="text-xl font-light transition-all duration-500 text-slate-800">
-              DreamShare
+              YellowMatcha dreamlist
             </span>
           </div>
 
