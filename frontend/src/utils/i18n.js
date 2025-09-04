@@ -162,8 +162,10 @@ const translations = {
     notifications: 'Notifications',
     
     // Theme
-    orange: 'Orange',
-    blue: 'Blue',
+    orange: 'Yellow',
+    blue: 'Matcha',
+    yellow: 'Yellow',
+    matcha: 'Matcha',
     
     // Upgrade
     upgrade: 'Upgrade'
