@@ -2,7 +2,7 @@ import React from 'react';
 import { Button } from './ui/button';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
-import { Heart, Shield, Share2, MessageCircle, BarChart3, ArrowRight, Star } from 'lucide-react';
+import { Heart, Shield, Share2, MessageCircle, BarChart3, ArrowRight, Star, Leaf } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../utils/i18n';
 import { useTheme } from '../contexts/ThemeContext';
