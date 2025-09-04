@@ -1,16 +1,16 @@
-/* Yellow Theme - Very bright vibrant gradient */
+/* Yellow Theme - Softer bright gradient with better readability */
 html.yellow, body.yellow {
   background: linear-gradient(135deg, 
-    #ffff00 0%,     /* Pure bright yellow */
-    #ffed4e 25%,    /* Bright yellow */
+    #fff9c4 0%,     /* Very light yellow */
+    #ffeb3b 25%,    /* Soft bright yellow */
     #ffd700 50%,    /* Gold yellow */
-    #ffb300 75%,    /* Deep yellow */
-    #ff8c00 100%    /* Orange-yellow */
+    #ffcc02 75%,    /* Medium yellow */
+    #ff9800 100%    /* Orange-yellow */
   ) !important;
   min-height: 100vh;
 }
 
-/* Matcha Theme - Vibrant green gradient */  
+/* Matcha Theme - Vibrant green gradient (keep as is) */  
 html.matcha, body.matcha {
   background: linear-gradient(135deg,
     #9aff9a 0%,     /* Bright light green */
