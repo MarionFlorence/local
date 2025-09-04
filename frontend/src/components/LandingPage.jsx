@@ -107,21 +107,28 @@ const LandingPage = ({ onGetStarted }) => {
           : 'bg-white/40 border-b border-blue-200/30'
       }`}>
         <div className="container mx-auto px-4 py-6 flex items-center justify-between">
-          {/* Beautiful Orange Round Logo */}
+          {/* Beautiful YellowMatcha Logo with Green Lemon */}
           <div className="flex items-center gap-3">
             <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg ${
               isOrangeMode 
-                ? 'bg-gradient-to-br from-orange-400 to-orange-600' 
-                : 'bg-gradient-to-br from-blue-400 to-blue-600'
+                ? 'bg-gradient-to-br from-yellow-400 to-yellow-500' 
+                : 'bg-gradient-to-br from-green-400 to-green-600'
             }`}>
-              <Heart className="h-6 w-6 text-white" />
+              {/* Green lemon icon on yellow background or leaf on green background */}
+              {isOrangeMode ? (
+                <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
+                  <div className="w-2 h-2 rounded-full bg-yellow-300"></div>
+                </div>
+              ) : (
+                <Leaf className="h-6 w-6 text-white" />
+              )}
             </div>
             <span className={`text-2xl font-light transition-all duration-500 ${
               isOrangeMode 
                 ? 'text-slate-800' 
                 : 'text-slate-800'
             }`}>
-              DreamShare
+              YellowMatcha dreamlist
             </span>
           </div>
           
