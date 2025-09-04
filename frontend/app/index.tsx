@@ -19,7 +19,8 @@ import axios from 'axios';
 import { MMKV } from 'react-native-mmkv';
 import { router } from 'expo-router';
 
-const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL || 'http://localhost:8001';
+// Initialize MMKV storage
+const storage = new MMKV();
 
 interface User {
   id: string;
