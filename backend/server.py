@@ -629,6 +629,11 @@ async def get_shared_wishlist(share_url: str):
     
     return Wishlist(**wishlist)
 
+# Health check
+@api_router.get("/health")
+async def health_check():
+    return {"status": "healthy", "service": "WishLoop API"}
+
 # Include API router
 app.include_router(api_router)
 
@@ -638,8 +643,3 @@ app.mount("/socket.io", socket_app)
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
-
-# Health check
-@api_router.get("/health")
-async def health_check():
-    return {"status": "healthy", "service": "WishLoop API"}
