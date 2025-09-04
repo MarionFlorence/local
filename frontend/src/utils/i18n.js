@@ -334,8 +334,10 @@ const translations = {
     notifications: 'Сповіщення',
     
     // Theme
-    orange: 'Помаранчевий',
-    blue: 'Синій',
+    orange: 'Жовтий',
+    blue: 'Матча',
+    yellow: 'Жовтий',
+    matcha: 'Матча',
     
     // Upgrade
     upgrade: 'Оновити'
