@@ -119,8 +119,8 @@ export default function Index() {
 
   const handleLogout = async () => {
     try {
-      await AsyncStorage.removeItem('auth_token');
-      await AsyncStorage.removeItem('user_data');
+      storage.delete('auth_token');
+      storage.delete('user_data');
       setUser(null);
       setIsAuthenticated(false);
       setEmail('');
