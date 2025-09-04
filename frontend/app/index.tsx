@@ -405,7 +405,7 @@ export default function Index() {
       >
         <ScrollView contentContainerStyle={styles.scrollContainer}>
           <View style={styles.logoContainer}>
-            <Text style={styles.logoText}>WishLoop</Text>
+            <Text style={styles.logoText}>YellowMatcha dreamlist</Text>
             <Text style={styles.tagline}>
               {language === 'uk' ? 'Соціальна платформа бажань' : 'Social Wishlist Platform'}
             </Text>
