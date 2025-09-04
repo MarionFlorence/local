@@ -158,13 +158,14 @@ export default function Index() {
       marginBottom: 40,
     },
     logoText: {
-      fontSize: 48,
+      fontSize: 42,
       fontWeight: 'bold',
       color: colors.text,
-      textShadowColor: colors.primary,
+      textShadowColor: 'rgba(0,0,0,0.3)',
       textShadowOffset: { width: 2, height: 2 },
       textShadowRadius: 8,
       marginBottom: 8,
+      textAlign: 'center',
     },
     tagline: {
       fontSize: 16,
