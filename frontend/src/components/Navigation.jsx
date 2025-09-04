@@ -70,7 +70,9 @@ const Navigation = ({ activeView, onViewChange }) => {
                 <Heart className="h-5 w-5 text-white" />
               )}
             </div>
-            <span className="text-xl font-light transition-all duration-500 text-slate-800">
+            <span className={`text-xl font-light transition-all duration-500 ${
+              isOrangeMode ? 'text-black' : 'text-slate-800'
+            }`}>
               YellowMatcha dreamlist
             </span>
           </div>
