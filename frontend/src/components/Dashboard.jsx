@@ -175,7 +175,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                       Total Value
                     </p>
                     <p className={`text-3xl font-light mt-1 ${
-                      isDarkMode ? 'text-white' : 'text-slate-900'
+                      isDarkMode ? 'text-black' : 'text-slate-900'
                     }`}>
                       ${totalStats.totalValue.toLocaleString()}
                     </p>
