@@ -104,7 +104,11 @@ const Navigation = ({ activeView, onViewChange }) => {
             </Button>
 
             {/* Theme & Language */}
-            <ThemeToggle />
+            {/* Theme and Sound Controls */}
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <SoundToggle />
+            </div>
             <LanguageSwitcher />
 
             {/* Subscription Badge & Upgrade */}
