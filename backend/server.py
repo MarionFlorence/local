@@ -135,7 +135,7 @@ class ContributionCreate(BaseModel):
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "MOON Dreamlist API - Collaborative Dreams Ready!"}
 
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):
@@ -148,6 +148,157 @@ async def create_status_check(input: StatusCheckCreate):
 async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
+
+# Collaborative Dreams API Endpoints
+
+@api_router.post("/collaborative-dreams", response_model=CollaborativeDream)
+async def create_collaborative_dream(dream_data: CollaborativeDreamCreate):
+    """Create a new collaborative dream"""
+    dream_dict = dream_data.dict()
+    
+    # Convert DreamItemCreate to DreamItem with generated IDs
+    items = []
+    total_value = 0.0
+    for item_data in dream_dict.get('items', []):
+        item = DreamItem(**item_data)
+        items.append(item)
+        total_value += item.price
+    
+    # Create creator as first participant
+    creator_participant = Participant(
+        userId=dream_dict['creatorUserId'],
+        username=dream_dict['creatorUsername'],
+        email=f"{dream_dict['creatorUsername']}@example.com",  # This should come from user data
+        avatar=f"https://api.dicebear.com/7.x/avataaars/svg?seed={dream_dict['creatorUsername']}",
+        role=ParticipantRole.CREATOR
+    )
+    
+    dream_obj = CollaborativeDream(
+        **{k: v for k, v in dream_dict.items() if k != 'items'},
+        items=items,
+        participants=[creator_participant],
+        totalValue=total_value
+    )
+    
+    result = await db.collaborative_dreams.insert_one(dream_obj.dict())
+    dream_obj.id = str(result.inserted_id) if hasattr(result, 'inserted_id') else dream_obj.id
+    
+    return dream_obj
+
+@api_router.get("/collaborative-dreams", response_model=List[CollaborativeDream])
+async def get_collaborative_dreams(userId: Optional[str] = None):
+    """Get all collaborative dreams or filter by user participation"""
+    query = {}
+    if userId:
+        query = {"$or": [
+            {"creatorUserId": userId},
+            {"participants.userId": userId}
+        ]}
+    
+    dreams = await db.collaborative_dreams.find(query).to_list(1000)
+    return [CollaborativeDream(**dream) for dream in dreams]
+
+@api_router.get("/collaborative-dreams/{dream_id}", response_model=CollaborativeDream)
+async def get_collaborative_dream(dream_id: str):
+    """Get a specific collaborative dream"""
+    dream = await db.collaborative_dreams.find_one({"id": dream_id})
+    if not dream:
+        raise HTTPException(status_code=404, detail="Collaborative dream not found")
+    return CollaborativeDream(**dream)
+
+@api_router.post("/collaborative-dreams/{dream_id}/invite")
+async def invite_to_collaborative_dream(dream_id: str, invitation_data: InvitationCreate):
+    """Send invitation to join collaborative dream"""
+    # Check if dream exists
+    dream = await db.collaborative_dreams.find_one({"id": dream_id})
+    if not dream:
+        raise HTTPException(status_code=404, detail="Collaborative dream not found")
+    
+    # Create invitation
+    invitation = Invitation(**invitation_data.dict())
+    await db.invitations.insert_one(invitation.dict())
+    
+    return {"message": "Invitation sent successfully", "invitationId": invitation.id}
+
+@api_router.get("/invitations/{user_id}", response_model=List[Invitation])
+async def get_user_invitations(user_id: str):
+    """Get all invitations for a user"""
+    invitations = await db.invitations.find({
+        "$or": [
+            {"inviteeEmail": user_id},  # Assuming user_id could be email
+            {"inviteeUsername": user_id}
+        ]
+    }).to_list(1000)
+    return [Invitation(**inv) for inv in invitations]
+
+@api_router.post("/invitations/{invitation_id}/respond")
+async def respond_to_invitation(invitation_id: str, accept: bool):
+    """Accept or decline an invitation"""
+    invitation = await db.invitations.find_one({"id": invitation_id})
+    if not invitation:
+        raise HTTPException(status_code=404, detail="Invitation not found")
+    
+    status = InvitationStatus.ACCEPTED if accept else InvitationStatus.DECLINED
+    update_data = {
+        "status": status,
+        "respondedAt": datetime.now(timezone.utc).isoformat()
+    }
+    
+    await db.invitations.update_one(
+        {"id": invitation_id},
+        {"$set": update_data}
+    )
+    
+    if accept:
+        # Add participant to the collaborative dream
+        dream = await db.collaborative_dreams.find_one({"id": invitation['dreamId']})
+        if dream:
+            new_participant = Participant(
+                userId=invitation['inviteeUsername'] or invitation['inviteeEmail'],
+                username=invitation['inviteeUsername'] or "User",
+                email=invitation['inviteeEmail'],
+                avatar=f"https://api.dicebear.com/7.x/avataaars/svg?seed={invitation['inviteeEmail']}",
+                role=ParticipantRole.COLLABORATOR
+            )
+            
+            await db.collaborative_dreams.update_one(
+                {"id": invitation['dreamId']},
+                {"$push": {"participants": new_participant.dict()}}
+            )
+    
+    return {"message": "Invitation response recorded successfully"}
+
+@api_router.post("/collaborative-dreams/{dream_id}/contribute")
+async def contribute_to_collaborative_dream(dream_id: str, contribution: ContributionCreate):
+    """Add contribution to collaborative dream shared pool"""
+    dream = await db.collaborative_dreams.find_one({"id": dream_id})
+    if not dream:
+        raise HTTPException(status_code=404, detail="Collaborative dream not found")
+    
+    # Update dream's shared pool and contributed value
+    new_contributed_value = dream.get('contributedValue', 0) + contribution.amount
+    new_shared_pool = dream.get('sharedPool', 0) + contribution.amount
+    
+    await db.collaborative_dreams.update_one(
+        {"id": dream_id},
+        {
+            "$set": {
+                "contributedValue": new_contributed_value,
+                "sharedPool": new_shared_pool,
+                "updatedAt": datetime.now(timezone.utc).isoformat()
+            }
+        }
+    )
+    
+    # Update participant's contribution amount
+    await db.collaborative_dreams.update_one(
+        {"id": dream_id, "participants.userId": contribution.userId},
+        {
+            "$inc": {"participants.$.contributedAmount": contribution.amount}
+        }
+    )
+    
+    return {"message": "Contribution added successfully", "newTotal": new_contributed_value}
 
 # Include the router in the main app
 app.include_router(api_router)
