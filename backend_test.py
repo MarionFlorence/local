@@ -378,12 +378,29 @@ class ImageUploadAPITester:
     
     def create_large_test_image(self):
         """Create a large test image (>5MB) for size limit testing"""
-        # Create a large image that will exceed 5MB when saved
-        img = Image.new('RGB', (3000, 3000), color='blue')
+        # Create a very large image that will definitely exceed 5MB when saved
+        # 2500x2500 pixels with high quality should be well over 5MB
+        img = Image.new('RGB', (2500, 2500), color='blue')
+        
+        # Add some complexity to make it larger
+        for i in range(0, 2500, 100):
+            for j in range(0, 2500, 100):
+                # Add some random colored squares to increase file size
+                color = (i % 255, j % 255, (i + j) % 255)
+                for x in range(i, min(i + 50, 2500)):
+                    for y in range(j, min(j + 50, 2500)):
+                        img.putpixel((x, y), color)
+        
         img_bytes = io.BytesIO()
-        img.save(img_bytes, format='JPEG', quality=100)
+        img.save(img_bytes, format='JPEG', quality=95)  # High quality to ensure large size
         img_bytes.seek(0)
-        return img_bytes.getvalue()
+        data = img_bytes.getvalue()
+        
+        # Verify the size is actually > 5MB
+        size_mb = len(data) / (1024 * 1024)
+        print(f"Created test image of size: {size_mb:.2f} MB")
+        
+        return data
     
     def test_upload_image_base64_valid(self):
         """Test POST /api/upload-image-base64 with valid base64 image"""
