@@ -141,7 +141,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
               <Button
                 variant="ghost"
                 onClick={() => setShowNotifications(true)}
-                className="relative rounded-full p-3 transition-all duration-500 transform hover:scale-105 text-white/70 hover:text-white hover:bg-white/20"
+                className="relative rounded-full p-3 transition-all duration-500 transform hover:scale-105 text-black/70 hover:text-black hover:bg-black/10"
               >
                 <Bell className="h-5 w-5" />
                 <Badge className="absolute -top-1 -right-1 w-5 h-5 p-0 text-xs bg-red-500 text-white flex items-center justify-center">
