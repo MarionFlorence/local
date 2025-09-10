@@ -306,6 +306,69 @@ async def contribute_to_collaborative_dream(dream_id: str, contribution: Contrib
     
     return {"message": "Contribution added successfully", "newTotal": new_contributed_value}
 
+@api_router.post("/upload-image")
+async def upload_image(file: UploadFile = File(...)):
+    """Upload image for dreams"""
+    # Validate file type
+    if not file.content_type or not file.content_type.startswith('image/'):
+        raise HTTPException(status_code=400, detail="File must be an image")
+    
+    # Validate file size (5MB limit)
+    file_content = await file.read()
+    if len(file_content) > 5 * 1024 * 1024:  # 5MB
+        raise HTTPException(status_code=400, detail="File size must be less than 5MB")
+    
+    # Generate unique filename
+    file_extension = file.filename.split('.')[-1].lower() if '.' in file.filename else 'jpg'
+    unique_filename = f"{str(uuid.uuid4())}.{file_extension}"
+    file_path = UPLOAD_DIR / unique_filename
+    
+    # Save file
+    with open(file_path, "wb") as f:
+        f.write(file_content)
+    
+    # Return URL for the uploaded image
+    image_url = f"/uploads/{unique_filename}"
+    return {"imageUrl": image_url, "filename": unique_filename}
+
+@api_router.post("/upload-image-base64")
+async def upload_image_base64(image_data: dict):
+    """Upload image as base64 for dreams"""
+    try:
+        # Extract base64 data
+        base64_data = image_data.get("imageData")
+        filename = image_data.get("filename", "image.jpg")
+        
+        if not base64_data:
+            raise HTTPException(status_code=400, detail="No image data provided")
+        
+        # Remove data URL prefix if present
+        if base64_data.startswith("data:image"):
+            base64_data = base64_data.split(",")[1]
+        
+        # Decode base64
+        image_bytes = base64.b64decode(base64_data)
+        
+        # Validate file size (5MB limit)
+        if len(image_bytes) > 5 * 1024 * 1024:  # 5MB
+            raise HTTPException(status_code=400, detail="File size must be less than 5MB")
+        
+        # Generate unique filename
+        file_extension = filename.split('.')[-1].lower() if '.' in filename else 'jpg'
+        unique_filename = f"{str(uuid.uuid4())}.{file_extension}"
+        file_path = UPLOAD_DIR / unique_filename
+        
+        # Save file
+        with open(file_path, "wb") as f:
+            f.write(image_bytes)
+        
+        # Return URL for the uploaded image
+        image_url = f"/uploads/{unique_filename}"
+        return {"imageUrl": image_url, "filename": unique_filename}
+        
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Error processing image: {str(e)}")
+
 # Include the router in the main app
 app.include_router(api_router)
 
