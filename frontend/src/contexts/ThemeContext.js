@@ -55,7 +55,7 @@ export const ThemeProvider = ({ children }) => {
   const setYellowTheme = () => setTheme('yellow');
   const setMatchaTheme = () => setTheme('matcha');
   const setWhiteTheme = () => setTheme('white');
-  const setPinkTheme = () => setTheme('pink');
+  const setSakuraTheme = () => setTheme('sakura');
 
   return (
     <ThemeContext.Provider value={{ 
