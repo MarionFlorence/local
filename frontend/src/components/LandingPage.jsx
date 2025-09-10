@@ -14,7 +14,7 @@ const LandingPage = ({ onGetStarted }) => {
   const { language } = useLanguage();
   const { t } = useTranslation(language);
   const { user } = useAuth();
-  const { theme, isOrangeMode, isBlueMode } = useTheme();
+  const { theme, isOrangeMode, isBlueMode, isPinkMode } = useTheme();
 
   const features = [
     {
