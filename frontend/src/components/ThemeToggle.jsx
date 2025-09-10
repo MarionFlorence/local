@@ -1,10 +1,10 @@
 import React from 'react';
 import { Button } from './ui/button';
-import { Flame, Droplets, Zap, Leaf } from 'lucide-react';
+import { Flame, Droplets, Zap, Leaf, Circle } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
 const ThemeToggle = () => {
-  const { theme, isYellowMode, isMatchaMode, toggleTheme } = useTheme();
+  const { theme, isYellowMode, isMatchaMode, isWhiteMode, toggleTheme } = useTheme();
 
   return (
     <Button
@@ -12,13 +12,20 @@ const ThemeToggle = () => {
       size="sm"
       onClick={toggleTheme}
       className={`relative overflow-hidden transition-all duration-500 rounded-full font-medium backdrop-blur-lg shadow-lg ${
-        isYellowMode 
+        isWhiteMode
+          ? 'bg-gray-100/80 border border-gray-300/50 text-slate-800 hover:bg-gray-200/80 hover:text-slate-900'
+          : isYellowMode 
           ? 'bg-white/40 border border-yellow-200/50 text-slate-700 hover:bg-white/60 hover:text-slate-900' 
           : 'bg-white/40 border border-green-200/50 text-slate-700 hover:bg-white/60 hover:text-slate-900'
       }`}
     >
       <div className="flex items-center gap-2 transition-all duration-500">
-        {isYellowMode ? (
+        {isWhiteMode ? (
+          <>
+            <Circle className="h-4 w-4 text-gray-600 fill-white stroke-2" />
+            <span className="hidden sm:inline text-sm">White</span>
+          </>
+        ) : isYellowMode ? (
           <>
             <div className="relative">
               {/* Green lemon on bright yellow background */}
