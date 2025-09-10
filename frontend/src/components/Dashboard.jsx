@@ -13,7 +13,7 @@ import DonationModal from './DonationModal';
 import NotificationCenter from './NotificationCenter';
 import CategoryManager from './CategoryManager';
 
-const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
+const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile, onViewCollaborativeDreams }) => {
   const { language } = useLanguage();
   const { t } = useTranslation(language);
   const { theme, isDarkMode, isOrangeMode, isBlueMode } = useTheme();
