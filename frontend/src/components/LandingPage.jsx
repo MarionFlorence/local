@@ -107,24 +107,29 @@ const LandingPage = ({ onGetStarted }) => {
           : 'bg-white/40 border-b border-blue-200/30'
       }`}>
         <div className="container mx-auto px-4 py-6 flex items-center justify-between">
-          {/* Beautiful MOON Logo with Green Lemon */}
+          {/* Beautiful MOON Logo with Pink Moon */}
           <div className="flex items-center gap-3">
             <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg ${
-              isOrangeMode 
-                ? 'bg-gradient-to-br from-yellow-400 to-yellow-500' 
-                : 'bg-gradient-to-br from-green-400 to-green-600'
+              isPinkMode 
+                ? 'bg-gradient-to-br from-pink-400 to-pink-600' 
+                : 'bg-gradient-to-br from-gray-100 to-gray-200 border border-pink-200'
             }`}>
-              {/* Green lemon icon on yellow background or leaf on green background */}
-              {isOrangeMode ? (
-                <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
-                  <div className="w-2 h-2 rounded-full bg-yellow-300"></div>
+              {/* Pink moon icon */}
+              <div className={`relative transition-all duration-500 ${
+                isPinkMode ? 'text-white' : 'text-pink-500'
+              }`}>
+                {/* Crescent moon shape */}
+                <div className={`w-6 h-6 rounded-full ${
+                  isPinkMode ? 'bg-white/30' : 'bg-pink-400'
+                } relative overflow-hidden`}>
+                  <div className={`absolute top-1 right-1 w-4 h-4 rounded-full ${
+                    isPinkMode ? 'bg-pink-500' : 'bg-white'
+                  }`}></div>
                 </div>
-              ) : (
-                <Leaf className="h-6 w-6 text-white" />
-              )}
+              </div>
             </div>
             <span className={`text-2xl font-light transition-all duration-500 ${
-              isOrangeMode 
+              isPinkMode 
                 ? 'text-black' 
                 : 'text-black'
             }`}>
