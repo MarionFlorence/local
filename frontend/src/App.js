@@ -58,6 +58,10 @@ const AppContent = () => {
     setCurrentView('public-profile');
   };
 
+  const handleViewCollaborativeDreams = () => {
+    setCurrentView('collaborative-dreams');
+  };
+
   const handleEditWishlist = () => {
     // This would open an edit wishlist modal/form
     console.log('Editing wishlist...');
