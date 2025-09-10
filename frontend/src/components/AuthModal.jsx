@@ -80,7 +80,7 @@ const AuthModal = ({ onClose }) => {
             <Heart className="h-10 w-10 text-white" />
           </div>
           <CardTitle className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">
-            YellowMatcha dreamlist
+            MIZUKI dreamlist
           </CardTitle>
         </CardHeader>
         
