@@ -8,6 +8,10 @@ import requests
 import json
 import uuid
 from datetime import datetime
+import base64
+import io
+from PIL import Image
+import os
 
 # Backend URL from frontend/.env
 BASE_URL = "https://wishful-moon.preview.emergentagent.com/api"
