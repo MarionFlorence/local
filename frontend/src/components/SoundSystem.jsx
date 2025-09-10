@@ -326,4 +326,4 @@ export const useCosmicSounds = () => {
   };
 };
 
-export { SoundProvider, SoundToggle, useCosmicSounds, useSounds };
+// Default export removed - using named exports only
