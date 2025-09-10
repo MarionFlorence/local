@@ -351,7 +351,309 @@ class CollaborativeDreamsAPITester:
         
         return passed == total
 
-if __name__ == "__main__":
-    tester = CollaborativeDreamsAPITester()
-    success = tester.run_all_tests()
-    exit(0 if success else 1)
+class ImageUploadAPITester:
+    def __init__(self):
+        self.session = requests.Session()
+        self.results = []
+        self.uploaded_files = []  # Track uploaded files for cleanup
+        
+    def log_result(self, test_name, success, message, response_data=None):
+        """Log test result"""
+        status = "✅ PASS" if success else "❌ FAIL"
+        print(f"{status} {test_name}: {message}")
+        self.results.append({
+            "test": test_name,
+            "success": success,
+            "message": message,
+            "response_data": response_data
+        })
+    
+    def create_test_image(self, width=100, height=100, format='JPEG'):
+        """Create a small test image in memory"""
+        img = Image.new('RGB', (width, height), color='red')
+        img_bytes = io.BytesIO()
+        img.save(img_bytes, format=format)
+        img_bytes.seek(0)
+        return img_bytes.getvalue()
+    
+    def create_large_test_image(self):
+        """Create a large test image (>5MB) for size limit testing"""
+        # Create a large image that will exceed 5MB when saved
+        img = Image.new('RGB', (3000, 3000), color='blue')
+        img_bytes = io.BytesIO()
+        img.save(img_bytes, format='JPEG', quality=100)
+        img_bytes.seek(0)
+        return img_bytes.getvalue()
+    
+    def test_upload_image_base64_valid(self):
+        """Test POST /api/upload-image-base64 with valid base64 image"""
+        try:
+            # Create test image
+            image_data = self.create_test_image()
+            base64_data = base64.b64encode(image_data).decode('utf-8')
+            
+            payload = {
+                "imageData": f"data:image/jpeg;base64,{base64_data}",
+                "filename": "test_image.jpg"
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/upload-image-base64",
+                json=payload,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                if "imageUrl" in data and "filename" in data:
+                    self.uploaded_files.append(data["filename"])
+                    self.log_result("Upload Base64 Image - Valid", True, 
+                                  f"Image uploaded successfully: {data['imageUrl']}, filename: {data['filename']}")
+                    return True, data
+                else:
+                    self.log_result("Upload Base64 Image - Valid", False, f"Missing required fields in response: {data}")
+                    return False, None
+            else:
+                self.log_result("Upload Base64 Image - Valid", False, 
+                              f"HTTP {response.status_code}: {response.text}")
+                return False, None
+        except Exception as e:
+            self.log_result("Upload Base64 Image - Valid", False, f"Error: {str(e)}")
+            return False, None
+    
+    def test_upload_image_base64_invalid_data(self):
+        """Test POST /api/upload-image-base64 with invalid data"""
+        try:
+            # Test with no image data
+            payload = {"filename": "test.jpg"}
+            
+            response = self.session.post(
+                f"{BASE_URL}/upload-image-base64",
+                json=payload,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if response.status_code == 400:
+                self.log_result("Upload Base64 Image - Invalid Data", True, 
+                              "Correctly rejected request with no image data (400)")
+                return True
+            else:
+                self.log_result("Upload Base64 Image - Invalid Data", False, 
+                              f"Expected 400, got {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Upload Base64 Image - Invalid Data", False, f"Error: {str(e)}")
+            return False
+    
+    def test_upload_image_base64_size_limit(self):
+        """Test POST /api/upload-image-base64 with file >5MB"""
+        try:
+            # Create large image
+            large_image_data = self.create_large_test_image()
+            base64_data = base64.b64encode(large_image_data).decode('utf-8')
+            
+            payload = {
+                "imageData": f"data:image/jpeg;base64,{base64_data}",
+                "filename": "large_test_image.jpg"
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/upload-image-base64",
+                json=payload,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if response.status_code == 400 and "5MB" in response.text:
+                self.log_result("Upload Base64 Image - Size Limit", True, 
+                              "Correctly rejected large file (>5MB)")
+                return True
+            else:
+                self.log_result("Upload Base64 Image - Size Limit", False, 
+                              f"Expected 400 with size limit error, got {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Upload Base64 Image - Size Limit", False, f"Error: {str(e)}")
+            return False
+    
+    def test_upload_image_multipart_valid(self):
+        """Test POST /api/upload-image with valid multipart file"""
+        try:
+            # Create test image
+            image_data = self.create_test_image()
+            
+            files = {
+                'file': ('test_upload.jpg', image_data, 'image/jpeg')
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/upload-image",
+                files=files
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                if "imageUrl" in data and "filename" in data:
+                    self.uploaded_files.append(data["filename"])
+                    self.log_result("Upload Multipart Image - Valid", True, 
+                                  f"Image uploaded successfully: {data['imageUrl']}, filename: {data['filename']}")
+                    return True, data
+                else:
+                    self.log_result("Upload Multipart Image - Valid", False, f"Missing required fields in response: {data}")
+                    return False, None
+            else:
+                self.log_result("Upload Multipart Image - Valid", False, 
+                              f"HTTP {response.status_code}: {response.text}")
+                return False, None
+        except Exception as e:
+            self.log_result("Upload Multipart Image - Valid", False, f"Error: {str(e)}")
+            return False, None
+    
+    def test_upload_image_multipart_invalid_type(self):
+        """Test POST /api/upload-image with non-image file"""
+        try:
+            # Create a text file instead of image
+            text_data = b"This is not an image file"
+            
+            files = {
+                'file': ('test.txt', text_data, 'text/plain')
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/upload-image",
+                files=files
+            )
+            
+            if response.status_code == 400 and "image" in response.text.lower():
+                self.log_result("Upload Multipart Image - Invalid Type", True, 
+                              "Correctly rejected non-image file")
+                return True
+            else:
+                self.log_result("Upload Multipart Image - Invalid Type", False, 
+                              f"Expected 400 with image type error, got {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Upload Multipart Image - Invalid Type", False, f"Error: {str(e)}")
+            return False
+    
+    def test_upload_image_multipart_size_limit(self):
+        """Test POST /api/upload-image with file >5MB"""
+        try:
+            # Create large image
+            large_image_data = self.create_large_test_image()
+            
+            files = {
+                'file': ('large_test.jpg', large_image_data, 'image/jpeg')
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/upload-image",
+                files=files
+            )
+            
+            if response.status_code == 400 and "5MB" in response.text:
+                self.log_result("Upload Multipart Image - Size Limit", True, 
+                              "Correctly rejected large file (>5MB)")
+                return True
+            else:
+                self.log_result("Upload Multipart Image - Size Limit", False, 
+                              f"Expected 400 with size limit error, got {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Upload Multipart Image - Size Limit", False, f"Error: {str(e)}")
+            return False
+    
+    def test_static_file_access(self):
+        """Test access to uploaded files via /uploads/ static route"""
+        # First upload an image to test static access
+        success, upload_data = self.test_upload_image_base64_valid()
+        if not success or not upload_data:
+            self.log_result("Static File Access", False, "Could not upload test image for static access test")
+            return False
+        
+        try:
+            # Try to access the uploaded file
+            image_url = upload_data["imageUrl"]
+            full_url = f"https://wishful-moon.preview.emergentagent.com{image_url}"
+            
+            response = self.session.get(full_url)
+            
+            if response.status_code == 200:
+                # Check if it's actually an image by checking content type
+                content_type = response.headers.get('content-type', '')
+                if content_type.startswith('image/'):
+                    self.log_result("Static File Access", True, 
+                                  f"Successfully accessed uploaded image at {image_url}")
+                    return True
+                else:
+                    self.log_result("Static File Access", False, 
+                                  f"File accessible but wrong content type: {content_type}")
+                    return False
+            else:
+                self.log_result("Static File Access", False, 
+                              f"Could not access uploaded file: HTTP {response.status_code}")
+                return False
+        except Exception as e:
+            self.log_result("Static File Access", False, f"Error accessing static file: {str(e)}")
+            return False
+    
+    def test_uploads_directory_creation(self):
+        """Test that uploads directory is created and accessible"""
+        try:
+            # This is more of a backend verification - we'll test by uploading and checking
+            success, upload_data = self.test_upload_image_multipart_valid()
+            if success and upload_data:
+                self.log_result("Uploads Directory Creation", True, 
+                              "Uploads directory working correctly (file uploaded successfully)")
+                return True
+            else:
+                self.log_result("Uploads Directory Creation", False, 
+                              "Could not verify uploads directory (upload failed)")
+                return False
+        except Exception as e:
+            self.log_result("Uploads Directory Creation", False, f"Error: {str(e)}")
+            return False
+    
+    def run_all_tests(self):
+        """Run all image upload tests"""
+        print("🖼️  Starting Image Upload API Tests")
+        print(f"Testing against: {BASE_URL}")
+        print("=" * 60)
+        
+        # Run tests in logical order
+        tests = [
+            self.test_upload_image_base64_valid,
+            self.test_upload_image_base64_invalid_data,
+            self.test_upload_image_base64_size_limit,
+            self.test_upload_image_multipart_valid,
+            self.test_upload_image_multipart_invalid_type,
+            self.test_upload_image_multipart_size_limit,
+            self.test_static_file_access,
+            self.test_uploads_directory_creation
+        ]
+        
+        for test in tests:
+            if test.__name__ == 'test_upload_image_base64_valid' or test.__name__ == 'test_upload_image_multipart_valid':
+                # These tests return data, handle differently
+                test()
+            else:
+                test()
+            print()  # Add spacing between tests
+        
+        # Summary
+        passed = sum(1 for result in self.results if result["success"])
+        total = len(self.results)
+        
+        print("=" * 60)
+        print(f"📊 IMAGE UPLOAD TEST SUMMARY: {passed}/{total} tests passed")
+        
+        if passed == total:
+            print("🎉 ALL IMAGE UPLOAD TESTS PASSED! Image upload functionality is working correctly.")
+        else:
+            print("⚠️  Some image upload tests failed. Check the details above.")
+            failed_tests = [r for r in self.results if not r["success"]]
+            print("\nFailed tests:")
+            for test in failed_tests:
+                print(f"  - {test['test']}: {test['message']}")
+        
+        return passed == total
+
