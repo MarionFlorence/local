@@ -56,22 +56,12 @@ const Navigation = ({ activeView, onViewChange }) => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg ${
-              isPinkMode 
-                ? 'bg-gradient-to-br from-pink-400 to-pink-600' 
-                : 'bg-gradient-to-br from-gray-100 to-gray-200 border border-pink-200'
-            }`}>
+            <div className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg bg-white border-2 border-pink-200">
               {/* Pink moon icon */}
-              <div className={`relative transition-all duration-500 ${
-                isPinkMode ? 'text-white' : 'text-pink-500'
-              }`}>
-                {/* Crescent moon shape */}
-                <div className={`w-5 h-5 rounded-full ${
-                  isPinkMode ? 'bg-white/30' : 'bg-pink-400'
-                } relative overflow-hidden`}>
-                  <div className={`absolute top-0.5 right-0.5 w-3 h-3 rounded-full ${
-                    isPinkMode ? 'bg-pink-500' : 'bg-white'
-                  }`}></div>
+              <div className="relative transition-all duration-500 text-pink-500">
+                {/* Crescent moon shape - pink on white */}
+                <div className="w-5 h-5 rounded-full bg-pink-400 relative overflow-hidden">
+                  <div className="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-white"></div>
                 </div>
               </div>
             </div>
