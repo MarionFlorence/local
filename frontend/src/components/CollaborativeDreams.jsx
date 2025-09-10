@@ -465,16 +465,16 @@ const CollaborativeDreams = ({ onBack }) => {
 
                 {/* Add Items Section */}
                 <div className="space-y-3">
-                  <h4 className="font-medium text-slate-900">Add Items</h4>
+                  <h4 className="font-medium text-slate-900">Додати елементи до мрії</h4>
                   <div className="grid grid-cols-2 gap-3">
                     <Input
-                      placeholder="Item name..."
+                      placeholder="Назва елемента..."
                       value={newItem.name}
                       onChange={(e) => setNewItem(prev => ({ ...prev, name: e.target.value }))}
                       className="backdrop-blur-lg bg-white/60 border-blue-200/50"
                     />
                     <Input
-                      placeholder="Price..."
+                      placeholder="Ціна (грн)..."
                       type="number"
                       value={newItem.price}
                       onChange={(e) => setNewItem(prev => ({ ...prev, price: e.target.value }))}
@@ -482,11 +482,22 @@ const CollaborativeDreams = ({ onBack }) => {
                     />
                   </div>
                   <Input
-                    placeholder="Item description..."
+                    placeholder="Опис елемента..."
                     value={newItem.description}
                     onChange={(e) => setNewItem(prev => ({ ...prev, description: e.target.value }))}
                     className="backdrop-blur-lg bg-white/60 border-blue-200/50"
                   />
+                  
+                  {/* Image Upload Component */}
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-slate-700">Фото елемента</label>
+                    <ImageUpload
+                      currentImage={newItem.image}
+                      onImageUpload={(imageUrl) => setNewItem(prev => ({ ...prev, image: imageUrl }))}
+                      placeholder="Додати фото елемента мрії"
+                    />
+                  </div>
+                  
                   <Button
                     onClick={addItemToCreate}
                     variant="outline"
@@ -494,7 +505,7 @@ const CollaborativeDreams = ({ onBack }) => {
                     className="w-full bg-white/60 border-blue-200/50"
                   >
                     <Plus className="h-4 w-4 mr-2" />
-                    Add Item
+                    Додати елемент
                   </Button>
 
                   {/* Items List */}
