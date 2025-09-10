@@ -168,11 +168,7 @@ const LandingPage = ({ onGetStarted }) => {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button 
-              onClick={() => {
-                playClick(); // Space chime sound!
-                onGetStarted();
-              }}
-              onMouseEnter={() => playHover()}
+              onClick={onGetStarted}
               className={`px-8 py-4 text-base rounded-full font-medium transition-all duration-500 border-0 shadow-xl hover:shadow-2xl transform hover:scale-105 ${
                 isOrangeMode 
                   ? 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white' 
@@ -181,18 +177,6 @@ const LandingPage = ({ onGetStarted }) => {
             >
               {t('getStarted')}
               <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            
-            {/* Temporary Sound Test Button */}
-            <Button 
-              onClick={() => {
-                console.log('🎵 Sound test button clicked!');
-                playUpload(); // Play magic sparkle sound!
-              }}
-              onMouseEnter={() => playHover()}
-              className="px-6 py-4 text-base rounded-full font-medium transition-all duration-500 border border-pink-400 shadow-lg hover:shadow-xl transform hover:scale-105 bg-pink-100 hover:bg-pink-200 text-pink-700"
-            >
-              🔊 Звук тест
             </Button>
             
             <Button 
