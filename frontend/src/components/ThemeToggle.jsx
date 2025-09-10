@@ -25,7 +25,7 @@ const ThemeToggle = () => {
           </>
         ) : (
           <>
-            <Cherry className="h-4 w-4 text-pink-600 fill-pink-200" />
+            <Flower2 className="h-4 w-4 text-pink-600 fill-pink-200" />
             <span className="hidden sm:inline text-sm">Sakura</span>
           </>
         )}
