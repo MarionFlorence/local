@@ -225,7 +225,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                     </p>
                   </div>
                   <div className="w-14 h-14 bg-gradient-to-br from-violet-500 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg">
-                    <Users className="h-7 w-7 text-white" />
+                    <Users className="h-7 w-7 text-black" />
                   </div>
                 </div>
               </CardContent>
