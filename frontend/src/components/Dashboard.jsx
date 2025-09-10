@@ -615,7 +615,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                                     />
                                     <div className="flex-1 min-w-0">
                                       <h5 className={`text-sm font-light truncate ${
-                                        isDarkMode ? 'text-white' : 'text-slate-900'
+                                        isDarkMode ? 'text-black' : 'text-slate-900'
                                       }`}>
                                         {item.name}
                                       </h5>
