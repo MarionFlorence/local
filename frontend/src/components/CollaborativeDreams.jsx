@@ -442,25 +442,25 @@ const CollaborativeDreams = ({ onBack }) => {
 
       {/* Create Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-[9999]">
-          <Card className="w-full max-w-2xl backdrop-blur-xl border shadow-2xl rounded-3xl bg-white/90 border-blue-200/40">
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-light text-black">Створити спільну мрію</CardTitle>
-              <p className="text-slate-600">Запросіть інших допомогти здійснити вашу мрію</p>
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-2 md:p-4 z-[9999] overflow-y-auto">
+          <Card className="w-full max-w-2xl backdrop-blur-xl border shadow-2xl rounded-3xl bg-white/90 border-blue-200/40 max-h-[95vh] overflow-y-auto my-4">
+            <CardHeader className="text-center sticky top-0 bg-white/95 backdrop-blur-lg rounded-t-3xl border-b border-gray-200/50">
+              <CardTitle className="text-xl md:text-2xl font-light text-black">Створити спільну мрію</CardTitle>
+              <p className="text-sm md:text-base text-slate-600">Запросіть інших допомогти здійснити вашу мрію</p>
             </CardHeader>
-            <CardContent className="space-y-6 p-6">
-              <div className="space-y-4">
+            <CardContent className="space-y-4 md:space-y-6 p-4 md:p-6">
+              <div className="space-y-3 md:space-y-4">
                 <Input
                   placeholder="Назва мрії..."
                   value={createForm.title}
                   onChange={(e) => setCreateForm(prev => ({ ...prev, title: e.target.value }))}
-                  className="backdrop-blur-lg bg-white/60 border-blue-200/50"
+                  className="backdrop-blur-lg bg-white/60 border-blue-200/50 text-base touch-manipulation"
                 />
                 <Textarea
                   placeholder="Опис мрії..."
                   value={createForm.description}
                   onChange={(e) => setCreateForm(prev => ({ ...prev, description: e.target.value }))}
-                  className="backdrop-blur-lg bg-white/60 border-blue-200/50"
+                  className="backdrop-blur-lg bg-white/60 border-blue-200/50 min-h-[80px] touch-manipulation resize-none"
                 />
 
                 {/* Add Items Section */}
