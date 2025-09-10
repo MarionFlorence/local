@@ -16,6 +16,18 @@ html.matcha, body.matcha {
   min-height: 100vh;
 }
 
+/* White Theme - Clean and minimal white background */
+html.white, body.white {
+  background: linear-gradient(135deg, 
+    #ffffff 0%,     /* Pure white */
+    #fafafa 25%,    /* Very light gray */
+    #f5f5f5 50%,    /* Light gray */
+    #f0f0f0 75%,    /* Slightly darker gray */
+    #e8e8e8 100%    /* Light gray accent */
+  ) !important;
+  min-height: 100vh;
+}
+
 /* Default - remove default background */
 body {
   min-height: 100vh;
