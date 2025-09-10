@@ -380,7 +380,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
             }`}>
               <CardHeader>
                 <CardTitle className={`text-lg font-light flex items-center gap-2 ${
-                  isDarkMode ? 'text-white' : 'text-slate-900'
+                  isDarkMode ? 'text-black' : 'text-slate-900'
                 }`}>
                   <Users className="h-5 w-5 text-blue-500" />
                   Discover Dreamers
