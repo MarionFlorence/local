@@ -102,7 +102,69 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: Enhanced social wishlist sharing platform with liquid glass design, bright yellow accents, profile photos, social media integration, dual donation system (Join & Donate + Make Wish Come True), cosmic sound effects, notification center with social profile linking, user moderation features, simplified 2-tier subscription (Dreamer + Magician), and fixed dark mode support across all pages.
+user_problem_statement: Enhanced social wishlist sharing platform with liquid glass design, bright yellow accents, profile photos, social media integration, dual donation system (Join & Donate + Make Wish Come True), cosmic sound effects, notification center with social profile linking, user moderation features, simplified 2-tier subscription (Dreamer + Magician), fixed dark mode support across all pages, and NEW COLLABORATIVE WISHLISTS feature where people can create shared dreams together with invitations and shared pool contributions.
+
+backend:
+  - task: "Implement Collaborative Dreams Backend APIs"
+    implemented: false
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Starting implementation of collaborative dreams backend with MongoDB models for collaborative dreams, participants, invitations, and shared pool contributions. Will include CRUD operations for creating collaborative dreams, inviting users, managing participants, and tracking shared contributions."
+
+  - task: "Create MongoDB Models for Collaborative Dreams"
+    implemented: false
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Will create CollaborativeDream, Participant, and Invitation models with Pydantic schemas. CollaborativeDream will have shared pool tracking, participant management, and invitation system."
+
+frontend:
+  - task: "Create Collaborative Dreams UI Component"
+    implemented: false
+    working: "NA"
+    file: "/app/frontend/src/components/CollaborativeDreams.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Will create new component for managing collaborative dreams with features: create collaborative dream, invite participants via email/username, view shared pool progress, manage participant permissions, real-time updates."
+
+  - task: "Add Collaborative Dreams to Dashboard"
+    implemented: false
+    working: "NA"
+    file: "/app/frontend/src/components/Dashboard.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Will add new 'Collaborative Dreams' section to Dashboard showing both owned and participated collaborative dreams, with stats and quick actions."
+
+  - task: "Create Invitation System UI"
+    implemented: false
+    working: "NA"
+    file: "/app/frontend/src/components/InvitationManager.jsx"  
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Will create invitation system with email/username input, pending invitations display, accept/decline functionality, and notification integration."
 
 frontend:
   - task: "Simplified subscription system to 2-tier: Dreamer + Magician"
