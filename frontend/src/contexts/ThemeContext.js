@@ -16,12 +16,12 @@ export const ThemeProvider = ({ children }) => {
     return saved ? JSON.parse(saved) : 'white'; // Default to white theme
   });
 
-  // Theme support for Yellow/Matcha/White/Pink
+  // Theme support for Yellow/Matcha/White/Sakura
   const isDarkMode = theme === 'matcha'; // Legacy support (matcha as "dark")
   const isYellowMode = theme === 'yellow';
   const isMatchaMode = theme === 'matcha';
   const isWhiteMode = theme === 'white';
-  const isPinkMode = theme === 'pink';
+  const isSakuraMode = theme === 'sakura';
   
   // Legacy support for components still using orange/blue
   const isOrangeMode = theme === 'yellow'; // Map yellow to orange mode
