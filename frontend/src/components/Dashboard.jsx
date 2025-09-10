@@ -203,7 +203,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                       ? 'bg-gradient-to-br from-orange-400 to-orange-600' 
                       : 'bg-gradient-to-br from-blue-400 to-blue-600'
                   }`}>
-                    <TrendingUp className="h-7 w-7 text-white" />
+                    <TrendingUp className="h-7 w-7 text-black" />
                   </div>
                 </div>
               </CardContent>
