@@ -240,7 +240,7 @@ const AuthModal = ({ onClose }) => {
             <Button 
               variant="ghost" 
               onClick={onClose}
-              className="text-gray-400 hover:text-white hover:bg-gray-800/50 rounded-xl font-medium transition-all duration-300"
+              className="text-gray-400 hover:text-white hover:bg-gray-800/50 rounded-xl font-medium transition-all duration-300 transform hover:scale-105 active:scale-95"
             >
               {t('cancel')}
             </Button>
