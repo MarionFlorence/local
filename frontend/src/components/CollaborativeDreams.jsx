@@ -108,7 +108,6 @@ const CollaborativeDreams = ({ onBack }) => {
       });
       
       if (response.ok) {
-        playSuccess(); // Success sound
         setShowCreateModal(false);
         setCreateForm({ title: '', description: '', category: 'dreams', isPublic: true, items: [] });
         fetchCollaborativeDreams();
