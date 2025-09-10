@@ -168,7 +168,10 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
           <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl flex items-center justify-center">
             <div className="flex gap-2">
               <Button
-                onClick={() => fileInputRef.current?.click()}
+                onClick={() => {
+                  playClick(); // Click sound
+                  fileInputRef.current?.click();
+                }}
                 size="sm"
                 className="bg-white/20 backdrop-blur-lg text-white hover:bg-white/30 border-0 touch-manipulation"
               >
