@@ -16,11 +16,12 @@ export const ThemeProvider = ({ children }) => {
     return saved ? JSON.parse(saved) : 'white'; // Default to white theme
   });
 
-  // Theme support for Yellow/Matcha/White
+  // Theme support for Yellow/Matcha/White/Pink
   const isDarkMode = theme === 'matcha'; // Legacy support (matcha as "dark")
   const isYellowMode = theme === 'yellow';
   const isMatchaMode = theme === 'matcha';
   const isWhiteMode = theme === 'white';
+  const isPinkMode = theme === 'pink';
   
   // Legacy support for components still using orange/blue
   const isOrangeMode = theme === 'yellow'; // Map yellow to orange mode
@@ -30,8 +31,8 @@ export const ThemeProvider = ({ children }) => {
     localStorage.setItem('dreamshare-theme', JSON.stringify(theme));
     
     // Add theme classes to document and body
-    document.documentElement.classList.remove('dark', 'orange', 'blue', 'yellow', 'matcha', 'white');
-    document.body.classList.remove('dark', 'orange', 'blue', 'yellow', 'matcha', 'white');
+    document.documentElement.classList.remove('dark', 'orange', 'blue', 'yellow', 'matcha', 'white', 'pink');
+    document.body.classList.remove('dark', 'orange', 'blue', 'yellow', 'matcha', 'white', 'pink');
     
     document.documentElement.classList.add(theme);
     document.body.classList.add(theme);
@@ -45,6 +46,8 @@ export const ThemeProvider = ({ children }) => {
 
   const toggleTheme = () => {
     if (theme === 'white') {
+      setTheme('pink');
+    } else if (theme === 'pink') {
       setTheme('yellow');
     } else if (theme === 'yellow') {
       setTheme('matcha');
@@ -56,6 +59,7 @@ export const ThemeProvider = ({ children }) => {
   const setYellowTheme = () => setTheme('yellow');
   const setMatchaTheme = () => setTheme('matcha');
   const setWhiteTheme = () => setTheme('white');
+  const setPinkTheme = () => setTheme('pink');
 
   return (
     <ThemeContext.Provider value={{ 
