@@ -534,18 +534,18 @@ const CollaborativeDreams = ({ onBack }) => {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-4 border-t border-gray-200/50 sticky bottom-0 bg-white/95 backdrop-blur-lg -mx-4 md:-mx-6 px-4 md:px-6 pb-4">
                 <Button
                   onClick={() => setShowCreateModal(false)}
                   variant="outline"
-                  className="rounded-full px-6 bg-white/60 border-blue-200/50"
+                  className="rounded-full px-6 py-3 h-12 bg-white/60 border-blue-200/50 touch-manipulation text-base font-medium"
                 >
                   Скасувати
                 </Button>
                 <Button
                   onClick={handleCreateDream}
                   disabled={!createForm.title || !createForm.description}
-                  className="rounded-full px-6 bg-gradient-to-r from-pink-400 to-purple-500 hover:from-pink-500 hover:to-purple-600 text-white border-0"
+                  className="rounded-full px-6 py-3 h-12 bg-gradient-to-r from-pink-400 to-purple-500 hover:from-pink-500 hover:to-purple-600 text-white border-0 touch-manipulation text-base font-medium shadow-lg disabled:opacity-50"
                 >
                   Створити мрію
                 </Button>
