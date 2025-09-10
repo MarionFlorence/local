@@ -840,7 +840,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                   isDarkMode ? 'bg-white/10' : 'bg-white/60'
                 }`}>
                   <h3 className={`font-medium mb-2 flex items-center gap-2 ${
-                    isDarkMode ? 'text-white' : 'text-slate-900'
+                    isDarkMode ? 'text-black' : 'text-slate-900'
                   }`}>
                     <Heart className="h-5 w-5 text-red-500" />
                     Test Contributions
