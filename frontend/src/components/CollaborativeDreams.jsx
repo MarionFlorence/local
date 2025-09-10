@@ -221,12 +221,16 @@ const CollaborativeDreams = ({ onBack }) => {
                 onClick={onBack}
                 variant="ghost"
                 className="gap-2 backdrop-blur-lg rounded-full text-black/70 hover:text-black hover:bg-black/10"
+                onMouseEnter={() => playClick()}
               >
                 ← Back to Dashboard
               </Button>
               
               <Button 
-                onClick={() => setShowCreateModal(true)}
+                onClick={() => {
+                  playClick();
+                  setShowCreateModal(true);
+                }}
                 className="gap-3 px-6 py-3 rounded-full font-medium shadow-xl hover:shadow-2xl border-0 transition-all duration-500 transform hover:scale-105 bg-gradient-to-r from-pink-400 to-purple-500 hover:from-pink-500 hover:to-purple-600 text-white"
               >
                 <Plus className="h-5 w-5" />
