@@ -572,7 +572,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                             Overall Progress
                           </span>
                           <span className={`font-light ${
-                            isDarkMode ? 'text-white' : 'text-slate-900'
+                            isDarkMode ? 'text-black' : 'text-slate-900'
                           }`}>
                             ${wishlist.contributedValue} / ${wishlist.totalValue}
                           </span>
