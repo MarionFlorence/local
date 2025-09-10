@@ -22,12 +22,16 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
   const handleImageUpload = async (file) => {
     if (!file) return;
 
+    // Play upload start sound
+    playUpload();
+
     // Mobile vibration feedback
     vibrate([50, 50, 50]);
 
     // Validate file type
     if (!file.type.startsWith('image/')) {
       alert('Будь ласка, оберіть файл зображення');
+      playError(); // Error sound
       vibrate([200]); // Error vibration
       return;
     }
@@ -35,6 +39,7 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
     // Validate file size (5MB)
     if (file.size > 5 * 1024 * 1024) {
       alert('Розмір файлу повинен бути менше 5MB');
+      playError(); // Error sound
       vibrate([200]); // Error vibration
       return;
     }
@@ -48,12 +53,14 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
         const base64Data = e.target.result;
         
         try {
-          // Success vibration
+          // Success vibration and sound
           vibrate([100, 50, 100]);
+          playSuccess(); // Success sound
           onImageUpload(base64Data);
         } catch (error) {
           console.error('Image processing error:', error);
           alert('Помилка обробки зображення');
+          playError(); // Error sound
           vibrate([200]); // Error vibration
         } finally {
           setUploading(false);
@@ -64,6 +71,7 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
     } catch (error) {
       console.error('File processing error:', error);
       alert('Помилка обробки файлу');
+      playError(); // Error sound
       vibrate([200]); // Error vibration
       setUploading(false);
     }
