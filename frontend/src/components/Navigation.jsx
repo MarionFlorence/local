@@ -73,7 +73,7 @@ const Navigation = ({ activeView, onViewChange }) => {
             <span className={`text-xl font-light transition-all duration-500 ${
               isOrangeMode ? 'text-black' : 'text-black'
             }`}>
-              MIZUKI dreamlist
+              MOON dreamlist
             </span>
           </div>
 
