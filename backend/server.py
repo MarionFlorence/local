@@ -31,10 +31,106 @@ api_router = APIRouter(prefix="/api")
 class StatusCheck(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     client_name: str
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class StatusCheckCreate(BaseModel):
     client_name: str
+
+# Collaborative Dreams Models
+class InvitationStatus(str, Enum):
+    PENDING = "pending"
+    ACCEPTED = "accepted"
+    DECLINED = "declined"
+
+class ParticipantRole(str, Enum):
+    CREATOR = "creator"
+    COLLABORATOR = "collaborator"
+
+class DreamItem(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    description: str
+    price: float
+    contributedAmount: float = 0.0
+    image: str
+    priority: str = "medium"
+    purchased: bool = False
+
+class DreamItemCreate(BaseModel):
+    name: str
+    description: str
+    price: float
+    image: str
+    priority: str = "medium"
+
+class Participant(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    userId: str
+    username: str
+    email: str
+    avatar: str
+    role: ParticipantRole
+    contributedAmount: float = 0.0
+    joinedAt: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class ParticipantCreate(BaseModel):
+    userId: str
+    username: str
+    email: str
+    avatar: str
+    role: ParticipantRole
+
+class Invitation(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    dreamId: str
+    inviterUserId: str
+    inviterUsername: str
+    inviteeEmail: str
+    inviteeUsername: Optional[str] = None
+    status: InvitationStatus = InvitationStatus.PENDING
+    message: Optional[str] = None
+    createdAt: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    respondedAt: Optional[datetime] = None
+
+class InvitationCreate(BaseModel):
+    dreamId: str
+    inviterUserId: str
+    inviterUsername: str
+    inviteeEmail: str
+    inviteeUsername: Optional[str] = None
+    message: Optional[str] = None
+
+class CollaborativeDream(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    description: str
+    category: str
+    isPublic: bool = True
+    creatorUserId: str
+    creatorUsername: str
+    participants: List[Participant] = []
+    items: List[DreamItem] = []
+    totalValue: float = 0.0
+    contributedValue: float = 0.0
+    sharedPool: float = 0.0
+    createdAt: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updatedAt: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class CollaborativeDreamCreate(BaseModel):
+    title: str
+    description: str
+    category: str
+    isPublic: bool = True
+    creatorUserId: str
+    creatorUsername: str
+    items: List[DreamItemCreate] = []
+
+class ContributionCreate(BaseModel):
+    dreamId: str
+    userId: str
+    username: str
+    amount: float
+    message: Optional[str] = None
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
