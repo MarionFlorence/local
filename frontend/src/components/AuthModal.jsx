@@ -41,7 +41,10 @@ const AuthModal = ({ onClose }) => {
       title: t('success'),
       description: 'Welcome back!',
     });
-    onClose();
+    // Delay modal close to ensure auth state is updated
+    setTimeout(() => {
+      onClose();
+    }, 500);
   };
 
   const handleRegister = async (e) => {
