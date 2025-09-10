@@ -465,32 +465,33 @@ const CollaborativeDreams = ({ onBack }) => {
 
                 {/* Add Items Section */}
                 <div className="space-y-3">
-                  <h4 className="font-medium text-slate-900">Додати елементи до мрії</h4>
-                  <div className="grid grid-cols-2 gap-3">
+                  <h4 className="font-medium text-slate-900 text-base md:text-lg">Додати елементи до мрії</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <Input
                       placeholder="Назва елемента..."
                       value={newItem.name}
                       onChange={(e) => setNewItem(prev => ({ ...prev, name: e.target.value }))}
-                      className="backdrop-blur-lg bg-white/60 border-blue-200/50"
+                      className="backdrop-blur-lg bg-white/60 border-blue-200/50 text-base touch-manipulation"
                     />
                     <Input
                       placeholder="Ціна (грн)..."
                       type="number"
+                      inputMode="numeric"
                       value={newItem.price}
                       onChange={(e) => setNewItem(prev => ({ ...prev, price: e.target.value }))}
-                      className="backdrop-blur-lg bg-white/60 border-blue-200/50"
+                      className="backdrop-blur-lg bg-white/60 border-blue-200/50 text-base touch-manipulation"
                     />
                   </div>
                   <Input
                     placeholder="Опис елемента..."
                     value={newItem.description}
                     onChange={(e) => setNewItem(prev => ({ ...prev, description: e.target.value }))}
-                    className="backdrop-blur-lg bg-white/60 border-blue-200/50"
+                    className="backdrop-blur-lg bg-white/60 border-blue-200/50 text-base touch-manipulation"
                   />
                   
                   {/* Image Upload Component */}
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-slate-700">Фото елемента</label>
+                    <label className="text-sm font-medium text-slate-700 block">Фото елемента</label>
                     <ImageUpload
                       currentImage={newItem.image}
                       onImageUpload={(imageUrl) => setNewItem(prev => ({ ...prev, image: imageUrl }))}
@@ -502,9 +503,9 @@ const CollaborativeDreams = ({ onBack }) => {
                     onClick={addItemToCreate}
                     variant="outline"
                     size="sm"
-                    className="w-full bg-white/60 border-blue-200/50"
+                    className="w-full bg-white/60 border-blue-200/50 h-12 touch-manipulation text-base font-medium"
                   >
-                    <Plus className="h-4 w-4 mr-2" />
+                    <Plus className="h-5 w-5 mr-2" />
                     Додати елемент
                   </Button>
 
