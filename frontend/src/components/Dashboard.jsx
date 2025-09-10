@@ -151,7 +151,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
 
               <Button 
                 onClick={onCreateWishlist}
-                className="gap-3 px-6 py-3 rounded-full font-medium shadow-xl hover:shadow-2xl border-0 transition-all duration-500 transform hover:scale-105 bg-white/20 hover:bg-white/30 text-white backdrop-blur-lg"
+                className="gap-3 px-6 py-3 rounded-full font-medium shadow-xl hover:shadow-2xl border-0 transition-all duration-500 transform hover:scale-105 bg-black/10 hover:bg-black/20 text-black backdrop-blur-lg"
               >
                 <Plus className="h-5 w-5" />
                 Create Dream List
