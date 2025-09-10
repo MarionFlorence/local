@@ -311,3 +311,5 @@ agent_communication:
       message: "Identified 5 critical frontend issues reported by user: 1) Profile settings not saving data 2) Subscription modal layout problems 3) Need public profile pages 4) Need user discovery system 5) Need demo mode. Starting with highest priority fixes first."
     - agent: "main"
       message: "🎉 SUCCESS: All 5 critical frontend issues have been successfully resolved! ✅ Profile data persistence with localStorage auto-save ✅ Subscription modal layout fixed with proper containment ✅ Public profile pages with full social features ✅ User discovery system with 3 demo users ✅ Demo mode with guided tutorials. The application now provides a complete, user-friendly experience for newcomers to the platform."
+    - agent: "main"
+      message: "🚀 STARTING COLLABORATIVE DREAMS FEATURE: User requested collaborative wishlist functionality where people can create shared dreams together with invitations and shared pool contributions. Implementing backend APIs first with MongoDB models, then frontend components for creating, inviting, and managing collaborative dreams."
