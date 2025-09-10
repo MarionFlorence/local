@@ -468,7 +468,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
             }`}>
               <CardContent className="p-16 text-center">
                 <div className="w-20 h-20 bg-gradient-to-br from-pink-500 to-violet-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl">
-                  <Plus className="h-10 w-10 text-white" />
+                  <Plus className="h-10 w-10 text-black" />
                 </div>
                 <h3 className={`text-2xl font-light mb-3 ${
                   isDarkMode ? 'text-black' : 'text-slate-900'
