@@ -181,7 +181,6 @@ async def create_collaborative_dream(dream_data: CollaborativeDreamCreate):
     )
     
     result = await db.collaborative_dreams.insert_one(dream_obj.dict())
-    dream_obj.id = str(result.inserted_id) if hasattr(result, 'inserted_id') else dream_obj.id
     
     return dream_obj
 
