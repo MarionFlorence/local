@@ -89,13 +89,13 @@ const AuthModal = ({ onClose }) => {
             <TabsList className="grid w-full grid-cols-2 bg-gray-800/80 backdrop-blur-xl border border-blue-500/20 rounded-2xl p-1">
               <TabsTrigger 
                 value="login"
-                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-blue-700 data-[state=active]:text-white text-gray-300 font-medium rounded-xl transition-all duration-300"
+                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-blue-500/30 text-gray-300 font-medium rounded-xl transition-all duration-300 hover:text-white hover:bg-blue-600/20 transform hover:scale-105 active:scale-95"
               >
                 {t('login')}
               </TabsTrigger>
               <TabsTrigger 
                 value="register"
-                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-blue-700 data-[state=active]:text-white text-gray-300 font-medium rounded-xl transition-all duration-300"
+                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-blue-700 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=active]:shadow-blue-500/30 text-gray-300 font-medium rounded-xl transition-all duration-300 hover:text-white hover:bg-blue-600/20 transform hover:scale-105 active:scale-95"
               >
                 {t('register')}
               </TabsTrigger>
