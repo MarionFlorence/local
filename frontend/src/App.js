@@ -110,6 +110,12 @@ const AppContent = () => {
             onBack={handleBackToDashboard}
           />
         );
+      case 'collaborative-dreams':
+        return (
+          <CollaborativeDreams 
+            onBack={handleBackToDashboard}
+          />
+        );
       default:
         return (
           <Dashboard 
