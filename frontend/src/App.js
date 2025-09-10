@@ -141,20 +141,18 @@ const AppContent = () => {
 
 function App() {
   return (
-    <ThemeProvider>
-      <LanguageProvider>
+    <LanguageProvider>
+      <ThemeProvider>
         <AuthProvider>
           <SubscriptionProvider>
-            <SoundProvider>
-              <div className="App">
-                <AppContent />
-                <Toaster />
-              </div>
-            </SoundProvider>
+            <div className="App">
+              <AppContent />
+              <Toaster />
+            </div>
           </SubscriptionProvider>
         </AuthProvider>
-      </LanguageProvider>
-    </ThemeProvider>
+      </ThemeProvider>
+    </LanguageProvider>
   );
 }
 
