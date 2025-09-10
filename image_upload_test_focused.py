@@ -25,19 +25,17 @@ def create_test_image(width=100, height=100, format='JPEG'):
 def create_large_test_image():
     """Create a large test image (>5MB) for size limit testing"""
     # Create a very large image that will definitely exceed 5MB when saved
-    width, height = 5000, 5000  # 25 megapixels
+    width, height = 8000, 8000  # 64 megapixels
     
     print(f"Creating {width}x{height} image for size test...")
     
     # Create base image
     img = Image.new('RGB', (width, height), color='red')
     
-    # Add lots of detail to increase file size
+    # Add variation to prevent compression from making it too small
     for i in range(0, width, 100):
         for j in range(0, height, 100):
-            # Create complex patterns
-            color = ((i * j) % 255, (i + j) % 255, (i - j) % 255)
-            # Draw small rectangles with varying colors
+            color = (i % 255, j % 255, (i + j) % 255)
             for x in range(i, min(i + 50, width)):
                 for y in range(j, min(j + 50, height)):
                     img.putpixel((x, y), color)
