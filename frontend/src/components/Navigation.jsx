@@ -65,9 +65,7 @@ const Navigation = ({ activeView, onViewChange }) => {
                 </div>
               </div>
             </div>
-            <span className={`text-xl font-light transition-all duration-500 ${
-              isPinkMode ? 'text-black' : 'text-black'
-            }`}>
+            <span className="text-xl font-light transition-all duration-500 text-black">
               MOON dreamlist
             </span>
           </div>
