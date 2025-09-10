@@ -84,10 +84,29 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
     }
   };
 
-  // Desktop drag events
+  // Mobile touch events for better mobile drag&drop simulation
+  const handleTouchStart = (e) => {
+    setTouchActive(true);
+    playHover(); // Hover sound for touch start
+    vibrate([10]); // Light touch feedback
+  };
+
+  const handleTouchEnd = (e) => {
+    setTouchActive(false);
+    // If touch ended, open file picker
+    if (e.target === e.currentTarget) {
+      playClick(); // Click sound
+      fileInputRef.current?.click();
+    }
+  };
+
+  // Desktop drag events with sound
   const handleDragOver = (e) => {
     e.preventDefault();
-    setDragOver(true);
+    if (!dragOver) {
+      setDragOver(true);
+      playHover(); // Hover sound when starting drag
+    }
   };
 
   const handleDragLeave = (e) => {
@@ -98,23 +117,10 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
   const handleDrop = (e) => {
     e.preventDefault();
     setDragOver(false);
+    playClick(); // Click sound on drop
     const file = e.dataTransfer.files[0];
     if (file) {
       handleImageUpload(file);
-    }
-  };
-
-  // Mobile touch events for better mobile drag&drop simulation
-  const handleTouchStart = (e) => {
-    setTouchActive(true);
-    vibrate([10]); // Light touch feedback
-  };
-
-  const handleTouchEnd = (e) => {
-    setTouchActive(false);
-    // If touch ended, open file picker
-    if (e.target === e.currentTarget) {
-      fileInputRef.current?.click();
     }
   };
 
