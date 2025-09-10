@@ -46,7 +46,7 @@ export const ThemeProvider = ({ children }) => {
 
   const toggleTheme = () => {
     if (theme === 'white') {
-      setTheme('pink');
+      setTheme('sakura');
     } else {
       setTheme('white');
     }
