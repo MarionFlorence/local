@@ -232,8 +232,11 @@ test_plan:
     - "Create Collaborative Dreams UI Component"
     - "Add Collaborative Dreams to Dashboard"
     - "Create Invitation System UI"
+    - "Complete platform transformation from Wishes to Dreams"
+    - "Fixed Analytics page dark mode support"
+    - "Fixed Chat page dark mode support"
   stuck_tasks: []
-  test_all: false
+  test_all: true
   test_priority: "high_first"
 
 frontend:
