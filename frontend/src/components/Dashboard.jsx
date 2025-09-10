@@ -512,7 +512,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-3">
                             <CardTitle className={`text-xl font-light ${
-                              isDarkMode ? 'text-white' : 'text-slate-900'
+                              isDarkMode ? 'text-black' : 'text-slate-900'
                             }`}>
                               {wishlist.title}
                             </CardTitle>
