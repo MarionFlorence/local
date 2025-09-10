@@ -73,29 +73,29 @@ const AuthModal = ({ onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-      <Card className="w-full max-w-md bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl rounded-3xl">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <Card className="w-full max-w-md bg-gray-900/95 backdrop-blur-xl border border-blue-500/30 shadow-2xl rounded-3xl">
         <CardHeader className="text-center pb-2">
-          <div className="w-20 h-20 bg-gradient-to-br from-pink-500 to-violet-600 rounded-3xl flex items-center justify-center mx-auto mb-6 border border-white/30 shadow-xl shadow-pink-500/25">
+          <div className="w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl flex items-center justify-center mx-auto mb-6 border border-blue-400/30 shadow-xl shadow-blue-500/25">
             <Heart className="h-10 w-10 text-white" />
           </div>
-          <CardTitle className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-violet-400">
-            WishShare
+          <CardTitle className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">
+            YellowMatcha dreamlist
           </CardTitle>
         </CardHeader>
         
         <CardContent className="space-y-8 p-8">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-1">
+            <TabsList className="grid w-full grid-cols-2 bg-gray-800/80 backdrop-blur-xl border border-blue-500/20 rounded-2xl p-1">
               <TabsTrigger 
                 value="login"
-                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-pink-500 data-[state=active]:to-violet-600 data-[state=active]:text-white text-gray-300 font-medium rounded-xl transition-all duration-300"
+                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-blue-700 data-[state=active]:text-white text-gray-300 font-medium rounded-xl transition-all duration-300"
               >
                 {t('login')}
               </TabsTrigger>
               <TabsTrigger 
                 value="register"
-                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-pink-500 data-[state=active]:to-violet-600 data-[state=active]:text-white text-gray-300 font-medium rounded-xl transition-all duration-300"
+                className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-blue-700 data-[state=active]:text-white text-gray-300 font-medium rounded-xl transition-all duration-300"
               >
                 {t('register')}
               </TabsTrigger>
@@ -111,7 +111,7 @@ const AuthModal = ({ onClose }) => {
                       id="login-email"
                       type="email"
                       placeholder="john@example.com"
-                      className="pl-12 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-white/20 focus:border-pink-500/50 transition-all duration-300"
+                      className="pl-12 bg-gray-800/80 backdrop-blur-xl border border-blue-500/30 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-gray-700/80 focus:border-blue-400/70 transition-all duration-300"
                       value={loginData.email}
                       onChange={(e) => setLoginData({...loginData, email: e.target.value})}
                       disabled={isLoading}
@@ -127,7 +127,7 @@ const AuthModal = ({ onClose }) => {
                       id="login-password"
                       type="password"
                       placeholder="••••••••"
-                      className="pl-12 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-white/20 focus:border-pink-500/50 transition-all duration-300"
+                      className="pl-12 bg-gray-800/80 backdrop-blur-xl border border-blue-500/30 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-gray-700/80 focus:border-blue-400/70 transition-all duration-300"
                       value={loginData.password}
                       onChange={(e) => setLoginData({...loginData, password: e.target.value})}
                       disabled={isLoading}
@@ -137,7 +137,7 @@ const AuthModal = ({ onClose }) => {
                 
                 <Button 
                   type="submit" 
-                  className="w-full bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white h-12 rounded-2xl font-medium shadow-xl shadow-pink-500/25 border-0 transition-all duration-300 transform hover:scale-105"
+                  className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white h-12 rounded-2xl font-medium shadow-xl shadow-blue-500/25 border-0 transition-all duration-300 transform hover:scale-105"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -162,7 +162,7 @@ const AuthModal = ({ onClose }) => {
                       id="register-name"
                       type="text"
                       placeholder="John Doe"
-                      className="pl-12 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-white/20 focus:border-pink-500/50 transition-all duration-300"
+                      className="pl-12 bg-gray-800/80 backdrop-blur-xl border border-blue-500/30 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-gray-700/80 focus:border-blue-400/70 transition-all duration-300"
                       value={registerData.name}
                       onChange={(e) => setRegisterData({...registerData, name: e.target.value})}
                       disabled={isLoading}
@@ -178,7 +178,7 @@ const AuthModal = ({ onClose }) => {
                       id="register-email"
                       type="email"
                       placeholder="john@example.com"
-                      className="pl-12 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-white/20 focus:border-pink-500/50 transition-all duration-300"
+                      className="pl-12 bg-gray-800/80 backdrop-blur-xl border border-blue-500/30 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-gray-700/80 focus:border-blue-400/70 transition-all duration-300"
                       value={registerData.email}
                       onChange={(e) => setRegisterData({...registerData, email: e.target.value})}
                       disabled={isLoading}
@@ -194,7 +194,7 @@ const AuthModal = ({ onClose }) => {
                       id="register-password"
                       type="password"
                       placeholder="••••••••"
-                      className="pl-12 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-white/20 focus:border-pink-500/50 transition-all duration-300"
+                      className="pl-12 bg-gray-800/80 backdrop-blur-xl border border-blue-500/30 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-gray-700/80 focus:border-blue-400/70 transition-all duration-300"
                       value={registerData.password}
                       onChange={(e) => setRegisterData({...registerData, password: e.target.value})}
                       disabled={isLoading}
@@ -210,7 +210,7 @@ const AuthModal = ({ onClose }) => {
                       id="register-confirm-password"
                       type="password"
                       placeholder="••••••••"
-                      className="pl-12 bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-white/20 focus:border-pink-500/50 transition-all duration-300"
+                      className="pl-12 bg-gray-800/80 backdrop-blur-xl border border-blue-500/30 rounded-2xl h-12 text-white placeholder-gray-400 focus:bg-gray-700/80 focus:border-blue-400/70 transition-all duration-300"
                       value={registerData.confirmPassword}
                       onChange={(e) => setRegisterData({...registerData, confirmPassword: e.target.value})}
                       disabled={isLoading}
@@ -220,7 +220,7 @@ const AuthModal = ({ onClose }) => {
                 
                 <Button 
                   type="submit" 
-                  className="w-full bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-600 hover:to-violet-700 text-white h-12 rounded-2xl font-medium shadow-xl shadow-pink-500/25 border-0 transition-all duration-300 transform hover:scale-105"
+                  className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white h-12 rounded-2xl font-medium shadow-xl shadow-blue-500/25 border-0 transition-all duration-300 transform hover:scale-105"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -240,7 +240,7 @@ const AuthModal = ({ onClose }) => {
             <Button 
               variant="ghost" 
               onClick={onClose}
-              className="text-gray-400 hover:text-white hover:bg-white/10 rounded-xl font-medium transition-all duration-300"
+              className="text-gray-400 hover:text-white hover:bg-gray-800/50 rounded-xl font-medium transition-all duration-300"
             >
               {t('cancel')}
             </Button>
