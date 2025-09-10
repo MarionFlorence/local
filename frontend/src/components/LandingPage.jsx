@@ -168,7 +168,11 @@ const LandingPage = ({ onGetStarted }) => {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button 
-              onClick={onGetStarted}
+              onClick={() => {
+                playClick(); // Space chime sound!
+                onGetStarted();
+              }}
+              onMouseEnter={() => playHover()}
               className={`px-8 py-4 text-base rounded-full font-medium transition-all duration-500 border-0 shadow-xl hover:shadow-2xl transform hover:scale-105 ${
                 isOrangeMode 
                   ? 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white' 
