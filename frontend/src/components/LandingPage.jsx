@@ -107,7 +107,7 @@ const LandingPage = ({ onGetStarted }) => {
           : 'bg-white/40 border-b border-blue-200/30'
       }`}>
         <div className="container mx-auto px-4 py-6 flex items-center justify-between">
-          {/* Beautiful MIZUKI Logo with Green Lemon */}
+          {/* Beautiful MOON Logo with Green Lemon */}
           <div className="flex items-center gap-3">
             <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg ${
               isOrangeMode 
@@ -128,7 +128,7 @@ const LandingPage = ({ onGetStarted }) => {
                 ? 'text-black' 
                 : 'text-black'
             }`}>
-              MIZUKI dreamlist
+              MOON dreamlist
             </span>
           </div>
           
