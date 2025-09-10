@@ -146,10 +146,12 @@ function App() {
       <LanguageProvider>
         <AuthProvider>
           <SubscriptionProvider>
-            <div className="App">
-              <AppContent />
-              <Toaster />
-            </div>
+            <SoundProvider>
+              <div className="App">
+                <AppContent />
+                <Toaster />
+              </div>
+            </SoundProvider>
           </SubscriptionProvider>
         </AuthProvider>
       </LanguageProvider>
