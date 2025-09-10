@@ -137,7 +137,7 @@ const AuthModal = ({ onClose }) => {
                 
                 <Button 
                   type="submit" 
-                  className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white h-12 rounded-2xl font-medium shadow-xl shadow-blue-500/25 border-0 transition-all duration-300 transform hover:scale-105"
+                  className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white h-12 rounded-2xl font-medium shadow-xl shadow-blue-500/25 border-0 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/40 active:scale-95"
                   disabled={isLoading}
                 >
                   {isLoading ? (
