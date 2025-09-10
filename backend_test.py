@@ -253,10 +253,10 @@ class CollaborativeDreamsAPITester:
             
         contribution_data = {
             "dreamId": self.test_data["dream_id"],
-            "userId": "user123",
-            "username": "testuser",
-            "amount": 100.0,
-            "message": "Here's my contribution to our Hawaii trip!"
+            "userId": "ukraine_user123",
+            "username": "ukrainian_dreamer",
+            "amount": 500.0,
+            "message": "Ось мій внесок до нашої подорожі в Карпати!"
         }
         
         try:
