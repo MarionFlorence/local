@@ -56,22 +56,27 @@ const Navigation = ({ activeView, onViewChange }) => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 ${
-              isOrangeMode 
-                ? 'bg-gradient-to-br from-yellow-500 to-yellow-600' 
-                : 'bg-gradient-to-br from-green-500 to-green-600'
+            <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg ${
+              isPinkMode 
+                ? 'bg-gradient-to-br from-pink-400 to-pink-600' 
+                : 'bg-gradient-to-br from-gray-100 to-gray-200 border border-pink-200'
             }`}>
-              {/* Green lemon or leaf icon */}
-              {isOrangeMode ? (
-                <div className="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center">
-                  <div className="w-1.5 h-1.5 rounded-full bg-yellow-300"></div>
+              {/* Pink moon icon */}
+              <div className={`relative transition-all duration-500 ${
+                isPinkMode ? 'text-white' : 'text-pink-500'
+              }`}>
+                {/* Crescent moon shape */}
+                <div className={`w-5 h-5 rounded-full ${
+                  isPinkMode ? 'bg-white/30' : 'bg-pink-400'
+                } relative overflow-hidden`}>
+                  <div className={`absolute top-0.5 right-0.5 w-3 h-3 rounded-full ${
+                    isPinkMode ? 'bg-pink-500' : 'bg-white'
+                  }`}></div>
                 </div>
-              ) : (
-                <Heart className="h-5 w-5 text-white" />
-              )}
+              </div>
             </div>
             <span className={`text-xl font-light transition-all duration-500 ${
-              isOrangeMode ? 'text-black' : 'text-black'
+              isPinkMode ? 'text-black' : 'text-black'
             }`}>
               MOON dreamlist
             </span>
