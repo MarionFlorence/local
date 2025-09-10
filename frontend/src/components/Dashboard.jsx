@@ -191,10 +191,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-light text-white/70">
+                    <p className="text-sm font-light text-black/70">
                       Contributed
                     </p>
-                    <p className="text-3xl font-light mt-1 text-white">
+                    <p className="text-3xl font-light mt-1 text-black">
                       ${totalStats.totalContributed.toLocaleString()}
                     </p>
                   </div>
