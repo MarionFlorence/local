@@ -298,7 +298,7 @@ class CollaborativeDreamsAPITester:
         
         # Test 404 for non-existent invitation
         try:
-            response = self.session.post(f"{BASE_URL}/invitations/{fake_id}/respond", json={"accept": True})
+            response = self.session.post(f"{BASE_URL}/invitations/{fake_id}/respond?accept=true")
             if response.status_code == 404:
                 self.log_result("Error Handling - Invitation 404", True, "Correctly returned 404 for non-existent invitation")
             else:
