@@ -160,7 +160,7 @@ const AuthModal = ({ onClose }) => {
               </form>
             </TabsContent>
             
-            <TabsContent value="register" className="space-y-6">
+            <TabsContent value="register" className="space-y-6 mt-6">
               <form onSubmit={handleRegister} className="space-y-6">
                 <div className="space-y-3">
                   <Label htmlFor="register-name" className="text-gray-200 font-medium">{t('fullName')}</Label>
@@ -226,20 +226,22 @@ const AuthModal = ({ onClose }) => {
                   </div>
                 </div>
                 
-                <Button 
-                  type="submit" 
-                  className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white h-12 rounded-2xl font-medium shadow-xl shadow-blue-500/25 border-0 transition-all duration-300 transform hover:scale-105"
-                  disabled={isLoading}
-                >
-                  {isLoading ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      {t('loading')}
-                    </>
-                  ) : (
-                    t('signUp')
-                  )}
-                </Button>
+                <div className="pt-4">
+                  <Button 
+                    type="submit" 
+                    className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white h-12 rounded-2xl font-medium shadow-xl shadow-blue-500/25 border-0 transition-all duration-300 transform hover:scale-105"
+                    disabled={isLoading}
+                  >
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        {t('loading')}
+                      </>
+                    ) : (
+                      t('signUp')
+                    )}
+                  </Button>
+                </div>
               </form>
             </TabsContent>
           </Tabs>
