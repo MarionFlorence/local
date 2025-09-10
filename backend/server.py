@@ -309,6 +309,9 @@ async def contribute_to_collaborative_dream(dream_id: str, contribution: Contrib
 # Include the router in the main app
 app.include_router(api_router)
 
+# Serve uploaded images
+app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
