@@ -242,7 +242,7 @@ const AuthModal = ({ onClose }) => {
             </TabsContent>
           </Tabs>
           
-          <div className="text-center pt-4 mt-2">
+          <div className="text-center">
             <Button 
               variant="ghost" 
               onClick={onClose}
