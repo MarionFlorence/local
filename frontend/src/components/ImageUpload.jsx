@@ -27,34 +27,18 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
     setUploading(true);
 
     try {
-      // Convert to base64 for upload
+      // Convert to base64 and use directly (bypassing upload server issue)
       const reader = new FileReader();
       reader.onload = async (e) => {
         const base64Data = e.target.result;
         
         try {
-          const backendUrl = process.env.REACT_APP_BACKEND_URL || import.meta.env.REACT_APP_BACKEND_URL;
-          const response = await fetch(`${backendUrl}/api/upload-image-base64`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              imageData: base64Data,
-              filename: file.name
-            }),
-          });
-
-          if (response.ok) {
-            const result = await response.json();
-            const fullImageUrl = `${backendUrl}${result.imageUrl}`;
-            onImageUpload(fullImageUrl);
-          } else {
-            throw new Error('Помилка завантаження');
-          }
+          // For now, use the base64 data directly instead of uploading
+          // This bypasses the Kubernetes ingress issue with /uploads/
+          onImageUpload(base64Data);
         } catch (error) {
-          console.error('Upload error:', error);
-          alert('Помилка завантаження зображення');
+          console.error('Image processing error:', error);
+          alert('Помилка обробки зображення');
         } finally {
           setUploading(false);
         }
