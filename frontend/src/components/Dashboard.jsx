@@ -251,7 +251,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                     </p>
                   </div>
                   <div className="w-14 h-14 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center shadow-lg">
-                    <Calendar className="h-7 w-7 text-white" />
+                    <Calendar className="h-7 w-7 text-black" />
                   </div>
                 </div>
               </CardContent>
