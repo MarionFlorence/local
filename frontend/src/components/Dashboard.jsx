@@ -329,7 +329,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
             }`}>
               <CardHeader>
                 <CardTitle className={`text-lg font-light flex items-center gap-2 ${
-                  isDarkMode ? 'text-white' : 'text-slate-900'
+                  isDarkMode ? 'text-black' : 'text-slate-900'
                 }`}>
                   <Sparkles className="h-5 w-5 text-yellow-500" />
                   Demo Mode
