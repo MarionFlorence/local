@@ -16,7 +16,7 @@ const LandingPage = ({ onGetStarted }) => {
   const { t } = useTranslation(language);
   const { user } = useAuth();
   const { theme, isOrangeMode, isBlueMode, isSakuraMode } = useTheme();
-  const { playClick, playHover, playSuccess, playUpload } = useCosmicSounds();
+
 
   const features = [
     {
