@@ -289,7 +289,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                       ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black border-yellow-400 shadow-xl'
                       : 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black border-yellow-400 shadow-xl'
                     : isDarkMode
-                      ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20 hover:text-white'
+                      ? 'bg-black/10 border-black/20 text-black hover:bg-black/20 hover:text-black'
                       : 'bg-white/40 border-blue-200/40 text-slate-600 hover:bg-white/60 hover:text-slate-900'
                 }`}
               >
