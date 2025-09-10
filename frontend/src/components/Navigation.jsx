@@ -17,6 +17,7 @@ import { useTranslation } from '../utils/i18n';
 import { useTheme } from '../contexts/ThemeContext';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeToggle from './ThemeToggle';
+import { SoundToggle } from './SoundSystem';
 import SubscriptionManager from './SubscriptionManager';
 
 const Navigation = ({ activeView, onViewChange }) => {
