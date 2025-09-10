@@ -51,25 +51,25 @@ class CollaborativeDreamsAPITester:
     def test_create_collaborative_dream(self):
         """Test POST /api/collaborative-dreams"""
         dream_data = {
-            "title": "Group Vacation Fund",
-            "description": "Planning our dream trip to Hawaii",
+            "title": "Подорож до Карпат",
+            "description": "Планування нашої мрійної подорожі до українських Карпат",
             "category": "travel",
             "isPublic": True,
-            "creatorUserId": "user123",
-            "creatorUsername": "testuser",
+            "creatorUserId": "ukraine_user123",
+            "creatorUsername": "ukrainian_dreamer",
             "items": [
                 {
-                    "name": "Flight Tickets",
-                    "description": "Round trip flights to Hawaii for 4 people",
-                    "price": 2400.0,
-                    "image": "https://example.com/flight.jpg",
+                    "name": "Автобусні квитки",
+                    "description": "Квитки на автобус до Карпат для 4 осіб",
+                    "price": 800.0,
+                    "image": "https://example.com/bus-tickets.jpg",
                     "priority": "high"
                 },
                 {
-                    "name": "Hotel Booking",
-                    "description": "5-night stay at beachfront resort",
-                    "price": 1800.0,
-                    "image": "https://example.com/hotel.jpg",
+                    "name": "Готель у горах",
+                    "description": "3-денне проживання в готелі з видом на гори",
+                    "price": 1200.0,
+                    "image": "https://example.com/mountain-hotel.jpg",
                     "priority": "high"
                 }
             ]
