@@ -471,7 +471,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                   <Plus className="h-10 w-10 text-white" />
                 </div>
                 <h3 className={`text-2xl font-light mb-3 ${
-                  isDarkMode ? 'text-white' : 'text-slate-900'
+                  isDarkMode ? 'text-black' : 'text-slate-900'
                 }`}>
                   {t('noWishlists')}
                 </h3>
