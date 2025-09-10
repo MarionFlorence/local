@@ -28,14 +28,14 @@ html.white, body.white {
   min-height: 100vh;
 }
 
-/* Pink Theme - Soft and elegant light pink background */
-html.pink, body.pink {
+/* Sakura Theme - Soft and elegant light pink background inspired by cherry blossoms */
+html.sakura, body.sakura {
   background: linear-gradient(135deg, 
-    #fdf2f8 0%,     /* Very light pink */
-    #fce7f3 25%,    /* Light pink */
-    #fbcfe8 50%,    /* Soft pink */
-    #f9a8d4 75%,    /* Medium pink */
-    #f472b6 100%    /* Pink accent */
+    #fdf2f8 0%,     /* Very light sakura pink */
+    #fce7f3 25%,    /* Light sakura pink */
+    #fbcfe8 50%,    /* Soft sakura pink */
+    #f9a8d4 75%,    /* Medium sakura pink */
+    #f472b6 100%    /* Sakura pink accent */
   ) !important;
   min-height: 100vh;
 }
