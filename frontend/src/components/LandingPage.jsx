@@ -177,6 +177,17 @@ const LandingPage = ({ onGetStarted }) => {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             
+            {/* Temporary Sound Test Button */}
+            <Button 
+              onClick={() => {
+                console.log('🎵 Sound test button clicked!');
+                // We'll add sound logic here
+              }}
+              className="px-6 py-4 text-base rounded-full font-medium transition-all duration-500 border border-pink-400 shadow-lg hover:shadow-xl transform hover:scale-105 bg-pink-100 hover:bg-pink-200 text-pink-700"
+            >
+              🔊 Звук тест
+            </Button>
+            
             <Button 
               variant="ghost" 
               className={`px-8 py-4 text-base rounded-full font-medium transition-all duration-500 backdrop-blur-lg ${
