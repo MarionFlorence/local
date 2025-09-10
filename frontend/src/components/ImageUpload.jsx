@@ -2,7 +2,6 @@ import React, { useState, useRef } from 'react';
 import { Button } from './ui/button';
 import { Upload, X, ImageIcon, Loader2, Camera, Smartphone } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
-import { useCosmicSounds } from './SoundSystem';
 
 const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати фото" }) => {
   const { isSakuraMode } = useTheme();
