@@ -253,6 +253,7 @@ metadata:
 
 test_plan:
   current_focus:
+    - "Implement Image Upload APIs"
     - "Create Collaborative Dreams UI Component"
     - "Add Collaborative Dreams to Dashboard"
     - "Create Invitation System UI"
