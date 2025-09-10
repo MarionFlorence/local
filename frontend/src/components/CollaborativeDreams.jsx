@@ -445,19 +445,19 @@ const CollaborativeDreams = ({ onBack }) => {
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-[9999]">
           <Card className="w-full max-w-2xl backdrop-blur-xl border shadow-2xl rounded-3xl bg-white/90 border-blue-200/40">
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl font-light text-black">Create Collaborative Dream</CardTitle>
-              <p className="text-slate-600">Invite others to help make your dream come true</p>
+              <CardTitle className="text-2xl font-light text-black">Створити спільну мрію</CardTitle>
+              <p className="text-slate-600">Запросіть інших допомогти здійснити вашу мрію</p>
             </CardHeader>
             <CardContent className="space-y-6 p-6">
               <div className="space-y-4">
                 <Input
-                  placeholder="Dream title..."
+                  placeholder="Назва мрії..."
                   value={createForm.title}
                   onChange={(e) => setCreateForm(prev => ({ ...prev, title: e.target.value }))}
                   className="backdrop-blur-lg bg-white/60 border-blue-200/50"
                 />
                 <Textarea
-                  placeholder="Dream description..."
+                  placeholder="Опис мрії..."
                   value={createForm.description}
                   onChange={(e) => setCreateForm(prev => ({ ...prev, description: e.target.value }))}
                   className="backdrop-blur-lg bg-white/60 border-blue-200/50"
