@@ -162,11 +162,11 @@ class CollaborativeDreamsAPITester:
             
         invitation_data = {
             "dreamId": self.test_data["dream_id"],
-            "inviterUserId": "user123",
-            "inviterUsername": "testuser",
-            "inviteeEmail": "friend@example.com",
-            "inviteeUsername": "frienduser",
-            "message": "Join our Hawaii vacation fund!"
+            "inviterUserId": "ukraine_user123",
+            "inviterUsername": "ukrainian_dreamer",
+            "inviteeEmail": "friend@ukraine.com",
+            "inviteeUsername": "ukrainian_friend",
+            "message": "Приєднуйся до нашого фонду подорожі до Карпат!"
         }
         
         try:
