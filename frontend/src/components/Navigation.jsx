@@ -56,13 +56,12 @@ const Navigation = ({ activeView, onViewChange }) => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg bg-white border-2 border-pink-200">
-              {/* Pink moon icon */}
-              <div className="relative transition-all duration-500 text-pink-500">
-                {/* Crescent moon shape - pink on white */}
-                <div className="w-5 h-5 rounded-full bg-pink-400 relative overflow-hidden">
-                  <div className="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-white"></div>
-                </div>
+            <div className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 shadow-xl relative overflow-hidden bg-gradient-to-b from-pink-300 via-pink-400 to-orange-400">
+              {/* Soft inner glow effect */}
+              <div className="absolute inset-0 bg-gradient-to-b from-pink-200/60 via-pink-300/40 to-orange-300/60 rounded-full blur-sm"></div>
+              {/* Moon crescent - white cutout style */}
+              <div className="relative z-10 w-5 h-5 rounded-full bg-white/90 relative overflow-hidden">
+                <div className="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-gradient-to-b from-pink-400 to-orange-400"></div>
               </div>
             </div>
             <span className="text-xl font-light transition-all duration-500 text-black">
