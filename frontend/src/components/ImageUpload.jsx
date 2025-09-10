@@ -77,7 +77,6 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
   // Mobile touch events for better mobile drag&drop simulation
   const handleTouchStart = (e) => {
     setTouchActive(true);
-    playHover(); // Hover sound for touch start
     vibrate([10]); // Light touch feedback
   };
 
@@ -85,17 +84,15 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
     setTouchActive(false);
     // If touch ended, open file picker
     if (e.target === e.currentTarget) {
-      playClick(); // Click sound
       fileInputRef.current?.click();
     }
   };
 
-  // Desktop drag events with sound
+  // Desktop drag events
   const handleDragOver = (e) => {
     e.preventDefault();
     if (!dragOver) {
       setDragOver(true);
-      playHover(); // Hover sound when starting drag
     }
   };
 
@@ -107,7 +104,6 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
   const handleDrop = (e) => {
     e.preventDefault();
     setDragOver(false);
-    playClick(); // Click sound on drop
     const file = e.dataTransfer.files[0];
     if (file) {
       handleImageUpload(file);
