@@ -31,8 +31,8 @@ export const ThemeProvider = ({ children }) => {
     localStorage.setItem('dreamshare-theme', JSON.stringify(theme));
     
     // Add theme classes to document and body
-    document.documentElement.classList.remove('dark', 'orange', 'blue', 'yellow', 'matcha', 'white', 'pink');
-    document.body.classList.remove('dark', 'orange', 'blue', 'yellow', 'matcha', 'white', 'pink');
+    document.documentElement.classList.remove('dark', 'orange', 'blue', 'yellow', 'matcha', 'white', 'pink', 'sakura');
+    document.body.classList.remove('dark', 'orange', 'blue', 'yellow', 'matcha', 'white', 'pink', 'sakura');
     
     document.documentElement.classList.add(theme);
     document.body.classList.add(theme);
