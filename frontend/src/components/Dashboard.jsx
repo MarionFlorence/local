@@ -319,8 +319,59 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile, onViewColl
             </Button>
           </div>
 
-          {/* Demo Mode & User Discovery */}
+          {/* Demo Mode & User Discovery & Collaborative Dreams */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Collaborative Dreams Card */}
+            <Card className={`backdrop-blur-lg border shadow-xl transition-all duration-500 hover:scale-105 ${
+              isDarkMode 
+                ? 'bg-white/10 border-white/20 hover:bg-white/15' 
+                : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
+            }`}>
+              <CardHeader>
+                <CardTitle className={`text-lg font-light flex items-center gap-2 ${
+                  isDarkMode ? 'text-black' : 'text-slate-900'
+                }`}>
+                  <Crown className="h-5 w-5 text-purple-500" />
+                  Collaborative Dreams
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className={`text-sm ${
+                  isDarkMode ? 'text-gray-400' : 'text-slate-600'
+                }`}>
+                  Create shared dreams and invite others to help make them come true together!
+                </p>
+                <div className="space-y-2">
+                  <Button
+                    onClick={() => onViewCollaborativeDreams && onViewCollaborativeDreams()}
+                    variant="outline"
+                    size="sm"
+                    className={`w-full justify-start gap-2 rounded-lg ${
+                      isDarkMode 
+                        ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20' 
+                        : 'bg-white/60 border-blue-200/50 text-slate-600 hover:bg-white/80'
+                    }`}
+                  >
+                    <Users className="h-4 w-4" />
+                    View Collaborative Dreams
+                  </Button>
+                  <Button
+                    onClick={() => onViewCollaborativeDreams && onViewCollaborativeDreams()}
+                    variant="outline"
+                    size="sm"
+                    className={`w-full justify-start gap-2 rounded-lg ${
+                      isDarkMode 
+                        ? 'bg-white/10 border-white/20 text-gray-300 hover:bg-white/20' 
+                        : 'bg-white/60 border-blue-200/50 text-slate-600 hover:bg-white/80'
+                    }`}
+                  >
+                    <Plus className="h-4 w-4" />
+                    Create New
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Demo Mode Card */}
             <Card className={`backdrop-blur-lg border shadow-xl transition-all duration-500 hover:scale-105 ${
               isDarkMode 
@@ -373,7 +424,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile, onViewColl
             </Card>
 
             {/* User Discovery */}
-            <Card className={`backdrop-blur-lg border shadow-xl transition-all duration-500 hover:scale-105 lg:col-span-2 ${
+            <Card className={`backdrop-blur-lg border shadow-xl transition-all duration-500 hover:scale-105 ${
               isDarkMode 
                 ? 'bg-white/10 border-white/20 hover:bg-white/15' 
                 : 'bg-white/40 border-blue-200/40 hover:bg-white/50'
@@ -387,7 +438,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile, onViewColl
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 gap-4">
                   {[
                     { 
                       id: 'demo-user', 
@@ -404,31 +455,23 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile, onViewColl
                       dreams: 6,
                       completed: 3,
                       badge: 'Dreamer'
-                    },
-                    { 
-                      id: 'user-3', 
-                      name: 'Mike Adventurer', 
-                      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=mike&backgroundColor=fde68a',
-                      dreams: 15,
-                      completed: 12,
-                      badge: 'Magician'
                     }
                   ].map((user) => (
                     <div 
                       key={user.id}
                       onClick={() => onViewProfile(user.id)}
-                      className={`p-4 rounded-xl cursor-pointer transition-all duration-300 hover:scale-105 ${
+                      className={`p-3 rounded-xl cursor-pointer transition-all duration-300 hover:scale-105 ${
                         isDarkMode ? 'bg-white/10 hover:bg-white/20' : 'bg-white/50 hover:bg-white/70'
                       }`}
                     >
-                      <div className="flex items-center gap-3 mb-3">
+                      <div className="flex items-center gap-2 mb-2">
                         <img 
                           src={user.avatar} 
                           alt={user.name}
-                          className="w-10 h-10 rounded-full"
+                          className="w-8 h-8 rounded-full"
                         />
                         <div className="flex-1">
-                          <h4 className={`font-medium text-sm ${
+                          <h4 className={`font-medium text-xs ${
                             isDarkMode ? 'text-black' : 'text-slate-900'
                           }`}>
                             {user.name}
@@ -444,7 +487,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile, onViewColl
                           </Badge>
                         </div>
                       </div>
-                      <div className="grid grid-cols-2 gap-2 text-xs">
+                      <div className="grid grid-cols-2 gap-1 text-xs">
                         <div className={isDarkMode ? 'text-gray-400' : 'text-slate-600'}>
                           {user.dreams} dreams
                         </div>
