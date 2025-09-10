@@ -1,10 +1,10 @@
 import React from 'react';
 import { Button } from './ui/button';
-import { Moon, Circle, Heart } from 'lucide-react';
+import { Moon, Circle, Cherry } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
 const ThemeToggle = () => {
-  const { theme, isWhiteMode, isPinkMode, toggleTheme } = useTheme();
+  const { theme, isWhiteMode, isSakuraMode, toggleTheme } = useTheme();
 
   return (
     <Button
@@ -25,8 +25,8 @@ const ThemeToggle = () => {
           </>
         ) : (
           <>
-            <Heart className="h-4 w-4 text-pink-600 fill-pink-200" />
-            <span className="hidden sm:inline text-sm">Pink</span>
+            <Cherry className="h-4 w-4 text-pink-600 fill-pink-200" />
+            <span className="hidden sm:inline text-sm">Sakura</span>
           </>
         )}
       </div>
