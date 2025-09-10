@@ -429,7 +429,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                         />
                         <div className="flex-1">
                           <h4 className={`font-medium text-sm ${
-                            isDarkMode ? 'text-white' : 'text-slate-900'
+                            isDarkMode ? 'text-black' : 'text-slate-900'
                           }`}>
                             {user.name}
                           </h4>
