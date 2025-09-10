@@ -112,7 +112,6 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
 
   // Handle camera capture on mobile
   const handleCameraCapture = () => {
-    playClick(); // Click sound
     // Check if device has camera
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       // For now, use file input with camera capture
@@ -134,7 +133,6 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
   };
 
   const removeImage = () => {
-    playClick(); // Click sound
     vibrate([50]);
     onImageUpload('');
   };
