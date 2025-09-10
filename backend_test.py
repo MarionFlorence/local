@@ -196,7 +196,7 @@ class CollaborativeDreamsAPITester:
         """Test GET /api/invitations/{user_id}"""
         try:
             # Test with email as user_id
-            response = self.session.get(f"{BASE_URL}/invitations/friend@example.com")
+            response = self.session.get(f"{BASE_URL}/invitations/friend@ukraine.com")
             
             if response.status_code == 200:
                 data = response.json()
