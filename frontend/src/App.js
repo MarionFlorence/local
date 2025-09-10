@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { SubscriptionProvider } from './contexts/SubscriptionContext';
+import { SoundProvider } from './components/SoundSystem';
 import { Toaster } from './components/ui/toaster';
 import LandingPage from './components/LandingPage';
 import AuthModal from './components/AuthModal';
