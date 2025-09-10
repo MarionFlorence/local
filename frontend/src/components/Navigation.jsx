@@ -104,20 +104,8 @@ const Navigation = ({ activeView, onViewChange }) => {
             </Button>
 
             {/* Theme & Language */}
-            {/* Theme and Sound Controls */}
-            <div className="flex items-center gap-2">
-              <ThemeToggle />
-              {/* Temporary simple sound button for testing */}
-              <Button
-                variant="outline"
-                size="sm"
-                className="rounded-full backdrop-blur-lg shadow-lg transition-all duration-300 border-0 bg-white/20 hover:bg-white/30"
-                onClick={() => console.log('Sound button clicked')}
-              >
-                🔊
-                <span className="hidden sm:inline ml-2 text-sm">Звук</span>
-              </Button>
-            </div>
+            {/* Theme Control */}
+            <ThemeToggle />
             <LanguageSwitcher />
 
             {/* Subscription Badge & Upgrade */}
