@@ -107,24 +107,14 @@ const LandingPage = ({ onGetStarted }) => {
           : 'bg-white/40 border-b border-blue-200/30'
       }`}>
         <div className="container mx-auto px-4 py-6 flex items-center justify-between">
-          {/* Beautiful MOON Logo with Pink Moon */}
+          {/* Beautiful MOON Logo - Pink on White */}
           <div className="flex items-center gap-3">
-            <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg ${
-              isPinkMode 
-                ? 'bg-gradient-to-br from-pink-400 to-pink-600' 
-                : 'bg-gradient-to-br from-gray-100 to-gray-200 border border-pink-200'
-            }`}>
+            <div className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 shadow-lg bg-white border-2 border-pink-200">
               {/* Pink moon icon */}
-              <div className={`relative transition-all duration-500 ${
-                isPinkMode ? 'text-white' : 'text-pink-500'
-              }`}>
-                {/* Crescent moon shape */}
-                <div className={`w-6 h-6 rounded-full ${
-                  isPinkMode ? 'bg-white/30' : 'bg-pink-400'
-                } relative overflow-hidden`}>
-                  <div className={`absolute top-1 right-1 w-4 h-4 rounded-full ${
-                    isPinkMode ? 'bg-pink-500' : 'bg-white'
-                  }`}></div>
+              <div className="relative transition-all duration-500 text-pink-500">
+                {/* Crescent moon shape - pink on white */}
+                <div className="w-6 h-6 rounded-full bg-pink-400 relative overflow-hidden">
+                  <div className="absolute top-1 right-1 w-4 h-4 rounded-full bg-white"></div>
                 </div>
               </div>
             </div>
