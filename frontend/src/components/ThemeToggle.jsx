@@ -20,8 +20,7 @@ const ThemeToggle = () => {
       <div className="flex items-center gap-2 transition-all duration-500">
         {isWhiteMode ? (
           <>
-            <Circle className="h-4 w-4 text-gray-600 fill-white stroke-2" />
-            <span className="hidden sm:inline text-sm">White</span>
+            <span className="text-sm font-light">White</span>
           </>
         ) : (
           <>
