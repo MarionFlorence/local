@@ -72,7 +72,10 @@ const AuthModal = ({ onClose }) => {
       title: t('success'),
       description: 'Account created successfully!',
     });
-    onClose();
+    // Delay modal close to ensure auth state is updated
+    setTimeout(() => {
+      onClose();
+    }, 500);
   };
 
   return (
