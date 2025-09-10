@@ -181,10 +181,7 @@ const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати 
           onDrop={handleDrop}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          onClick={() => {
-            playClick(); // Click sound
-            fileInputRef.current?.click();
-          }}
+          onClick={() => fileInputRef.current?.click()}
           className={`relative border-2 border-dashed rounded-xl p-6 md:p-8 text-center cursor-pointer transition-all duration-300 touch-manipulation select-none ${
             dragOver || touchActive
               ? isSakuraMode
