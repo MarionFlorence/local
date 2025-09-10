@@ -227,9 +227,7 @@ class CollaborativeDreamsAPITester:
         try:
             # Accept the invitation
             response = self.session.post(
-                f"{BASE_URL}/invitations/{self.test_data['invitation_id']}/respond",
-                json={"accept": True},
-                headers={"Content-Type": "application/json"}
+                f"{BASE_URL}/invitations/{self.test_data['invitation_id']}/respond?accept=true"
             )
             
             if response.status_code == 200:
