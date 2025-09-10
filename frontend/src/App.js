@@ -86,6 +86,7 @@ const AppContent = () => {
             onCreateWishlist={handleCreateWishlist}
             onViewWishlist={handleViewWishlist}
             onViewProfile={handleViewPublicProfile}
+            onViewCollaborativeDreams={handleViewCollaborativeDreams}
           />
         );
       case 'wishlist-detail':
