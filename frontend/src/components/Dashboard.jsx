@@ -734,7 +734,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                           }}
                           className={`backdrop-blur-lg rounded-full ${
                             isDarkMode 
-                              ? 'text-gray-400 hover:text-white hover:bg-white/20 border border-white/20' 
+                              ? 'text-black hover:text-black hover:bg-black/10 border border-black/20' 
                               : 'text-slate-500 hover:text-slate-900 hover:bg-white/50 border border-blue-200/40'
                           }`}
                         >
