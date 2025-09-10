@@ -807,7 +807,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
               </div>
               
               <CardTitle className={`text-2xl font-light mb-2 ${
-                isDarkMode ? 'text-white' : 'text-slate-900'
+                isDarkMode ? 'text-black' : 'text-slate-900'
               }`}>
                 Welcome to Demo Mode! 🎉
               </CardTitle>
