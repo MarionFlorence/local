@@ -63,11 +63,13 @@ export const ThemeProvider = ({ children }) => {
       isDarkMode, // Legacy support
       isYellowMode,
       isMatchaMode,
+      isWhiteMode,
       isOrangeMode, // Legacy mapping
       isBlueMode,   // Legacy mapping
       toggleTheme,
       setYellowTheme,
       setMatchaTheme,
+      setWhiteTheme,
       setOrangeTheme: setYellowTheme, // Legacy mapping
       setBlueTheme: setMatchaTheme     // Legacy mapping
     }}>
