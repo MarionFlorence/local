@@ -657,3 +657,28 @@ class ImageUploadAPITester:
         
         return passed == total
 
+
+if __name__ == "__main__":
+    print("🚀 COMPREHENSIVE BACKEND API TESTING")
+    print("Testing Collaborative Dreams + Image Upload APIs")
+    print("=" * 80)
+    
+    # Test Collaborative Dreams APIs
+    collaborative_tester = CollaborativeDreamsAPITester()
+    collaborative_success = collaborative_tester.run_all_tests()
+    
+    print("\n" + "=" * 80)
+    
+    # Test Image Upload APIs
+    image_tester = ImageUploadAPITester()
+    image_success = image_tester.run_all_tests()
+    
+    print("\n" + "=" * 80)
+    print("🏁 FINAL SUMMARY")
+    print(f"Collaborative Dreams Tests: {'✅ PASSED' if collaborative_success else '❌ FAILED'}")
+    print(f"Image Upload Tests: {'✅ PASSED' if image_success else '❌ FAILED'}")
+    
+    overall_success = collaborative_success and image_success
+    print(f"Overall Result: {'🎉 ALL TESTS PASSED!' if overall_success else '⚠️ SOME TESTS FAILED'}")
+    
+    exit(0 if overall_success else 1)
