@@ -229,7 +229,9 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Update ThemeToggle component to match ultra-clean design"
+    - "Create Collaborative Dreams UI Component"
+    - "Add Collaborative Dreams to Dashboard"
+    - "Create Invitation System UI"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
