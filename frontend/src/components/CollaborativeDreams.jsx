@@ -31,6 +31,7 @@ const CollaborativeDreams = ({ onBack }) => {
   const { t } = useTranslation(language);
   const { theme, isDarkMode } = useTheme();
   const { user } = useAuth();
+  const { playClick, playSuccess, playTransition } = useCosmicSounds();
   
   const [collaborativeDreams, setCollaborativeDreams] = useState([]);
   const [loading, setLoading] = useState(true);
