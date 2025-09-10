@@ -128,10 +128,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
           {/* Header */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
-              <h1 className="text-4xl md:text-5xl font-light mb-3 transition-all duration-500 text-white">
+              <h1 className="text-4xl md:text-5xl font-light mb-3 transition-all duration-500 text-black">
                 My Dreams
               </h1>
-              <p className="text-lg font-light text-white/80">
+              <p className="text-lg font-light text-black/70">
                 Manage your dream lists and track contributions
               </p>
             </div>
