@@ -181,7 +181,7 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile }) => {
                     </p>
                   </div>
                   <div className="w-14 h-14 bg-gradient-to-br from-emerald-500 to-cyan-600 rounded-2xl flex items-center justify-center shadow-lg">
-                    <DollarSign className="h-7 w-7 text-white" />
+                    <DollarSign className="h-7 w-7 text-black" />
                   </div>
                 </div>
               </CardContent>
