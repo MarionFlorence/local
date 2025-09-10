@@ -23,6 +23,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../utils/i18n';
 import { useTheme } from '../contexts/ThemeContext';
 import { useAuth } from '../contexts/AuthContext';
+import ImageUpload from './ImageUpload';
 
 const CollaborativeDreams = ({ onBack }) => {
   const { language } = useLanguage();
