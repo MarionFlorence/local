@@ -5,7 +5,6 @@ import { useTheme } from '../contexts/ThemeContext';
 
 const ImageUpload = ({ onImageUpload, currentImage, placeholder = "Додати фото" }) => {
   const { isSakuraMode } = useTheme();
-  const { playClick, playHover, playSuccess, playUpload, playError } = useCosmicSounds();
   const [uploading, setUploading] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [touchActive, setTouchActive] = useState(false);
