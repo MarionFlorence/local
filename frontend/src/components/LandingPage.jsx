@@ -6,6 +6,7 @@ import { Heart, Shield, Share2, MessageCircle, BarChart3, ArrowRight, Star, Leaf
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../utils/i18n';
 import { useTheme } from '../contexts/ThemeContext';
+import { useCosmicSounds } from './SoundSystem';
 import LanguageSwitcher from './LanguageSwitcher';
 import ThemeToggle from './ThemeToggle';
 import { useAuth } from '../contexts/AuthContext';
