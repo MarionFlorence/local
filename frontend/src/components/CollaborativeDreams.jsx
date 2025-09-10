@@ -539,14 +539,14 @@ const CollaborativeDreams = ({ onBack }) => {
                   variant="outline"
                   className="rounded-full px-6 bg-white/60 border-blue-200/50"
                 >
-                  Cancel
+                  Скасувати
                 </Button>
                 <Button
                   onClick={handleCreateDream}
                   disabled={!createForm.title || !createForm.description}
                   className="rounded-full px-6 bg-gradient-to-r from-pink-400 to-purple-500 hover:from-pink-500 hover:to-purple-600 text-white border-0"
                 >
-                  Create Dream
+                  Створити мрію
                 </Button>
               </div>
             </CardContent>
