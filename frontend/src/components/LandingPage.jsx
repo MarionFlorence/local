@@ -151,7 +151,7 @@ const LandingPage = ({ onGetStarted }) => {
               ? 'bg-white/30 border-orange-200/40 text-slate-700' 
               : 'bg-white/40 border-blue-200/50 text-slate-600'
           }`}>
-            Social Wishlist Platform
+            Visual Moodboard Platform
           </Badge>
           
           <h1 className={`text-5xl md:text-6xl font-light mb-8 leading-tight tracking-wide transition-all duration-500 ${
