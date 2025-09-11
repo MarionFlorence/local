@@ -431,7 +431,7 @@ def get_vision_client():
             session_id=str(uuid.uuid4()),
             system_message="You are an AI assistant that analyzes images and detects objects with their positions."
         )
-        client = client.with_model("google", "gemini-2.5-pro")
+        client = client.with_model("google", "gemini-pro-vision")
         return client
     except Exception as e:
         logger.error(f"Failed to initialize Vision AI client: {str(e)}")
