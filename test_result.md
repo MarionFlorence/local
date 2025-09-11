@@ -310,8 +310,6 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Implement Google Vision AI Object Detection Backend"
-    - "Implement Moodboard CRUD Backend APIs"
     - "Update App Branding to MOON boards"
   stuck_tasks: []
   test_all: false
