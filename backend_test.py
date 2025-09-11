@@ -14,7 +14,7 @@ from PIL import Image
 import os
 
 # Backend URL from frontend/.env
-BASE_URL = "https://wishful-moon.preview.emergentagent.com/api"
+BASE_URL = "https://dreamboard-moodly.preview.emergentagent.com/api"
 
 class CollaborativeDreamsAPITester:
     def __init__(self):
@@ -590,7 +590,7 @@ class ImageUploadAPITester:
         try:
             # Try to access the uploaded file
             image_url = upload_data["imageUrl"]
-            full_url = f"https://wishful-moon.preview.emergentagent.com{image_url}"
+            full_url = f"https://dreamboard-moodly.preview.emergentagent.com{image_url}"
             
             response = self.session.get(full_url)
             

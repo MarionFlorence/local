@@ -8,7 +8,7 @@ import base64
 import io
 from PIL import Image
 
-BASE_URL = "https://wishful-moon.preview.emergentagent.com/api"
+BASE_URL = "https://dreamboard-moodly.preview.emergentagent.com/api"
 
 def create_large_image():
     """Create a large image >5MB"""
