@@ -66,7 +66,7 @@ const Navigation = ({ activeView, onViewChange }) => {
               </div>
             </div>
             <span className="text-xl font-light transition-all duration-500 text-black">
-              MOON dreamlist
+              MOON boards
             </span>
           </div>
 
