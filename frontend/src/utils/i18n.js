@@ -21,8 +21,8 @@ const translations = {
     dontHaveAccount: "Don't have an account?",
     
     // Landing Page
-    heroTitle: 'Share Your Wishes, Make Dreams Come True',
-    heroSubtitle: 'Create personalized wishlists and let others contribute to making your dreams reality through secure payments',
+    heroTitle: 'Create Visual Moodboards, Share Your Aesthetic',
+    heroSubtitle: 'Design beautiful moodboards with AI-powered object cutting and share your inspiration with the world',
     getStarted: 'Get Started',
     learnMore: 'Learn More',
     
