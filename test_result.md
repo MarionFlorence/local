@@ -304,15 +304,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Implement Image Upload APIs"
-    - "Create Collaborative Dreams UI Component"
-    - "Add Collaborative Dreams to Dashboard"
-    - "Create Invitation System UI"
-    - "Complete platform transformation from Wishes to Dreams"
-    - "Fixed Analytics page dark mode support"
-    - "Fixed Chat page dark mode support"
+    - "Implement Google Vision AI Object Detection Backend"
+    - "Implement Moodboard CRUD Backend APIs"
+    - "Update App Branding to MOON boards"
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
 
 frontend:
