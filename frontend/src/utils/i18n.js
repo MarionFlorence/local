@@ -38,14 +38,14 @@ const translations = {
     feature4Desc: 'Add Pantone colors, text blocks, and organize your visual inspiration perfectly',
     
     // Dashboard
-    myWishlists: 'My Dreams',
-    createWishlist: 'Create Dream',
-    noWishlists: 'You haven\'t created any dreams yet',
-    myDreams: 'My Dreams',
-    totalValue: 'Total Value',
-    contributed: 'Contributed',
-    contributors: 'Contributors',
-    activeLists: 'Active Lists',
+    myWishlists: 'My Boards',
+    createWishlist: 'Create Board',
+    noWishlists: 'You haven\'t created any moodboards yet',
+    myDreams: 'My Boards',
+    totalValue: 'Total Boards',
+    contributed: 'Created',
+    contributors: 'Views',
+    activeLists: 'Active Boards',
     
     // Demo Mode
     demoMode: 'Demo Mode',
