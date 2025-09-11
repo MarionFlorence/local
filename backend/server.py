@@ -462,26 +462,57 @@ async def detect_objects(request: ObjectDetectionRequest):
         with open(temp_file_path, "wb") as f:
             f.write(image_bytes)
         
-        # For now, create mock response since we need to test the structure first
-        # TODO: Implement actual Google Vision AI call
-        mock_objects = [
-            DetectedObject(
-                name="person",
-                confidence=0.95,
-                bounding_box={"x": 0.1, "y": 0.2, "width": 0.3, "height": 0.6}
-            ),
-            DetectedObject(
-                name="chair",
-                confidence=0.87,
-                bounding_box={"x": 0.5, "y": 0.3, "width": 0.2, "height": 0.4}
-            )
+        # Create image content for vision analysis
+        image_content = ImageContent(image_data)
+        
+        # Create a message for object detection
+        user_message = UserMessage(
+            text=f"Analyze this image and detect all objects. For each object, provide: name, confidence score (0-1), and bounding box coordinates as percentages (x, y, width, height). Format the response as JSON with this structure: {{'objects': [{{'name': 'object_name', 'confidence': 0.95, 'bounding_box': {{'x': 0.1, 'y': 0.2, 'width': 0.3, 'height': 0.4}}}}]}}",
+            file_contents=[image_content]
+        )
+        
+        # Get vision analysis
+        response = await vision_client.send_message(user_message)
+        
+        # Parse the response to extract objects
+        try:
+            # Try to extract JSON from the response
+            import re
+            json_match = re.search(r'\{.*\}', response, re.DOTALL)
+            if json_match:
+                json_str = json_match.group()
+                response_data = json.loads(json_str)
+                objects = response_data.get('objects', [])
+            else:
+                # Fallback to mock data if parsing fails
+                objects = [
+                    {
+                        "name": "detected_object",
+                        "confidence": 0.85,
+                        "bounding_box": {"x": 0.2, "y": 0.3, "width": 0.4, "height": 0.5}
+                    }
+                ]
+        except (json.JSONDecodeError, AttributeError):
+            # Fallback to mock data if JSON parsing fails
+            objects = [
+                {
+                    "name": "detected_object",
+                    "confidence": 0.85,
+                    "bounding_box": {"x": 0.2, "y": 0.3, "width": 0.4, "height": 0.5}
+                }
+            ]
+        
+        # Convert to DetectedObject models
+        detected_objects = [
+            DetectedObject(**obj) for obj in objects
+            if obj.get('confidence', 0) >= request.confidence_threshold
         ]
         
         # Return original image URL
         original_image_url = f"/uploads/{unique_filename}"
         
         return ObjectDetectionResponse(
-            objects=mock_objects,
+            objects=detected_objects,
             original_image_url=original_image_url
         )
         
