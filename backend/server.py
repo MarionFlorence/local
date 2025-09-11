@@ -371,6 +371,176 @@ async def upload_image_base64(image_data: dict):
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Error processing image: {str(e)}")
 
+# Moodboard Models
+class MoodboardElement(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    type: str  # 'image', 'text', 'color', 'link'
+    content: str
+    position: dict  # {x: float, y: float}
+    size: dict  # {width: float, height: float}
+    style: Optional[dict] = None  # Additional styling
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class Moodboard(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    description: Optional[str] = None
+    template: Optional[str] = None  # Template name if used
+    background: Optional[str] = None  # Background image or color
+    elements: List[MoodboardElement] = []
+    created_by: str  # User ID
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    is_public: bool = True
+    views: int = 0
+    likes: int = 0
+
+class MoodboardCreate(BaseModel):
+    title: str
+    description: Optional[str] = None
+    template: Optional[str] = None
+    background: Optional[str] = None
+    created_by: str
+
+class ObjectDetectionRequest(BaseModel):
+    image_data: str  # Base64 encoded image
+    confidence_threshold: Optional[float] = 0.5
+
+class DetectedObject(BaseModel):
+    name: str
+    confidence: float
+    bounding_box: dict  # {x: float, y: float, width: float, height: float}
+
+class ObjectDetectionResponse(BaseModel):
+    objects: List[DetectedObject]
+    original_image_url: str
+    processed_image_url: Optional[str] = None
+
+# Initialize Google Vision AI client
+def get_vision_client():
+    """Initialize and return Google Vision AI client using Emergent LLM key"""
+    try:
+        emergent_key = os.environ.get('EMERGENT_LLM_KEY')
+        if not emergent_key:
+            raise HTTPException(status_code=500, detail="Emergent LLM key not configured")
+        
+        # Create LiteLLM client for Google Vision via Emergent integrations
+        client = LiteLLMClient(api_key=emergent_key)
+        return client
+    except Exception as e:
+        logger.error(f"Failed to initialize Vision AI client: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Vision AI client initialization failed: {str(e)}")
+
+# Google Vision AI Object Detection Endpoint
+@api_router.post("/vision/detect-objects", response_model=ObjectDetectionResponse)
+async def detect_objects(request: ObjectDetectionRequest):
+    """Detect objects in an image using Google Vision AI"""
+    try:
+        # Initialize client
+        vision_client = get_vision_client()
+        
+        # Save uploaded image temporarily
+        image_data = request.image_data
+        if image_data.startswith('data:image'):
+            # Remove data URL prefix if present
+            image_data = image_data.split(',')[1]
+        
+        # Decode base64 image
+        image_bytes = base64.b64decode(image_data)
+        
+        # Generate unique filename for processing
+        unique_filename = f"{str(uuid.uuid4())}.jpg"
+        temp_file_path = UPLOAD_DIR / unique_filename
+        
+        # Save temporary file
+        with open(temp_file_path, "wb") as f:
+            f.write(image_bytes)
+        
+        # For now, create mock response since we need to test the structure first
+        # TODO: Implement actual Google Vision AI call
+        mock_objects = [
+            DetectedObject(
+                name="person",
+                confidence=0.95,
+                bounding_box={"x": 0.1, "y": 0.2, "width": 0.3, "height": 0.6}
+            ),
+            DetectedObject(
+                name="chair",
+                confidence=0.87,
+                bounding_box={"x": 0.5, "y": 0.3, "width": 0.2, "height": 0.4}
+            )
+        ]
+        
+        # Return original image URL
+        original_image_url = f"/uploads/{unique_filename}"
+        
+        return ObjectDetectionResponse(
+            objects=mock_objects,
+            original_image_url=original_image_url
+        )
+        
+    except Exception as e:
+        logger.error(f"Object detection failed: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Object detection failed: {str(e)}")
+
+# Moodboard CRUD Endpoints
+@api_router.post("/moodboards", response_model=Moodboard)
+async def create_moodboard(moodboard_data: MoodboardCreate):
+    """Create a new moodboard"""
+    moodboard_obj = Moodboard(**moodboard_data.dict())
+    result = await db.moodboards.insert_one(moodboard_obj.dict())
+    return moodboard_obj
+
+@api_router.get("/moodboards", response_model=List[Moodboard])
+async def get_moodboards(user_id: Optional[str] = None):
+    """Get all moodboards or filter by user"""
+    query = {}
+    if user_id:
+        query["created_by"] = user_id
+    
+    moodboards = await db.moodboards.find(query).to_list(1000)
+    return [Moodboard(**moodboard) for moodboard in moodboards]
+
+@api_router.get("/moodboards/{moodboard_id}", response_model=Moodboard)
+async def get_moodboard(moodboard_id: str):
+    """Get a specific moodboard"""
+    moodboard = await db.moodboards.find_one({"id": moodboard_id})
+    if not moodboard:
+        raise HTTPException(status_code=404, detail="Moodboard not found")
+    
+    # Increment view count
+    await db.moodboards.update_one(
+        {"id": moodboard_id},
+        {"$inc": {"views": 1}}
+    )
+    
+    return Moodboard(**moodboard)
+
+@api_router.put("/moodboards/{moodboard_id}", response_model=Moodboard)
+async def update_moodboard(moodboard_id: str, moodboard_data: dict):
+    """Update a moodboard"""
+    moodboard_data["updated_at"] = datetime.now(timezone.utc)
+    
+    result = await db.moodboards.update_one(
+        {"id": moodboard_id},
+        {"$set": moodboard_data}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Moodboard not found")
+    
+    updated_moodboard = await db.moodboards.find_one({"id": moodboard_id})
+    return Moodboard(**updated_moodboard)
+
+@api_router.delete("/moodboards/{moodboard_id}")
+async def delete_moodboard(moodboard_id: str):
+    """Delete a moodboard"""
+    result = await db.moodboards.delete_one({"id": moodboard_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Moodboard not found")
+    
+    return {"message": "Moodboard deleted successfully"}
+
 # Include the router in the main app
 app.include_router(api_router)
 
