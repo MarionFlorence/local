@@ -210,14 +210,14 @@ const translations = {
     feature4Desc: 'Додавайте кольори Pantone, текстові блоки та ідеально організовуйте своє візуальне натхнення',
     
     // Dashboard
-    myWishlists: 'Мої Мрії',
-    createWishlist: 'Створити Мрію',
-    noWishlists: 'Ви ще не створили жодної мрії',
-    myDreams: 'Мої Мрії',
-    totalValue: 'Загальна Вартість',
-    contributed: 'Внесено',
-    contributors: 'Спонсори',
-    activeLists: 'Активні Списки',
+    myWishlists: 'Мої Борди',
+    createWishlist: 'Створити Борд',
+    noWishlists: 'Ви ще не створили жодного мудборда',
+    myDreams: 'Мої Борди',
+    totalValue: 'Всього Бордів',
+    contributed: 'Створено',
+    contributors: 'Перегляди',
+    activeLists: 'Активні Борди',
     
     // Demo Mode
     demoMode: 'Демо Режим',
