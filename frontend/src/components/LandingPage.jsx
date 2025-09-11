@@ -157,13 +157,13 @@ const LandingPage = ({ onGetStarted }) => {
           <h1 className={`text-5xl md:text-6xl font-light mb-8 leading-tight tracking-wide transition-all duration-500 ${
             isOrangeMode ? 'text-black' : 'text-black'
           }`}>
-            {t('heroTitle')} - Share Your Dreams
+            {t('heroTitle')}
           </h1>
           
           <p className={`text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed font-light transition-all duration-500 ${
             isOrangeMode ? 'text-gray-800' : 'text-gray-800'
           }`}>
-            Create and share your dream lists, let friends and family help make them come true
+            {t('heroSubtitle')}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
