@@ -425,7 +425,13 @@ def get_vision_client():
             raise HTTPException(status_code=500, detail="Emergent LLM key not configured")
         
         # Create LlmChat client for Google Vision via Emergent integrations
-        client = LlmChat(api_key=emergent_key)
+        # We'll use Google's Gemini vision model for object detection
+        client = LlmChat(
+            api_key=emergent_key,
+            session_id=str(uuid.uuid4()),
+            system_message="You are an AI assistant that analyzes images and detects objects with their positions."
+        )
+        client = client.with_model("gemini", "gemini-1.5-pro-vision")
         return client
     except Exception as e:
         logger.error(f"Failed to initialize Vision AI client: {str(e)}")
