@@ -13,6 +13,8 @@ from datetime import datetime, timezone
 from enum import Enum
 import shutil
 import base64
+import json
+from emergentintegrations import LiteLLMClient
 
 
 ROOT_DIR = Path(__file__).parent
