@@ -175,6 +175,18 @@ backend:
           comment: "✅ MODELS WORKING PERFECTLY: All Pydantic models (CollaborativeDream, Participant, Invitation, DreamItem) are properly implemented with UUID generation, proper field validation, and correct MongoDB integration. Models handle creator participants, shared pool calculations, invitation status tracking, and contribution amounts correctly."
 
 frontend:
+  - task: "Update App Branding to MOON boards"
+    implemented: true
+    working: false
+    file: "/app/frontend/src/utils/i18n.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Updated i18n translations for both English and Ukrainian to rebrand from 'MOON dreamlist' to 'MOON boards'. Changed heroTitle to 'Create Visual Moodboards, Share Your Aesthetic', updated features to focus on AI Object Cutting, Export to Stories, Templates & Layouts, Color & Text Tools. Updated dashboard terms from 'Dreams' to 'Boards'."
+
   - task: "Create Collaborative Dreams UI Component"
     implemented: true
     working: true
