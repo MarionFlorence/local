@@ -105,6 +105,30 @@
 user_problem_statement: Enhanced social wishlist sharing platform with liquid glass design, bright yellow accents, profile photos, social media integration, dual donation system (Join & Donate + Make Wish Come True), cosmic sound effects, notification center with social profile linking, user moderation features, simplified 2-tier subscription (Dreamer + Magician), fixed dark mode support across all pages, and NEW COLLABORATIVE WISHLISTS feature where people can create shared dreams together with invitations and shared pool contributions. NOW TRANSITIONING TO MOODBOARD FEATURE: Rebranding to "MOON boards" with Google Vision AI object detection for Pinterest-style image cutting, moodboard creation with templates, Pantone colors, text blocks, and Instagram Stories export (1080x1920).
 
 backend:
+  - task: "Implement Google Vision AI Object Detection Backend"
+    implemented: true
+    working: false
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Implemented Google Vision AI object detection using Emergent LLM key with Gemini vision model. Added Moodboard models (Moodboard, MoodboardElement, ObjectDetectionRequest/Response), CRUD endpoints for moodboards, and /api/vision/detect-objects endpoint that processes base64 images, saves them temporarily, analyzes with Gemini vision model, and returns detected objects with bounding boxes."
+
+  - task: "Implement Moodboard CRUD Backend APIs"
+    implemented: true
+    working: false
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+          agent: "main"
+          comment: "Created comprehensive Moodboard backend with models for MoodboardElement (image/text/color/link types), Moodboard with metadata, and full CRUD API endpoints: POST /api/moodboards (create), GET /api/moodboards (list), GET /api/moodboards/{id} (get single with view increment), PUT /api/moodboards/{id} (update), DELETE /api/moodboards/{id} (delete)."
+
   - task: "Implement Image Upload APIs"
     implemented: true
     working: true
