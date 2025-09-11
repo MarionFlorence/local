@@ -14,7 +14,7 @@ from enum import Enum
 import shutil
 import base64
 import json
-from emergentintegrations import LiteLLMClient
+from emergentintegrations.llm.chat import LlmChat, UserMessage, ImageContent
 
 
 ROOT_DIR = Path(__file__).parent
@@ -424,8 +424,8 @@ def get_vision_client():
         if not emergent_key:
             raise HTTPException(status_code=500, detail="Emergent LLM key not configured")
         
-        # Create LiteLLM client for Google Vision via Emergent integrations
-        client = LiteLLMClient(api_key=emergent_key)
+        # Create LlmChat client for Google Vision via Emergent integrations
+        client = LlmChat(api_key=emergent_key)
         return client
     except Exception as e:
         logger.error(f"Failed to initialize Vision AI client: {str(e)}")
