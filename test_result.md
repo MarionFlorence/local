@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: Enhanced social wishlist sharing platform with liquid glass design, bright yellow accents, profile photos, social media integration, dual donation system (Join & Donate + Make Wish Come True), cosmic sound effects, notification center with social profile linking, user moderation features, simplified 2-tier subscription (Dreamer + Magician), fixed dark mode support across all pages, and NEW COLLABORATIVE WISHLISTS feature where people can create shared dreams together with invitations and shared pool contributions.
+user_problem_statement: Enhanced social wishlist sharing platform with liquid glass design, bright yellow accents, profile photos, social media integration, dual donation system (Join & Donate + Make Wish Come True), cosmic sound effects, notification center with social profile linking, user moderation features, simplified 2-tier subscription (Dreamer + Magician), fixed dark mode support across all pages, and NEW COLLABORATIVE WISHLISTS feature where people can create shared dreams together with invitations and shared pool contributions. NOW TRANSITIONING TO MOODBOARD FEATURE: Rebranding to "MOON boards" with Google Vision AI object detection for Pinterest-style image cutting, moodboard creation with templates, Pantone colors, text blocks, and Instagram Stories export (1080x1920).
 
 backend:
   - task: "Implement Image Upload APIs"
