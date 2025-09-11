@@ -379,26 +379,53 @@ class ImageUploadAPITester:
     def create_large_test_image(self):
         """Create a large test image (>5MB) for size limit testing"""
         # Create a very large image that will definitely exceed 5MB when saved
-        # 2500x2500 pixels with high quality should be well over 5MB
-        img = Image.new('RGB', (2500, 2500), color='blue')
+        # 4000x4000 pixels with high quality should be well over 5MB
+        img = Image.new('RGB', (4000, 4000), color='blue')
         
-        # Add some complexity to make it larger
-        for i in range(0, 2500, 100):
-            for j in range(0, 2500, 100):
-                # Add some random colored squares to increase file size
+        # Add lots of complexity to make it larger
+        from PIL import ImageDraw
+        draw = ImageDraw.Draw(img)
+        
+        # Draw many complex shapes to increase file size
+        for i in range(0, 4000, 50):
+            for j in range(0, 4000, 50):
+                # Add random colored rectangles
                 color = (i % 255, j % 255, (i + j) % 255)
-                for x in range(i, min(i + 50, 2500)):
-                    for y in range(j, min(j + 50, 2500)):
-                        img.putpixel((x, y), color)
+                draw.rectangle([i, j, i+40, j+40], fill=color, outline=(255-color[0], 255-color[1], 255-color[2]), width=2)
+                
+                # Add some circles too
+                if (i + j) % 100 == 0:
+                    draw.ellipse([i+10, j+10, i+30, j+30], fill=(255-color[0], 255-color[1], 255-color[2]))
         
         img_bytes = io.BytesIO()
-        img.save(img_bytes, format='JPEG', quality=95)  # High quality to ensure large size
+        img.save(img_bytes, format='JPEG', quality=100)  # Maximum quality to ensure large size
         img_bytes.seek(0)
         data = img_bytes.getvalue()
         
         # Verify the size is actually > 5MB
         size_mb = len(data) / (1024 * 1024)
         print(f"Created test image of size: {size_mb:.2f} MB")
+        
+        # If still not large enough, create an even bigger one
+        if size_mb < 5.0:
+            print("Image still too small, creating an even larger one...")
+            # Create a massive image with random noise
+            import random
+            img = Image.new('RGB', (6000, 6000), color='white')
+            pixels = img.load()
+            
+            # Fill with random pixels to maximize file size
+            for i in range(0, 6000, 2):  # Skip some pixels for performance
+                for j in range(0, 6000, 2):
+                    pixels[i, j] = (random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
+            
+            img_bytes = io.BytesIO()
+            img.save(img_bytes, format='PNG')  # PNG for maximum size with random data
+            img_bytes.seek(0)
+            data = img_bytes.getvalue()
+            
+            size_mb = len(data) / (1024 * 1024)
+            print(f"Created larger test image of size: {size_mb:.2f} MB")
         
         return data
     
