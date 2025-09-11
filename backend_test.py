@@ -675,9 +675,608 @@ class ImageUploadAPITester:
         return passed == total
 
 
+class MoodboardAPITester:
+    def __init__(self):
+        self.session = requests.Session()
+        self.test_data = {}
+        self.results = []
+        
+    def log_result(self, test_name, success, message, response_data=None):
+        """Log test result"""
+        status = "✅ PASS" if success else "❌ FAIL"
+        print(f"{status} {test_name}: {message}")
+        self.results.append({
+            "test": test_name,
+            "success": success,
+            "message": message,
+            "response_data": response_data
+        })
+    
+    def create_test_image_base64(self):
+        """Create a small test image and return as base64"""
+        img = Image.new('RGB', (100, 100), color='purple')
+        img_bytes = io.BytesIO()
+        img.save(img_bytes, format='JPEG')
+        img_bytes.seek(0)
+        return base64.b64encode(img_bytes.getvalue()).decode('utf-8')
+    
+    def test_create_moodboard(self):
+        """Test POST /api/moodboards"""
+        moodboard_data = {
+            "title": "Мій перший мудборд",
+            "description": "Колекція ідей для дизайну кімнати в українському стилі",
+            "template": "minimalist",
+            "background": "#f0f8ff",
+            "created_by": "ukrainian_designer_123"
+        }
+        
+        try:
+            response = self.session.post(
+                f"{BASE_URL}/moodboards",
+                json=moodboard_data,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                if "id" in data and data["title"] == moodboard_data["title"]:
+                    self.test_data["moodboard_id"] = data["id"]
+                    self.test_data["moodboard_data"] = data
+                    self.log_result("Create Moodboard", True, 
+                                  f"Moodboard created with ID: {data['id']}, Title: {data['title']}")
+                    return True
+                else:
+                    self.log_result("Create Moodboard", False, f"Invalid response structure: {data}")
+                    return False
+            else:
+                self.log_result("Create Moodboard", False, 
+                              f"HTTP {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Create Moodboard", False, f"Error: {str(e)}")
+            return False
+    
+    def test_get_all_moodboards(self):
+        """Test GET /api/moodboards"""
+        try:
+            response = self.session.get(f"{BASE_URL}/moodboards")
+            
+            if response.status_code == 200:
+                data = response.json()
+                if isinstance(data, list):
+                    found_moodboard = any(mb.get("id") == self.test_data.get("moodboard_id") for mb in data)
+                    if found_moodboard:
+                        self.log_result("Get All Moodboards", True, f"Found {len(data)} moodboards including our test moodboard")
+                        return True
+                    else:
+                        self.log_result("Get All Moodboards", False, "Test moodboard not found in list")
+                        return False
+                else:
+                    self.log_result("Get All Moodboards", False, f"Expected list, got: {type(data)}")
+                    return False
+            else:
+                self.log_result("Get All Moodboards", False, f"HTTP {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Get All Moodboards", False, f"Error: {str(e)}")
+            return False
+    
+    def test_get_moodboards_by_user(self):
+        """Test GET /api/moodboards with user filter"""
+        try:
+            response = self.session.get(f"{BASE_URL}/moodboards?user_id=ukrainian_designer_123")
+            
+            if response.status_code == 200:
+                data = response.json()
+                if isinstance(data, list):
+                    # Should find our test moodboard
+                    found_moodboard = any(mb.get("id") == self.test_data.get("moodboard_id") for mb in data)
+                    if found_moodboard:
+                        self.log_result("Get Moodboards by User", True, f"Found user's moodboards: {len(data)}")
+                        return True
+                    else:
+                        self.log_result("Get Moodboards by User", False, "User's moodboard not found")
+                        return False
+                else:
+                    self.log_result("Get Moodboards by User", False, f"Expected list, got: {type(data)}")
+                    return False
+            else:
+                self.log_result("Get Moodboards by User", False, f"HTTP {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Get Moodboards by User", False, f"Error: {str(e)}")
+            return False
+    
+    def test_get_specific_moodboard(self):
+        """Test GET /api/moodboards/{id} with view increment"""
+        if not self.test_data.get("moodboard_id"):
+            self.log_result("Get Specific Moodboard", False, "No moodboard ID available from previous test")
+            return False
+            
+        try:
+            # Get initial view count
+            response1 = self.session.get(f"{BASE_URL}/moodboards/{self.test_data['moodboard_id']}")
+            
+            if response1.status_code == 200:
+                data1 = response1.json()
+                initial_views = data1.get("views", 0)
+                
+                # Get again to test view increment
+                response2 = self.session.get(f"{BASE_URL}/moodboards/{self.test_data['moodboard_id']}")
+                
+                if response2.status_code == 200:
+                    data2 = response2.json()
+                    new_views = data2.get("views", 0)
+                    
+                    if data2.get("id") == self.test_data["moodboard_id"] and new_views > initial_views:
+                        self.log_result("Get Specific Moodboard", True, 
+                                      f"Retrieved moodboard: {data2['title']}, Views incremented: {initial_views} → {new_views}")
+                        return True
+                    else:
+                        self.log_result("Get Specific Moodboard", False, "Moodboard ID mismatch or views not incremented")
+                        return False
+                else:
+                    self.log_result("Get Specific Moodboard", False, f"Second request failed: HTTP {response2.status_code}")
+                    return False
+            elif response1.status_code == 404:
+                self.log_result("Get Specific Moodboard", False, "Moodboard not found (404)")
+                return False
+            else:
+                self.log_result("Get Specific Moodboard", False, f"HTTP {response1.status_code}: {response1.text}")
+                return False
+        except Exception as e:
+            self.log_result("Get Specific Moodboard", False, f"Error: {str(e)}")
+            return False
+    
+    def test_update_moodboard(self):
+        """Test PUT /api/moodboards/{id}"""
+        if not self.test_data.get("moodboard_id"):
+            self.log_result("Update Moodboard", False, "No moodboard ID available")
+            return False
+            
+        update_data = {
+            "title": "Оновлений український мудборд",
+            "description": "Оновлений опис з новими ідеями для дизайну",
+            "background": "#e6f3ff",
+            "elements": [
+                {
+                    "type": "text",
+                    "content": "Український текст на мудборді",
+                    "position": {"x": 0.1, "y": 0.2},
+                    "size": {"width": 0.3, "height": 0.1},
+                    "style": {"color": "#0057b7", "fontSize": "18px"}
+                },
+                {
+                    "type": "color",
+                    "content": "#ffd700",
+                    "position": {"x": 0.5, "y": 0.3},
+                    "size": {"width": 0.2, "height": 0.2}
+                }
+            ]
+        }
+        
+        try:
+            response = self.session.put(
+                f"{BASE_URL}/moodboards/{self.test_data['moodboard_id']}",
+                json=update_data,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                if data.get("title") == update_data["title"] and len(data.get("elements", [])) == 2:
+                    self.log_result("Update Moodboard", True, 
+                                  f"Moodboard updated successfully: {data['title']}, Elements: {len(data['elements'])}")
+                    return True
+                else:
+                    self.log_result("Update Moodboard", False, f"Update not reflected properly: {data}")
+                    return False
+            elif response.status_code == 404:
+                self.log_result("Update Moodboard", False, "Moodboard not found (404)")
+                return False
+            else:
+                self.log_result("Update Moodboard", False, f"HTTP {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Update Moodboard", False, f"Error: {str(e)}")
+            return False
+    
+    def test_delete_moodboard(self):
+        """Test DELETE /api/moodboards/{id}"""
+        # Create a separate moodboard for deletion test
+        delete_test_data = {
+            "title": "Тестовий мудборд для видалення",
+            "description": "Цей мудборд буде видалено",
+            "created_by": "test_user_delete"
+        }
+        
+        try:
+            # First create a moodboard to delete
+            create_response = self.session.post(
+                f"{BASE_URL}/moodboards",
+                json=delete_test_data,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if create_response.status_code != 200:
+                self.log_result("Delete Moodboard", False, "Could not create moodboard for deletion test")
+                return False
+            
+            delete_id = create_response.json()["id"]
+            
+            # Now delete it
+            delete_response = self.session.delete(f"{BASE_URL}/moodboards/{delete_id}")
+            
+            if delete_response.status_code == 200:
+                data = delete_response.json()
+                if "message" in data and "deleted" in data["message"].lower():
+                    # Verify it's actually deleted
+                    verify_response = self.session.get(f"{BASE_URL}/moodboards/{delete_id}")
+                    if verify_response.status_code == 404:
+                        self.log_result("Delete Moodboard", True, "Moodboard deleted successfully and verified")
+                        return True
+                    else:
+                        self.log_result("Delete Moodboard", False, "Moodboard still exists after deletion")
+                        return False
+                else:
+                    self.log_result("Delete Moodboard", False, f"Unexpected delete response: {data}")
+                    return False
+            elif delete_response.status_code == 404:
+                self.log_result("Delete Moodboard", False, "Moodboard not found for deletion (404)")
+                return False
+            else:
+                self.log_result("Delete Moodboard", False, f"HTTP {delete_response.status_code}: {delete_response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Delete Moodboard", False, f"Error: {str(e)}")
+            return False
+    
+    def test_moodboard_error_handling(self):
+        """Test error handling for moodboard endpoints"""
+        fake_id = str(uuid.uuid4())
+        
+        # Test 404 for non-existent moodboard
+        try:
+            response = self.session.get(f"{BASE_URL}/moodboards/{fake_id}")
+            if response.status_code == 404:
+                self.log_result("Moodboard Error Handling - 404", True, "Correctly returned 404 for non-existent moodboard")
+            else:
+                self.log_result("Moodboard Error Handling - 404", False, f"Expected 404, got {response.status_code}")
+        except Exception as e:
+            self.log_result("Moodboard Error Handling - 404", False, f"Error: {str(e)}")
+        
+        # Test update on non-existent moodboard
+        try:
+            response = self.session.put(
+                f"{BASE_URL}/moodboards/{fake_id}",
+                json={"title": "Test"},
+                headers={"Content-Type": "application/json"}
+            )
+            if response.status_code == 404:
+                self.log_result("Moodboard Error Handling - Update 404", True, "Correctly returned 404 for update on non-existent moodboard")
+            else:
+                self.log_result("Moodboard Error Handling - Update 404", False, f"Expected 404, got {response.status_code}")
+        except Exception as e:
+            self.log_result("Moodboard Error Handling - Update 404", False, f"Error: {str(e)}")
+        
+        # Test delete on non-existent moodboard
+        try:
+            response = self.session.delete(f"{BASE_URL}/moodboards/{fake_id}")
+            if response.status_code == 404:
+                self.log_result("Moodboard Error Handling - Delete 404", True, "Correctly returned 404 for delete on non-existent moodboard")
+            else:
+                self.log_result("Moodboard Error Handling - Delete 404", False, f"Expected 404, got {response.status_code}")
+        except Exception as e:
+            self.log_result("Moodboard Error Handling - Delete 404", False, f"Error: {str(e)}")
+    
+    def run_all_tests(self):
+        """Run all moodboard tests"""
+        print("🎨 Starting Moodboard API Tests")
+        print(f"Testing against: {BASE_URL}")
+        print("=" * 60)
+        
+        tests = [
+            self.test_create_moodboard,
+            self.test_get_all_moodboards,
+            self.test_get_moodboards_by_user,
+            self.test_get_specific_moodboard,
+            self.test_update_moodboard,
+            self.test_delete_moodboard,
+            self.test_moodboard_error_handling
+        ]
+        
+        for test in tests:
+            test()
+            print()
+        
+        # Summary
+        passed = sum(1 for result in self.results if result["success"])
+        total = len(self.results)
+        
+        print("=" * 60)
+        print(f"📊 MOODBOARD TEST SUMMARY: {passed}/{total} tests passed")
+        
+        if passed == total:
+            print("🎉 ALL MOODBOARD TESTS PASSED!")
+        else:
+            print("⚠️  Some moodboard tests failed. Check the details above.")
+            failed_tests = [r for r in self.results if not r["success"]]
+            print("\nFailed tests:")
+            for test in failed_tests:
+                print(f"  - {test['test']}: {test['message']}")
+        
+        return passed == total
+
+
+class GoogleVisionAPITester:
+    def __init__(self):
+        self.session = requests.Session()
+        self.results = []
+        
+    def log_result(self, test_name, success, message, response_data=None):
+        """Log test result"""
+        status = "✅ PASS" if success else "❌ FAIL"
+        print(f"{status} {test_name}: {message}")
+        self.results.append({
+            "test": test_name,
+            "success": success,
+            "message": message,
+            "response_data": response_data
+        })
+    
+    def create_test_image_with_objects(self):
+        """Create a test image with recognizable objects"""
+        # Create a more complex image with shapes that might be detected as objects
+        img = Image.new('RGB', (400, 300), color='white')
+        
+        # Draw some basic shapes that could be detected as objects
+        from PIL import ImageDraw
+        draw = ImageDraw.Draw(img)
+        
+        # Draw a red circle (could be detected as a ball or circle)
+        draw.ellipse([50, 50, 150, 150], fill='red', outline='darkred', width=3)
+        
+        # Draw a blue rectangle (could be detected as a box)
+        draw.rectangle([200, 80, 320, 180], fill='blue', outline='darkblue', width=3)
+        
+        # Draw a green triangle (approximate with polygon)
+        draw.polygon([(100, 200), (150, 250), (50, 250)], fill='green', outline='darkgreen')
+        
+        # Convert to base64
+        img_bytes = io.BytesIO()
+        img.save(img_bytes, format='JPEG')
+        img_bytes.seek(0)
+        return base64.b64encode(img_bytes.getvalue()).decode('utf-8')
+    
+    def test_vision_detect_objects_valid(self):
+        """Test POST /api/vision/detect-objects with valid image"""
+        try:
+            # Create test image
+            image_base64 = self.create_test_image_with_objects()
+            
+            request_data = {
+                "image_data": f"data:image/jpeg;base64,{image_base64}",
+                "confidence_threshold": 0.3
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/vision/detect-objects",
+                json=request_data,
+                headers={"Content-Type": "application/json"},
+                timeout=30  # Vision API might take longer
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                if "objects" in data and "original_image_url" in data:
+                    objects = data["objects"]
+                    self.log_result("Vision Object Detection - Valid", True, 
+                                  f"Successfully detected {len(objects)} objects. Image saved at: {data['original_image_url']}")
+                    
+                    # Log detected objects for debugging
+                    if objects:
+                        print(f"    Detected objects:")
+                        for obj in objects:
+                            print(f"      - {obj.get('name', 'Unknown')}: {obj.get('confidence', 0):.2f} confidence")
+                    
+                    return True
+                else:
+                    self.log_result("Vision Object Detection - Valid", False, f"Missing required fields in response: {data}")
+                    return False
+            else:
+                self.log_result("Vision Object Detection - Valid", False, 
+                              f"HTTP {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Vision Object Detection - Valid", False, f"Error: {str(e)}")
+            return False
+    
+    def test_vision_detect_objects_invalid_data(self):
+        """Test POST /api/vision/detect-objects with invalid data"""
+        try:
+            # Test with no image data
+            request_data = {
+                "confidence_threshold": 0.5
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/vision/detect-objects",
+                json=request_data,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if response.status_code == 422:  # Pydantic validation error
+                self.log_result("Vision Object Detection - Invalid Data", True, 
+                              "Correctly rejected request with missing image_data (422)")
+                return True
+            elif response.status_code == 400:
+                self.log_result("Vision Object Detection - Invalid Data", True, 
+                              "Correctly rejected request with missing image_data (400)")
+                return True
+            else:
+                self.log_result("Vision Object Detection - Invalid Data", False, 
+                              f"Expected 400/422, got {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Vision Object Detection - Invalid Data", False, f"Error: {str(e)}")
+            return False
+    
+    def test_vision_detect_objects_invalid_base64(self):
+        """Test POST /api/vision/detect-objects with invalid base64"""
+        try:
+            request_data = {
+                "image_data": "invalid_base64_data_here",
+                "confidence_threshold": 0.5
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/vision/detect-objects",
+                json=request_data,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if response.status_code == 400 or response.status_code == 500:
+                self.log_result("Vision Object Detection - Invalid Base64", True, 
+                              f"Correctly rejected invalid base64 data ({response.status_code})")
+                return True
+            else:
+                self.log_result("Vision Object Detection - Invalid Base64", False, 
+                              f"Expected 400/500, got {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Vision Object Detection - Invalid Base64", False, f"Error: {str(e)}")
+            return False
+    
+    def test_vision_confidence_threshold(self):
+        """Test confidence threshold filtering"""
+        try:
+            # Create test image
+            image_base64 = self.create_test_image_with_objects()
+            
+            # Test with high confidence threshold
+            request_data = {
+                "image_data": f"data:image/jpeg;base64,{image_base64}",
+                "confidence_threshold": 0.9  # Very high threshold
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/vision/detect-objects",
+                json=request_data,
+                headers={"Content-Type": "application/json"},
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                objects_high_threshold = data.get("objects", [])
+                
+                # Test with low confidence threshold
+                request_data["confidence_threshold"] = 0.1
+                
+                response2 = self.session.post(
+                    f"{BASE_URL}/vision/detect-objects",
+                    json=request_data,
+                    headers={"Content-Type": "application/json"},
+                    timeout=30
+                )
+                
+                if response2.status_code == 200:
+                    data2 = response2.json()
+                    objects_low_threshold = data2.get("objects", [])
+                    
+                    # Low threshold should return same or more objects
+                    if len(objects_low_threshold) >= len(objects_high_threshold):
+                        self.log_result("Vision Confidence Threshold", True, 
+                                      f"Confidence filtering working: High threshold: {len(objects_high_threshold)}, Low threshold: {len(objects_low_threshold)}")
+                        return True
+                    else:
+                        self.log_result("Vision Confidence Threshold", False, 
+                                      f"Confidence filtering not working properly: High: {len(objects_high_threshold)}, Low: {len(objects_low_threshold)}")
+                        return False
+                else:
+                    self.log_result("Vision Confidence Threshold", False, f"Second request failed: {response2.status_code}")
+                    return False
+            else:
+                self.log_result("Vision Confidence Threshold", False, f"First request failed: {response.status_code}")
+                return False
+        except Exception as e:
+            self.log_result("Vision Confidence Threshold", False, f"Error: {str(e)}")
+            return False
+    
+    def test_vision_emergent_llm_integration(self):
+        """Test that the Emergent LLM key is properly configured"""
+        try:
+            # This test will pass if the vision API works at all, indicating the key is configured
+            image_base64 = self.create_test_image_with_objects()
+            
+            request_data = {
+                "image_data": f"data:image/jpeg;base64,{image_base64}",
+                "confidence_threshold": 0.5
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/vision/detect-objects",
+                json=request_data,
+                headers={"Content-Type": "application/json"},
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                self.log_result("Vision Emergent LLM Integration", True, 
+                              "Emergent LLM key is properly configured and working")
+                return True
+            elif response.status_code == 500 and "key" in response.text.lower():
+                self.log_result("Vision Emergent LLM Integration", False, 
+                              "Emergent LLM key configuration issue")
+                return False
+            else:
+                self.log_result("Vision Emergent LLM Integration", False, 
+                              f"Unexpected response: {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Vision Emergent LLM Integration", False, f"Error: {str(e)}")
+            return False
+    
+    def run_all_tests(self):
+        """Run all Google Vision API tests"""
+        print("👁️  Starting Google Vision AI Object Detection Tests")
+        print(f"Testing against: {BASE_URL}")
+        print("=" * 60)
+        
+        tests = [
+            self.test_vision_emergent_llm_integration,
+            self.test_vision_detect_objects_valid,
+            self.test_vision_detect_objects_invalid_data,
+            self.test_vision_detect_objects_invalid_base64,
+            self.test_vision_confidence_threshold
+        ]
+        
+        for test in tests:
+            test()
+            print()
+        
+        # Summary
+        passed = sum(1 for result in self.results if result["success"])
+        total = len(self.results)
+        
+        print("=" * 60)
+        print(f"📊 GOOGLE VISION TEST SUMMARY: {passed}/{total} tests passed")
+        
+        if passed == total:
+            print("🎉 ALL GOOGLE VISION TESTS PASSED!")
+        else:
+            print("⚠️  Some Google Vision tests failed. Check the details above.")
+            failed_tests = [r for r in self.results if not r["success"]]
+            print("\nFailed tests:")
+            for test in failed_tests:
+                print(f"  - {test['test']}: {test['message']}")
+        
+        return passed == total
+
+
 if __name__ == "__main__":
     print("🚀 COMPREHENSIVE BACKEND API TESTING")
-    print("Testing Collaborative Dreams + Image Upload APIs")
+    print("Testing Collaborative Dreams + Image Upload + Moodboard + Google Vision APIs")
     print("=" * 80)
     
     # Test Collaborative Dreams APIs
@@ -691,11 +1290,25 @@ if __name__ == "__main__":
     image_success = image_tester.run_all_tests()
     
     print("\n" + "=" * 80)
+    
+    # Test Moodboard APIs
+    moodboard_tester = MoodboardAPITester()
+    moodboard_success = moodboard_tester.run_all_tests()
+    
+    print("\n" + "=" * 80)
+    
+    # Test Google Vision APIs
+    vision_tester = GoogleVisionAPITester()
+    vision_success = vision_tester.run_all_tests()
+    
+    print("\n" + "=" * 80)
     print("🏁 FINAL SUMMARY")
     print(f"Collaborative Dreams Tests: {'✅ PASSED' if collaborative_success else '❌ FAILED'}")
     print(f"Image Upload Tests: {'✅ PASSED' if image_success else '❌ FAILED'}")
+    print(f"Moodboard Tests: {'✅ PASSED' if moodboard_success else '❌ FAILED'}")
+    print(f"Google Vision Tests: {'✅ PASSED' if vision_success else '❌ FAILED'}")
     
-    overall_success = collaborative_success and image_success
+    overall_success = collaborative_success and image_success and moodboard_success and vision_success
     print(f"Overall Result: {'🎉 ALL TESTS PASSED!' if overall_success else '⚠️ SOME TESTS FAILED'}")
     
     exit(0 if overall_success else 1)
