@@ -27,15 +27,15 @@ const translations = {
     learnMore: 'Learn More',
     
     // Features
-    featuresTitle: 'Everything You Need to Share Your Dreams',
-    feature1Title: 'Secure Payments',
-    feature1Desc: 'Accept contributions via credit card, bank transfer, or cryptocurrency',
-    feature2Title: 'Social Sharing',
-    feature2Desc: 'Share your wishlists on Instagram, TikTok, and other social platforms',
-    feature3Title: 'Real-time Chat',
-    feature3Desc: 'Communicate with contributors and friends directly in the app',
-    feature4Title: 'Analytics Dashboard',
-    feature4Desc: 'Track your wishlist performance and contributor insights',
+    featuresTitle: 'Everything You Need to Create Stunning Moodboards',
+    feature1Title: 'AI Object Cutting',
+    feature1Desc: 'Cut out objects from images with Pinterest-style precision using Google Vision AI',
+    feature2Title: 'Export to Stories',
+    feature2Desc: 'Share your moodboards on Instagram Stories with backlinks to your profile',
+    feature3Title: 'Templates & Layouts',
+    feature3Desc: 'Choose from beautiful pre-made templates or create your own custom designs',
+    feature4Title: 'Color & Text Tools',
+    feature4Desc: 'Add Pantone colors, text blocks, and organize your visual inspiration perfectly',
     
     // Dashboard
     myWishlists: 'My Dreams',
