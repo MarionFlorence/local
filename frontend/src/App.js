@@ -64,9 +64,15 @@ const AppContent = () => {
   };
 
   const handleCreateSuccess = (newDreamList) => {
-    setDreamLists(prev => [...prev, newDreamList]);
+    console.log('Creating new dreamlist:', newDreamList);
+    setDreamLists(prev => {
+      const updated = [...prev, newDreamList];
+      console.log('Updated dreamLists:', updated);
+      return updated;
+    });
     setCurrentView('dashboard');
-    // You could show a success toast here
+    // Show success message (you could add toast here)
+    console.log('Successfully created dreamlist, returning to dashboard');
   };
 
   const handleEditWishlist = () => {
