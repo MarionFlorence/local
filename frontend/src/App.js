@@ -40,8 +40,7 @@ const AppContent = () => {
   };
 
   const handleCreateWishlist = () => {
-    // This would open a create wishlist modal/form
-    console.log('Creating new wishlist...');
+    setCurrentView('create-dreamlist');
   };
 
   const handleViewWishlist = (wishlist) => {
