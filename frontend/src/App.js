@@ -175,6 +175,7 @@ const AppContent = () => {
             onViewWishlist={handleViewWishlist}
             onViewProfile={handleViewPublicProfile}
             onViewCollaborativeDreams={handleViewCollaborativeDreams}
+            onEditWishlist={handleEditWishlist}
             dreamLists={dreamLists}
           />
         );
