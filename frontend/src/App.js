@@ -85,9 +85,21 @@ const AppContent = () => {
     console.log('Successfully created dreamlist, returning to dashboard');
   };
 
-  const handleEditWishlist = () => {
-    // This would open an edit wishlist modal/form
-    console.log('Editing wishlist...');
+  const handleEditWishlist = (dreamList) => {
+    setEditingDreamList(dreamList);
+    setCurrentView('edit-dreamlist');
+  };
+
+  const handleEditSuccess = (updatedDreamList) => {
+    console.log('Updating dreamlist:', updatedDreamList);
+    setDreamLists(prev => 
+      prev.map(dreamList => 
+        dreamList.id === updatedDreamList.id ? updatedDreamList : dreamList
+      )
+    );
+    setCurrentView('dashboard');
+    setEditingDreamList(null);
+    console.log('Successfully updated dreamlist, returning to dashboard');
   };
 
   if (!isAuthenticated) {
