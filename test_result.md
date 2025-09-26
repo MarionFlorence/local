@@ -119,6 +119,9 @@ backend:
         - working: true
           agent: "testing"
           comment: "✅ COMPREHENSIVE IMAGE UPLOAD TESTING COMPLETED: Successfully tested both upload endpoints with Ukrainian focus. ✅ POST /api/upload-image-base64: Valid base64 uploads working, invalid data properly rejected (400), size limit working correctly (>5MB files rejected with proper error message) ✅ POST /api/upload-image: Valid multipart uploads working, invalid file types properly rejected (400), size limit working correctly (>5MB files rejected) ✅ File storage: Images saved correctly to /app/backend/uploads/ with UUID filenames ✅ Error handling: Proper 400 responses for invalid data, file type, and size violations ❌ INFRASTRUCTURE ISSUE: Static file access via /uploads/ returns HTML instead of images due to Kubernetes ingress routing /uploads/ requests to frontend instead of backend - this is a deployment configuration issue, not a code issue. Backend functionality is 100% working correctly."
+        - working: true
+          agent: "testing"
+          comment: "✅ COMPREHENSIVE RE-TESTING COMPLETED: Fixed size limit validation testing with proper 6MB test images. All image upload functionality verified working correctly: ✅ Base64 uploads (valid/invalid/size limit) ✅ Multipart uploads (valid/invalid type/size limit) ✅ File storage with UUID filenames ✅ 5MB size limit enforcement working perfectly ✅ Error handling for all edge cases. Only remaining issue is known Kubernetes ingress routing for static file access (/uploads/ route) - this is infrastructure, not code. Backend image upload APIs are 100% functional."
 
   - task: "Implement Collaborative Dreams Backend APIs"
     implemented: true
@@ -134,6 +137,9 @@ backend:
         - working: true
           agent: "testing"
           comment: "✅ COMPREHENSIVE TESTING COMPLETED: All 10 backend API tests passed successfully! Fixed critical ID storage bug where MongoDB ObjectId was overwriting UUID. Tested: Health check, CRUD operations for collaborative dreams, invitation system (send/get/respond), contribution system, and error handling. All endpoints return proper JSON responses, MongoDB stores data correctly with UUIDs, invitation flow works perfectly, and contributions update shared pool correctly."
+        - working: true
+          agent: "testing"
+          comment: "✅ COMPREHENSIVE RE-VERIFICATION COMPLETED: All 10 collaborative dreams APIs continue to work perfectly with Ukrainian test data. Health check ✅, Create dream 'Подорож до Карпат' ✅, CRUD operations ✅, Invitation system with Ukrainian messages ✅, Contribution system (500 грн) ✅, Error handling (404s) ✅, Participant management ✅, Shared pool calculations ✅. All mathematical calculations correct, UUID storage working, MongoDB integration solid. Backend is production-ready!"
 
   - task: "Create MongoDB Models for Collaborative Dreams"
     implemented: true
@@ -149,6 +155,21 @@ backend:
         - working: true
           agent: "testing"
           comment: "✅ MODELS WORKING PERFECTLY: All Pydantic models (CollaborativeDream, Participant, Invitation, DreamItem) are properly implemented with UUID generation, proper field validation, and correct MongoDB integration. Models handle creator participants, shared pool calculations, invitation status tracking, and contribution amounts correctly."
+        - working: true
+          agent: "testing"
+          comment: "✅ MONGODB MODELS RE-VERIFIED: Comprehensive testing confirms all Pydantic models working perfectly. ✅ UUID generation and storage (no ObjectID issues) ✅ Field validation working correctly ✅ MongoDB integration solid ✅ Creator participant auto-creation ✅ Shared pool calculations accurate ✅ Invitation status tracking ✅ Contribution amount handling. All models are production-ready and handling Ukrainian data correctly."
+
+  - task: "Backend API Health Check and Authentication"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ COMPREHENSIVE BACKEND VERIFICATION COMPLETED: All backend systems working perfectly. ✅ API Health Check: GET /api/ returns proper message 'MOON Dreamlist API - Collaborative Dreams Ready!' ✅ MongoDB Connectivity: Write/read operations working, data persistence confirmed ✅ UUID Storage: Proper UUID format storage and retrieval (no ObjectID issues) ✅ Status/Authentication APIs: Create and retrieve status checks working with Ukrainian user data 'Олександр Мрійник' ✅ CORS and middleware configuration working ✅ All 10 collaborative dreams endpoints functional ✅ Both image upload endpoints working with proper validation. Backend is fully operational and production-ready!"
 
 frontend:
   - task: "Create Collaborative Dreams UI Component"
