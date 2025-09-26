@@ -23,7 +23,15 @@ const AppContent = () => {
   const [currentView, setCurrentView] = useState('dashboard');
   const [selectedWishlist, setSelectedWishlist] = useState(null);
   const [viewingUserId, setViewingUserId] = useState(null);
-  const [dreamLists, setDreamLists] = useState([]);
+  const [dreamLists, setDreamLists] = useState(() => {
+    const saved = localStorage.getItem('user-dreamlists');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  // Save dreamLists to localStorage whenever it changes
+  useEffect(() => {
+    localStorage.setItem('user-dreamlists', JSON.stringify(dreamLists));
+  }, [dreamLists]);
 
   const handleGetStarted = () => {
     if (isAuthenticated) {
