@@ -379,22 +379,40 @@ class ImageUploadAPITester:
     def create_large_test_image(self):
         """Create a large test image (>5MB) for size limit testing"""
         # Create a very large image that will definitely exceed 5MB when saved
-        # 2500x2500 pixels with high quality should be well over 5MB
-        img = Image.new('RGB', (2500, 2500), color='blue')
+        # 3000x3000 pixels with maximum quality and no compression
+        img = Image.new('RGB', (3000, 3000), color='blue')
         
-        # Add some complexity to make it larger
-        for i in range(0, 2500, 100):
-            for j in range(0, 2500, 100):
-                # Add some random colored squares to increase file size
-                color = (i % 255, j % 255, (i + j) % 255)
-                for x in range(i, min(i + 50, 2500)):
-                    for y in range(j, min(j + 50, 2500)):
+        # Add maximum complexity to make it as large as possible
+        import random
+        for i in range(0, 3000, 10):
+            for j in range(0, 3000, 10):
+                # Add random colored pixels to maximize file size
+                color = (random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
+                for x in range(i, min(i + 10, 3000)):
+                    for y in range(j, min(j + 10, 3000)):
                         img.putpixel((x, y), color)
         
         img_bytes = io.BytesIO()
-        img.save(img_bytes, format='JPEG', quality=95)  # High quality to ensure large size
+        # Use PNG format with no compression to ensure maximum size
+        img.save(img_bytes, format='PNG', optimize=False)
         img_bytes.seek(0)
         data = img_bytes.getvalue()
+        
+        # If still not large enough, create an even larger image
+        if len(data) <= 5 * 1024 * 1024:
+            # Create 4000x4000 image
+            img = Image.new('RGB', (4000, 4000), color='red')
+            for i in range(0, 4000, 5):
+                for j in range(0, 4000, 5):
+                    color = (random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
+                    for x in range(i, min(i + 5, 4000)):
+                        for y in range(j, min(j + 5, 4000)):
+                            img.putpixel((x, y), color)
+            
+            img_bytes = io.BytesIO()
+            img.save(img_bytes, format='PNG', optimize=False)
+            img_bytes.seek(0)
+            data = img_bytes.getvalue()
         
         # Verify the size is actually > 5MB
         size_mb = len(data) / (1024 * 1024)
