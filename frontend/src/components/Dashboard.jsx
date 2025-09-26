@@ -3,7 +3,7 @@ import { Button } from './ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Progress } from './ui/progress';
-import { Plus, Share2, Eye, TrendingUp, Users, DollarSign, Calendar, Sparkles, CheckCircle, Heart, Bell, Settings, Star, Crown } from 'lucide-react';
+import { Plus, Share2, Eye, TrendingUp, Users, DollarSign, Calendar, Sparkles, CheckCircle, Heart, Bell, Settings, Star, Crown, Edit3 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTranslation } from '../utils/i18n';
 import { useTheme } from '../contexts/ThemeContext';
