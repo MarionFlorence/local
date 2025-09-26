@@ -23,6 +23,7 @@ const AppContent = () => {
   const [currentView, setCurrentView] = useState('dashboard');
   const [selectedWishlist, setSelectedWishlist] = useState(null);
   const [viewingUserId, setViewingUserId] = useState(null);
+  const [dreamLists, setDreamLists] = useState([]);
 
   const handleGetStarted = () => {
     if (isAuthenticated) {
