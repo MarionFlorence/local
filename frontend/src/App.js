@@ -63,6 +63,12 @@ const AppContent = () => {
     setCurrentView('collaborative-dreams');
   };
 
+  const handleCreateSuccess = (newDreamList) => {
+    setDreamLists(prev => [...prev, newDreamList]);
+    setCurrentView('dashboard');
+    // You could show a success toast here
+  };
+
   const handleEditWishlist = () => {
     // This would open an edit wishlist modal/form
     console.log('Editing wishlist...');
