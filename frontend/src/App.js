@@ -24,6 +24,7 @@ const AppContent = () => {
   const [currentView, setCurrentView] = useState('dashboard');
   const [selectedWishlist, setSelectedWishlist] = useState(null);
   const [viewingUserId, setViewingUserId] = useState(null);
+  const [editingDreamList, setEditingDreamList] = useState(null);
   const [dreamLists, setDreamLists] = useState(() => {
     const saved = localStorage.getItem('user-dreamlists');
     return saved ? JSON.parse(saved) : [];
