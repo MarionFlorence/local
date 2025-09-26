@@ -338,6 +338,7 @@ const DreamListCreator = ({ onBack, onCreateSuccess }) => {
                       <div className="flex gap-3 pt-4">
                         <Button
                           type="button"
+                          id="add-item-to-list-btn"
                           onClick={addItem}
                           disabled={!newItem.name || !newItem.price}
                           className="bg-gradient-to-r from-green-500 to-green-600 text-white"
