@@ -146,7 +146,7 @@ const AppContent = () => {
           <WishlistDetail 
             wishlist={selectedWishlist}
             onBack={handleBackToDashboard}
-            onEdit={handleEditWishlist}
+            onEdit={() => handleEditWishlist(selectedWishlist)}
           />
         );
       case 'analytics':
