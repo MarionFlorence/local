@@ -132,6 +132,14 @@ const AppContent = () => {
             onCreateSuccess={handleCreateSuccess}
           />
         );
+      case 'edit-dreamlist':
+        return (
+          <DreamListEditor 
+            dreamlist={editingDreamList}
+            onBack={handleBackToDashboard}
+            onSaveSuccess={handleEditSuccess}
+          />
+        );
       case 'wishlist-detail':
         return (
           <WishlistDetail 
