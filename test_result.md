@@ -268,16 +268,17 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Implement Image Upload APIs"
-    - "Create Collaborative Dreams UI Component"
-    - "Add Collaborative Dreams to Dashboard"
-    - "Create Invitation System UI"
-    - "Complete platform transformation from Wishes to Dreams"
-    - "Fixed Analytics page dark mode support"
-    - "Fixed Chat page dark mode support"
+    - "Comprehensive Functionality Verification"
+    - "Backend API Health Check"
+    - "Authentication System Verification"
+    - "Dashboard & Dream Management Verification" 
+    - "Collaborative Dreams Full Feature Test"
+    - "Theme System (White/Sakura) Verification"
+    - "Photo Upload Feature Verification"
+    - "Mobile Optimization Verification"
   stuck_tasks: []
   test_all: true
-  test_priority: "high_first"
+  test_priority: "comprehensive_check"
 
 frontend:
   - task: "Fix Profile Settings Data Persistence" 
