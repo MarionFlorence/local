@@ -146,10 +146,13 @@ const AppContent = () => {
 
   return (
     <div className="min-h-screen">
-      <Navigation 
-        activeView={currentView} 
-        onViewChange={handleViewChange} 
-      />
+      {/* Only show Navigation for main views, not for create forms */}
+      {currentView !== 'create-dreamlist' && (
+        <Navigation 
+          activeView={currentView} 
+          onViewChange={handleViewChange} 
+        />
+      )}
       {renderCurrentView()}
     </div>
   );
