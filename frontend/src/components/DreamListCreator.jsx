@@ -249,10 +249,7 @@ const DreamListCreator = ({ onBack, onCreateSuccess }) => {
                   </div>
                   <Button
                     type="button"
-                    onClick={() => {
-                      console.log('Add Item button clicked');
-                      setShowAddItem(true);
-                    }}
+                    onClick={() => setShowAddItem(true)}
                     className="gap-2 bg-gradient-to-r from-blue-400 to-blue-600 text-white rounded-full px-6"
                   >
                     <Plus className="h-4 w-4" />
