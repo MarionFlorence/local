@@ -15,6 +15,7 @@ import Chat from './components/Chat';
 import Profile from './components/Profile';
 import PublicProfile from './components/PublicProfile';
 import CollaborativeDreams from './components/CollaborativeDreams';
+import DreamListCreator from './components/DreamListCreator';
 
 const AppContent = () => {
   const { user, isAuthenticated } = useAuth();
