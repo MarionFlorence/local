@@ -693,6 +693,240 @@ class ImageUploadAPITester:
         return passed == total
 
 
+class AuthenticationAPITester:
+    def __init__(self):
+        self.session = requests.Session()
+        self.results = []
+        
+    def log_result(self, test_name, success, message, response_data=None):
+        """Log test result"""
+        status = "✅ PASS" if success else "❌ FAIL"
+        print(f"{status} {test_name}: {message}")
+        self.results.append({
+            "test": test_name,
+            "success": success,
+            "message": message,
+            "response_data": response_data
+        })
+    
+    def test_status_endpoints(self):
+        """Test status check endpoints (basic authentication-like functionality)"""
+        try:
+            # Test creating a status check
+            status_data = {
+                "client_name": "Олександр Мрійник"
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/status",
+                json=status_data,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                if "id" in data and data["client_name"] == status_data["client_name"]:
+                    self.log_result("Create Status Check", True, 
+                                  f"Status check created for user: {data['client_name']}")
+                    
+                    # Test getting all status checks
+                    get_response = self.session.get(f"{BASE_URL}/status")
+                    if get_response.status_code == 200:
+                        status_list = get_response.json()
+                        if isinstance(status_list, list) and len(status_list) > 0:
+                            self.log_result("Get Status Checks", True, 
+                                          f"Retrieved {len(status_list)} status checks")
+                            return True
+                        else:
+                            self.log_result("Get Status Checks", False, "No status checks found")
+                            return False
+                    else:
+                        self.log_result("Get Status Checks", False, 
+                                      f"HTTP {get_response.status_code}: {get_response.text}")
+                        return False
+                else:
+                    self.log_result("Create Status Check", False, f"Invalid response structure: {data}")
+                    return False
+            else:
+                self.log_result("Create Status Check", False, 
+                              f"HTTP {response.status_code}: {response.text}")
+                return False
+        except Exception as e:
+            self.log_result("Create Status Check", False, f"Error: {str(e)}")
+            return False
+    
+    def run_all_tests(self):
+        """Run all authentication tests"""
+        print("🔐 Starting Authentication/Status API Tests")
+        print(f"Testing against: {BASE_URL}")
+        print("=" * 60)
+        
+        tests = [
+            self.test_status_endpoints
+        ]
+        
+        for test in tests:
+            test()
+            print()
+        
+        # Summary
+        passed = sum(1 for result in self.results if result["success"])
+        total = len(self.results)
+        
+        print("=" * 60)
+        print(f"📊 AUTHENTICATION TEST SUMMARY: {passed}/{total} tests passed")
+        
+        if passed == total:
+            print("🎉 ALL AUTHENTICATION TESTS PASSED!")
+        else:
+            print("⚠️  Some authentication tests failed.")
+            failed_tests = [r for r in self.results if not r["success"]]
+            for test in failed_tests:
+                print(f"  - {test['test']}: {test['message']}")
+        
+        return passed == total
+
+
+class MongoDBConnectivityTester:
+    def __init__(self):
+        self.session = requests.Session()
+        self.results = []
+        
+    def log_result(self, test_name, success, message, response_data=None):
+        """Log test result"""
+        status = "✅ PASS" if success else "❌ FAIL"
+        print(f"{status} {test_name}: {message}")
+        self.results.append({
+            "test": test_name,
+            "success": success,
+            "message": message,
+            "response_data": response_data
+        })
+    
+    def test_mongodb_connectivity(self):
+        """Test MongoDB connectivity by creating and retrieving data"""
+        try:
+            # Create a test status check to verify MongoDB write
+            test_data = {
+                "client_name": "MongoDB_Test_User_Українець"
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/status",
+                json=test_data,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if response.status_code == 200:
+                created_data = response.json()
+                test_id = created_data.get("id")
+                
+                # Verify data was written by reading it back
+                get_response = self.session.get(f"{BASE_URL}/status")
+                if get_response.status_code == 200:
+                    status_list = get_response.json()
+                    found_test_data = any(
+                        item.get("id") == test_id and 
+                        item.get("client_name") == test_data["client_name"] 
+                        for item in status_list
+                    )
+                    
+                    if found_test_data:
+                        self.log_result("MongoDB Write/Read", True, 
+                                      "Successfully wrote to and read from MongoDB")
+                        return True
+                    else:
+                        self.log_result("MongoDB Write/Read", False, 
+                                      "Data not found after write operation")
+                        return False
+                else:
+                    self.log_result("MongoDB Write/Read", False, 
+                                  f"Could not read data: HTTP {get_response.status_code}")
+                    return False
+            else:
+                self.log_result("MongoDB Write/Read", False, 
+                              f"Could not write data: HTTP {response.status_code}")
+                return False
+        except Exception as e:
+            self.log_result("MongoDB Write/Read", False, f"Error: {str(e)}")
+            return False
+    
+    def test_mongodb_uuid_storage(self):
+        """Test that MongoDB stores UUIDs correctly (not ObjectIDs)"""
+        try:
+            # Create a collaborative dream to test UUID storage
+            dream_data = {
+                "title": "Тест UUID зберігання",
+                "description": "Перевірка правильного зберігання UUID в MongoDB",
+                "category": "test",
+                "isPublic": True,
+                "creatorUserId": "uuid_test_user",
+                "creatorUsername": "uuid_tester",
+                "items": []
+            }
+            
+            response = self.session.post(
+                f"{BASE_URL}/collaborative-dreams",
+                json=dream_data,
+                headers={"Content-Type": "application/json"}
+            )
+            
+            if response.status_code == 200:
+                data = response.json()
+                dream_id = data.get("id")
+                
+                # Verify the ID is a valid UUID format (not MongoDB ObjectID)
+                import uuid
+                try:
+                    uuid.UUID(dream_id)
+                    self.log_result("MongoDB UUID Storage", True, 
+                                  f"UUID correctly stored and retrieved: {dream_id}")
+                    return True
+                except ValueError:
+                    self.log_result("MongoDB UUID Storage", False, 
+                                  f"Invalid UUID format returned: {dream_id}")
+                    return False
+            else:
+                self.log_result("MongoDB UUID Storage", False, 
+                              f"Could not create test dream: HTTP {response.status_code}")
+                return False
+        except Exception as e:
+            self.log_result("MongoDB UUID Storage", False, f"Error: {str(e)}")
+            return False
+    
+    def run_all_tests(self):
+        """Run all MongoDB connectivity tests"""
+        print("🗄️  Starting MongoDB Connectivity Tests")
+        print(f"Testing against: {BASE_URL}")
+        print("=" * 60)
+        
+        tests = [
+            self.test_mongodb_connectivity,
+            self.test_mongodb_uuid_storage
+        ]
+        
+        for test in tests:
+            test()
+            print()
+        
+        # Summary
+        passed = sum(1 for result in self.results if result["success"])
+        total = len(self.results)
+        
+        print("=" * 60)
+        print(f"📊 MONGODB TEST SUMMARY: {passed}/{total} tests passed")
+        
+        if passed == total:
+            print("🎉 ALL MONGODB TESTS PASSED!")
+        else:
+            print("⚠️  Some MongoDB tests failed.")
+            failed_tests = [r for r in self.results if not r["success"]]
+            for test in failed_tests:
+                print(f"  - {test['test']}: {test['message']}")
+        
+        return passed == total
+
+
 if __name__ == "__main__":
     print("🚀 COMPREHENSIVE BACKEND API TESTING")
     print("Testing Collaborative Dreams + Image Upload APIs")
