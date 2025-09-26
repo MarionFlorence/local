@@ -94,6 +94,14 @@ const AppContent = () => {
             onViewWishlist={handleViewWishlist}
             onViewProfile={handleViewPublicProfile}
             onViewCollaborativeDreams={handleViewCollaborativeDreams}
+            dreamLists={dreamLists}
+          />
+        );
+      case 'create-dreamlist':
+        return (
+          <DreamListCreator 
+            onBack={handleBackToDashboard}
+            onCreateSuccess={handleCreateSuccess}
           />
         );
       case 'wishlist-detail':
@@ -130,6 +138,7 @@ const AppContent = () => {
             onViewWishlist={handleViewWishlist}
             onViewProfile={handleViewPublicProfile}
             onViewCollaborativeDreams={handleViewCollaborativeDreams}
+            dreamLists={dreamLists}
           />
         );
     }
