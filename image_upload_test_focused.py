@@ -12,7 +12,7 @@ import io
 from PIL import Image
 
 # Backend URL from frontend/.env
-BASE_URL = "https://wishful-moon.preview.emergentagent.com/api"
+BASE_URL = "https://dreamcollab.preview.emergentagent.com/api"
 
 def create_test_image(width=100, height=100, format='JPEG'):
     """Create a small test image in memory"""
@@ -184,7 +184,7 @@ def test_static_file_access(upload_data):
     print("\n🧪 Testing Static File Access")
     
     image_url = upload_data["imageUrl"]
-    full_url = f"https://wishful-moon.preview.emergentagent.com{image_url}"
+    full_url = f"https://dreamcollab.preview.emergentagent.com{image_url}"
     
     print(f"Trying to access: {full_url}")
     
