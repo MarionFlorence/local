@@ -338,6 +338,274 @@ const DreamListEditor = ({ dreamlist, onBack, onSaveSuccess }) => {
             {/* Dream Items Section will be added in the next part */}
             {/* This is getting long, so I'll continue in the next section */}
 
+            {/* Dream Items */}
+            <Card className={`backdrop-blur-lg border shadow-xl ${
+              isDarkMode 
+                ? 'bg-white/10 border-white/20' 
+                : 'bg-white/40 border-blue-200/40'
+            }`}>
+              <CardHeader>
+                <div className="flex justify-between items-center">
+                  <div>
+                    <CardTitle className="text-xl font-light text-black">
+                      Dream Items ({formData.items.length})
+                    </CardTitle>
+                    {totalValue > 0 && (
+                      <p className="text-sm font-light text-black/70 mt-1">
+                        Total Value: ${totalValue.toLocaleString()}
+                      </p>
+                    )}
+                  </div>
+                  <Button
+                    type="button"
+                    onClick={() => {
+                      setEditingItem(null);
+                      setShowAddItem(true);
+                    }}
+                    className="gap-2 bg-gradient-to-r from-purple-400 to-purple-600 text-white rounded-full px-6"
+                  >
+                    <Plus className="h-4 w-4" />
+                    Add Item
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {/* Add/Edit Item Form */}
+                {showAddItem && (
+                  <Card className="bg-white/60 border-purple-200/50">
+                    <CardContent className="p-6 space-y-4">
+                      <div className="flex justify-between items-center">
+                        <h3 className="font-medium text-black">
+                          {editingItem ? 'Edit Item' : 'Add New Item'}
+                        </h3>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          onClick={() => {
+                            setShowAddItem(false);
+                            setEditingItem(null);
+                            setNewItem({ name: '', price: '', description: '', images: [], achievementImage: null, purchased: false, achievedAt: null });
+                          }}
+                          className="rounded-full p-2"
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <label className="text-sm font-light text-black/70">
+                            Item Name *
+                          </label>
+                          <Input
+                            value={editingItem?.name || newItem.name}
+                            onChange={(e) => handleItemChange('name', e.target.value)}
+                            placeholder="Enter item name..."
+                            className="bg-white/70 border-purple-200/40 text-black"
+                          />
+                        </div>
+
+                        <div className="space-y-2">
+                          <label className="text-sm font-light text-black/70">
+                            Price (USD) *
+                          </label>
+                          <Input
+                            type="number"
+                            value={editingItem?.price || newItem.price}
+                            onChange={(e) => handleItemChange('price', e.target.value)}
+                            placeholder="0.00"
+                            className="bg-white/70 border-purple-200/40 text-black"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-light text-black/70">
+                          Description
+                        </label>
+                        <Textarea
+                          value={editingItem?.description || newItem.description}
+                          onChange={(e) => handleItemChange('description', e.target.value)}
+                          placeholder="Describe this item..."
+                          className="bg-white/70 border-purple-200/40 text-black"
+                          rows={2}
+                        />
+                      </div>
+
+                      {/* Multiple Images Gallery */}
+                      <div className="space-y-2">
+                        <label className="text-sm font-light text-black/70">
+                          Item Photos (up to 5 images)
+                        </label>
+                        
+                        {/* Current Images Grid */}
+                        {(editingItem?.images || newItem.images).length > 0 && (
+                          <div className="grid grid-cols-5 gap-2 mb-4">
+                            {(editingItem?.images || newItem.images).map((image, index) => (
+                              <div key={image.id} className="relative group">
+                                <img
+                                  src={image.url}
+                                  alt={`Item photo ${index + 1}`}
+                                  className="w-full h-20 object-cover rounded-lg"
+                                />
+                                <Button
+                                  type="button"
+                                  onClick={() => removeImageFromItem(image.id)}
+                                  className="absolute -top-2 -right-2 w-6 h-6 p-0 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                                >
+                                  <X className="h-3 w-3" />
+                                </Button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                        
+                        {/* Add New Image */}
+                        {(editingItem?.images || newItem.images).length < 5 && (
+                          <ImageUpload
+                            onImageUpload={addImageToItem}
+                            placeholder={`Add photo ${(editingItem?.images || newItem.images).length + 1}/5`}
+                          />
+                        )}
+                      </div>
+
+                      {/* Achievement Photo */}
+                      <div className="space-y-2">
+                        <label className="text-sm font-light text-black/70">
+                          Achievement Photo (when completed)
+                        </label>
+                        <ImageUpload
+                          onImageUpload={(imageData) => handleItemChange('achievementImage', imageData)}
+                          currentImage={editingItem?.achievementImage || newItem.achievementImage}
+                          placeholder="Add achievement photo"
+                        />
+                      </div>
+
+                      <div className="flex gap-3 pt-4">
+                        <Button
+                          type="button"
+                          onClick={addOrUpdateItem}
+                          disabled={!(editingItem?.name || newItem.name) || !(editingItem?.price || newItem.price)}
+                          className="bg-gradient-to-r from-green-500 to-green-600 text-white"
+                        >
+                          {editingItem ? 'Update Item' : 'Add Item'}
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => {
+                            setNewItem({ name: '', price: '', description: '', images: [], achievementImage: null, purchased: false, achievedAt: null });
+                            setEditingItem(null);
+                            setShowAddItem(false);
+                          }}
+                        >
+                          Cancel
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
+                {/* Items List */}
+                {formData.items.length === 0 ? (
+                  <div className="text-center py-12">
+                    <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                      <Plus className="h-8 w-8 text-white" />
+                    </div>
+                    <p className="text-lg font-light text-black/70 mb-2">No items yet</p>
+                    <p className="text-sm text-black/50">Add items to your dream list to get started</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {formData.items.map((item) => (
+                      <Card key={item.id} className={`bg-white/60 border-purple-200/50 ${item.purchased ? 'ring-2 ring-green-400' : ''}`}>
+                        <CardContent className="p-4">
+                          <div className="flex items-start gap-3">
+                            {/* Main Image or First Image from Gallery */}
+                            <img 
+                              src={item.images?.[0]?.url || 'https://via.placeholder.com/150x150?text=Dream+Item'} 
+                              alt={item.name}
+                              className="w-12 h-12 rounded-lg object-cover flex-shrink-0"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 mb-1">
+                                <h4 className="font-medium text-black truncate">
+                                  {item.name}
+                                </h4>
+                                {item.purchased && (
+                                  <CheckCircle className="h-4 w-4 text-green-500" />
+                                )}
+                              </div>
+                              <p className="text-sm text-black/70">
+                                ${item.price}
+                              </p>
+                              {item.description && (
+                                <p className="text-xs text-black/50 mt-1 truncate">
+                                  {item.description}
+                                </p>
+                              )}
+                              
+                              {/* Image Gallery Preview */}
+                              {item.images && item.images.length > 1 && (
+                                <div className="flex gap-1 mt-2">
+                                  {item.images.slice(1, 4).map((image, index) => (
+                                    <img
+                                      key={image.id}
+                                      src={image.url}
+                                      alt={`${item.name} ${index + 2}`}
+                                      className="w-6 h-6 rounded object-cover"
+                                    />
+                                  ))}
+                                  {item.images.length > 4 && (
+                                    <div className="w-6 h-6 bg-gray-200 rounded flex items-center justify-center text-xs">
+                                      +{item.images.length - 4}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                            
+                            {/* Action Buttons */}
+                            <div className="flex flex-col gap-1">
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                onClick={() => editItem(item)}
+                                className="rounded-full p-2 text-blue-500 hover:text-blue-700 hover:bg-blue-100/50"
+                              >
+                                <Edit3 className="h-4 w-4" />
+                              </Button>
+                              
+                              {!item.purchased && (
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  onClick={() => markItemAsAchieved(item.id)}
+                                  className="rounded-full p-2 text-green-500 hover:text-green-700 hover:bg-green-100/50"
+                                  title="Mark as achieved"
+                                >
+                                  <CheckCircle className="h-4 w-4" />
+                                </Button>
+                              )}
+                              
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                onClick={() => removeItem(item.id)}
+                                className="rounded-full p-2 text-red-500 hover:text-red-700 hover:bg-red-100/50"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
             {/* Submit Button */}
             <div className="flex justify-center gap-4 pt-6">
               <Button
