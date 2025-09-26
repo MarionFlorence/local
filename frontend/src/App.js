@@ -16,6 +16,7 @@ import Profile from './components/Profile';
 import PublicProfile from './components/PublicProfile';
 import CollaborativeDreams from './components/CollaborativeDreams';
 import DreamListCreator from './components/DreamListCreator';
+import DreamListEditor from './components/DreamListEditor';
 
 const AppContent = () => {
   const { user, isAuthenticated } = useAuth();
