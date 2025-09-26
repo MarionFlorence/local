@@ -248,6 +248,10 @@ const DreamListCreator = ({ onBack, onCreateSuccess }) => {
                     <CardTitle className="text-xl font-light text-black">
                       Dream Items ({formData.items.length})
                     </CardTitle>
+                    {/* Debug info */}
+                    <div className="text-xs text-blue-600 mt-1">
+                      Debug: {JSON.stringify(formData.items.map(item => item.name))}
+                    </div>
                     {totalValue > 0 && (
                       <p className="text-sm font-light text-black/70 mt-1">
                         Total Value: ${totalValue.toLocaleString()}
