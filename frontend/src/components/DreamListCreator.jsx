@@ -319,8 +319,8 @@ const DreamListCreator = ({ onBack, onCreateSuccess }) => {
                           Item Photo
                         </label>
                         <ImageUpload
-                          onImageSelected={(imageData) => handleItemChange('image', imageData)}
-                          existingImage={newItem.image}
+                          onImageUpload={(imageData) => handleItemChange('image', imageData)}
+                          currentImage={newItem.image}
                         />
                       </div>
 
