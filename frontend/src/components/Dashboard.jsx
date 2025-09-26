@@ -25,7 +25,10 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile, onViewColl
   const [showDemoMode, setShowDemoMode] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [selectedWishlist, setSelectedWishlist] = useState(null);
-  const [wishlistsData, setWishlistsData] = useState(mockWishlists);
+  const [wishlistsData, setWishlistsData] = useState(() => {
+    // Combine mock data with user created dreamLists
+    return [...mockWishlists, ...dreamLists];
+  });
   const [categories, setCategories] = useState(mockCategories);
 
   const filteredWishlists = selectedCategory === 'all' 
