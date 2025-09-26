@@ -56,17 +56,10 @@ const DreamListCreator = ({ onBack, onCreateSuccess }) => {
       purchased: false
     };
 
-    console.log('Adding item:', item);
-    console.log('Current formData.items before:', formData.items);
-
-    setFormData(prev => {
-      const updatedFormData = {
-        ...prev,
-        items: [...prev.items, item]
-      };
-      console.log('Updated formData.items:', updatedFormData.items);
-      return updatedFormData;
-    });
+    setFormData(prev => ({
+      ...prev,
+      items: [...prev.items, item]
+    }));
 
     setNewItem({ name: '', price: '', description: '', image: null });
     setShowAddItem(false);
