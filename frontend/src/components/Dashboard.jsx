@@ -31,6 +31,11 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile, onViewColl
   });
   const [categories, setCategories] = useState(mockCategories);
 
+  // Update wishlists when dreamLists prop changes
+  useEffect(() => {
+    setWishlistsData([...mockWishlists, ...dreamLists]);
+  }, [dreamLists]);
+
   const filteredWishlists = selectedCategory === 'all' 
     ? wishlistsData 
     : wishlistsData.filter(w => w.category === selectedCategory);
