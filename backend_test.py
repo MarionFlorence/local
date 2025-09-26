@@ -929,8 +929,20 @@ class MongoDBConnectivityTester:
 
 if __name__ == "__main__":
     print("🚀 COMPREHENSIVE BACKEND API TESTING")
-    print("Testing Collaborative Dreams + Image Upload APIs")
+    print("Testing All Backend APIs: Collaborative Dreams + Image Upload + Authentication + MongoDB")
     print("=" * 80)
+    
+    # Test MongoDB Connectivity First
+    mongodb_tester = MongoDBConnectivityTester()
+    mongodb_success = mongodb_tester.run_all_tests()
+    
+    print("\n" + "=" * 80)
+    
+    # Test Authentication/Status APIs
+    auth_tester = AuthenticationAPITester()
+    auth_success = auth_tester.run_all_tests()
+    
+    print("\n" + "=" * 80)
     
     # Test Collaborative Dreams APIs
     collaborative_tester = CollaborativeDreamsAPITester()
@@ -943,11 +955,24 @@ if __name__ == "__main__":
     image_success = image_tester.run_all_tests()
     
     print("\n" + "=" * 80)
-    print("🏁 FINAL SUMMARY")
+    print("🏁 FINAL COMPREHENSIVE SUMMARY")
+    print(f"MongoDB Connectivity Tests: {'✅ PASSED' if mongodb_success else '❌ FAILED'}")
+    print(f"Authentication Tests: {'✅ PASSED' if auth_success else '❌ FAILED'}")
     print(f"Collaborative Dreams Tests: {'✅ PASSED' if collaborative_success else '❌ FAILED'}")
     print(f"Image Upload Tests: {'✅ PASSED' if image_success else '❌ FAILED'}")
     
-    overall_success = collaborative_success and image_success
+    overall_success = mongodb_success and auth_success and collaborative_success and image_success
     print(f"Overall Result: {'🎉 ALL TESTS PASSED!' if overall_success else '⚠️ SOME TESTS FAILED'}")
+    
+    if not overall_success:
+        print("\n🔍 ISSUES IDENTIFIED:")
+        if not mongodb_success:
+            print("  - MongoDB connectivity or data storage issues")
+        if not auth_success:
+            print("  - Authentication/Status API issues")
+        if not collaborative_success:
+            print("  - Collaborative Dreams API issues")
+        if not image_success:
+            print("  - Image Upload API issues (may include known infrastructure issues)")
     
     exit(0 if overall_success else 1)
