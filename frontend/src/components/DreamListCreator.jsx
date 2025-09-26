@@ -261,6 +261,11 @@ const DreamListCreator = ({ onBack, onCreateSuccess }) => {
                 </div>
               </CardHeader>
               <CardContent className="space-y-6">
+                {/* Debug Info */}
+                <div className="text-xs text-gray-500 p-2 bg-gray-100 rounded">
+                  Debug: showAddItem = {showAddItem ? 'true' : 'false'}
+                </div>
+                
                 {/* Add Item Form */}
                 {showAddItem && (
                   <Card className="bg-white/60 border-blue-200/50">
