@@ -609,6 +609,22 @@ const Dashboard = ({ onCreateWishlist, onViewWishlist, onViewProfile, onViewColl
                             <Eye className="h-4 w-4" />
                             View Details
                           </Button>
+                          {/* Only show edit button for user-created dreamlists */}
+                          {dreamLists.find(dl => dl.id === wishlist.id) && onEditWishlist && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => onEditWishlist(wishlist)}
+                              className={`gap-2 backdrop-blur-lg rounded-full ${
+                                isDarkMode 
+                                  ? 'text-purple-400 hover:text-purple-300 hover:bg-purple-500/10 border border-purple-400/20' 
+                                  : 'text-purple-500 hover:text-purple-700 hover:bg-purple-50 border border-purple-200/40'
+                              }`}
+                            >
+                              <Edit3 className="h-4 w-4" />
+                              Edit
+                            </Button>
+                          )}
                         </div>
                       </div>
                     </CardHeader>
